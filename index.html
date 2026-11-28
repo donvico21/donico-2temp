@@ -1,798 +1,711 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Don Ico — protest music from Singapore. Indie, punk, ska, rock, acoustic, DIY.">
-  <title>Don Ico</title>
-  <link rel="icon" type="image/png" href="data:image/png;base64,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">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --bg:          #0c0c0c;
-      --bg-card:     #141414;
-      --accent:      #d4930a;
-      --accent-h:    #e8a820;
-      --red:         #b83030;
-      --text:        #f0ece4;
-      --muted:       #777;
-      --border:      #222;
-      --max:         1100px;
-    }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'Inter', sans-serif;
-      font-size: 16px;
-      line-height: 1.6;
-    }
-
-    a { color: inherit; text-decoration: none; }
-    em { font-style: italic; }
-    img { display: block; max-width: 100%; }
-
-    /* ── Nav ── */
-    nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 1.1rem 2rem;
-      background: rgba(12,12,12,.92);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .nav-logo {
-      font-family: 'Oswald', sans-serif;
-      font-weight: 700; font-size: 1.15rem;
-      letter-spacing: .1em; text-transform: uppercase;
-      color: var(--accent);
-    }
-
-    .nav-links { display: flex; gap: 2rem; list-style: none; }
-
-    .nav-links a {
-      font-size: .75rem; font-weight: 500;
-      letter-spacing: .18em; text-transform: uppercase;
-      color: var(--muted); transition: color .2s;
-    }
-    .nav-links a:hover { color: var(--text); }
-
-    /* ── Hero ── */
-    #hero {
-      min-height: 100vh;
-      display: flex; flex-direction: column;
-      align-items: flex-start; justify-content: center;
-      text-align: left;
-      padding: 7rem 2rem 5rem;
-      padding-left: clamp(2rem, 8vw, 8rem);
-      position: relative; overflow: hidden;
-      background-image: url('Main%20Page%20Background.png');
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
-    }
-
-    /* dark overlay for text readability */
-    #hero::after {
-      content: '';
-      position: absolute; inset: 0;
-      background: rgba(0,0,0,.2);
-      pointer-events: none;
-    }
-
-    #hero::before {
-      content: '';
-      position: absolute; inset: 0;
-      background: linear-gradient(to bottom, rgba(0,0,0,.1) 0%, transparent 40%, rgba(0,0,0,.25) 100%);
-      pointer-events: none;
-    }
-
-    .hero-eyebrow {
-      position: relative; z-index: 1;
-      font-size: .7rem; font-weight: 500;
-      letter-spacing: .35em; text-transform: uppercase;
-      color: var(--accent); margin-bottom: 1.5rem;
-    }
-
-    .hero-name {
-      position: relative; z-index: 1;
-      font-family: 'Oswald', sans-serif;
-      font-weight: 700;
-      font-size: clamp(5.5rem, 20vw, 15rem);
-      line-height: .88;
-      text-transform: uppercase;
-      color: var(--text);
-      margin-bottom: 1.75rem;
-      width: fit-content;
-    }
-
-    .hero-name span {
-      display: block;
-      text-align: center;
-    }
-
-
-    .hero-genres {
-      position: relative; z-index: 1;
-      font-size: clamp(.8rem, 2vw, 1rem);
-      font-weight: 300;
-      letter-spacing: .25em; text-transform: uppercase;
-      color: var(--muted); margin-bottom: 3rem;
-    }
-
-    .hero-cta {
-      position: relative; z-index: 1;
-      display: inline-flex; align-items: center; gap: .65rem;
-      padding: .85rem 2rem;
-      background: var(--accent); color: #000;
-      font-family: 'Oswald', sans-serif;
-      font-weight: 600; font-size: .82rem;
-      letter-spacing: .16em; text-transform: uppercase;
-      transition: background .2s, transform .2s;
-    }
-    .hero-cta:hover { background: var(--accent-h); transform: translateY(-2px); }
-
-    .hero-scroll {
-      position: absolute; bottom: 2.25rem; left: 50%;
-      transform: translateX(-50%);
-      display: flex; flex-direction: column; align-items: center; gap: .4rem;
-      font-size: .65rem; letter-spacing: .2em; text-transform: uppercase;
-      color: var(--muted); z-index: 1;
-      animation: scrollBounce 2.2s ease-in-out infinite;
-    }
-    @keyframes scrollBounce {
-      0%, 100% { transform: translateX(-50%) translateY(0); }
-      55%       { transform: translateX(-50%) translateY(7px); }
-    }
-
-    /* ── Shared section styles ── */
-    section { padding: 5rem 2rem; scroll-margin-top: 70px; }
-    .container { max-width: var(--max); margin: 0 auto; }
-
-    .eyebrow {
-      font-size: .68rem; font-weight: 500;
-      letter-spacing: .32em; text-transform: uppercase;
-      color: var(--accent); margin-bottom: .6rem;
-    }
-
-    .section-heading {
-      font-family: 'Oswald', sans-serif;
-      font-weight: 700;
-      font-size: clamp(2rem, 5vw, 2.8rem);
-      text-transform: uppercase; line-height: 1;
-      margin-bottom: 3rem;
-    }
-
-    /* ── About ── */
-    #about { border-top: 1px solid var(--border); }
-
-    .about-grid {
-      display: grid;
-      grid-template-columns: 3fr 2fr;
-      gap: 4rem; align-items: start;
-    }
-
-    .about-body p {
-      color: #c0bbb4; line-height: 1.85;
-      margin-bottom: 1.2rem;
-    }
-    .about-body p:last-of-type { margin-bottom: 0; }
-
-    .about-tags {
-      display: flex; flex-wrap: wrap; gap: .45rem;
-      margin-top: 2rem;
-    }
-
-    .tag {
-      padding: .25rem .7rem;
-      border: 1px solid var(--border);
-      font-size: .7rem; font-weight: 500;
-      letter-spacing: .1em; text-transform: uppercase;
-      color: var(--muted);
-    }
-
-    .about-meta { padding-top: .2rem; }
-
-    .meta-row {
-      padding: 1.1rem 0;
-      border-bottom: 1px solid var(--border);
-    }
-    .meta-row:first-child { border-top: 1px solid var(--border); }
-
-    .meta-label {
-      font-size: .66rem; font-weight: 500;
-      letter-spacing: .2em; text-transform: uppercase;
-      color: var(--muted); margin-bottom: .3rem;
-    }
-
-    .meta-value { font-size: .9rem; color: var(--text); }
-
-    /* ── Music ── */
-    #music { border-top: 1px solid var(--border); }
-
-    .releases {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.25rem;
-    }
-
-    .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      overflow: hidden;
-      transition: border-color .25s, transform .25s;
-      display: flex; flex-direction: column;
-    }
-    .card:hover { border-color: #333; transform: translateY(-4px); }
-
-    .card-cover {
-      aspect-ratio: 1; overflow: hidden; position: relative;
-    }
-
-    .card-cover img {
-      width: 100%; height: 100%; object-fit: cover;
-      transition: transform .45s;
-    }
-    .card:hover .card-cover img { transform: scale(1.05); }
-
-    .badge {
-      position: absolute; top: .9rem; left: .9rem;
-      padding: .22rem .6rem;
-      background: var(--accent); color: #000;
-      font-size: .6rem; font-weight: 700;
-      letter-spacing: .15em; text-transform: uppercase;
-    }
-
-    .badge.new { background: var(--red); color: #fff; }
-
-    .card-body {
-      padding: 1.4rem;
-      display: flex; flex-direction: column; flex: 1;
-    }
-
-    .card-date {
-      font-size: .68rem; font-weight: 500;
-      letter-spacing: .14em; text-transform: uppercase;
-      color: var(--muted); margin-bottom: .45rem;
-    }
-
-    .card-title {
-      font-family: 'Oswald', sans-serif;
-      font-weight: 600; font-size: 1.2rem;
-      text-transform: uppercase; line-height: 1.1;
-      margin-bottom: .9rem;
-    }
-
-    .card-desc {
-      font-size: .84rem; color: #888;
-      line-height: 1.75; margin-bottom: 1.1rem;
-    }
-
-    /* Tracklist */
-    .tracklist { margin-bottom: 1.4rem; flex: 1; }
-
-    .tl-head {
-      font-size: .62rem; font-weight: 600;
-      letter-spacing: .22em; text-transform: uppercase;
-      color: var(--muted); margin-bottom: .65rem;
-    }
-
-    .tl-list {
-      list-style: none;
-      counter-reset: track;
-    }
-
-    .tl-list li {
-      counter-increment: track;
-      display: grid;
-      grid-template-columns: 1.6rem 1fr auto;
-      gap: .4rem;
-      align-items: baseline;
-      padding: .3rem 0;
-      border-bottom: 1px solid var(--border);
-    }
-    .tl-list li:last-child { border-bottom: none; }
-
-    .tl-list li::before {
-      content: counter(track, decimal-leading-zero);
-      font-size: .62rem; color: var(--muted);
-    }
-
-    .tl-name {
-      font-size: .81rem; color: #bbb; line-height: 1.4;
-    }
-
-    .tl-feat {
-      display: block;
-      font-size: .68rem; color: var(--muted); font-style: italic;
-    }
-
-    .tl-dur {
-      font-size: .68rem; color: var(--muted);
-    }
-
-    /* Card CTAs */
-    .card-actions {
-      display: flex; flex-direction: column; gap: .5rem;
-      align-self: flex-start;
-    }
-
-    .card-link {
-      display: inline-flex; align-items: center; gap: .5rem;
-      padding: .65rem 1.35rem;
-      border: 1px solid var(--accent); color: var(--accent);
-      font-size: .72rem; font-weight: 500;
-      letter-spacing: .12em; text-transform: uppercase;
-      transition: background .2s, color .2s;
-    }
-    .card-link:hover { background: var(--accent); color: #000; }
-
-    .card-link.spotify {
-      border-color: #1DB954; color: #1DB954;
-    }
-    .card-link.spotify:hover { background: #1DB954; color: #000; }
-
-    .card-link.apple {
-      border-color: #fc3c44; color: #fc3c44;
-    }
-    .card-link.apple:hover { background: #fc3c44; color: #fff; }
-
-    .card-link.ytmusic {
-      border-color: #ff0000; color: #ff0000;
-    }
-    .card-link.ytmusic:hover { background: #ff0000; color: #fff; }
-
-    /* Clickable album covers */
-    .card-cover.has-gallery { cursor: pointer; }
-
-    .card-cover.has-gallery::after {
-      content: 'View Photos';
-      position: absolute; bottom: 0; left: 0; right: 0;
-      padding: .55rem;
-      background: rgba(0,0,0,.7);
-      color: #fff;
-      font-size: .65rem; font-weight: 600;
-      letter-spacing: .18em; text-transform: uppercase;
-      text-align: center;
-      opacity: 0; transition: opacity .25s;
-    }
-    .card-cover.has-gallery:hover::after { opacity: 1; }
-
-    /* ── Footer ── */
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 2.5rem 2rem;
-    }
-
-    .footer-inner {
-      max-width: var(--max); margin: 0 auto;
-      display: flex; align-items: center;
-      justify-content: space-between; flex-wrap: wrap; gap: 1.25rem;
-    }
-
-    .footer-logo {
-      font-family: 'Oswald', sans-serif;
-      font-weight: 700; font-size: 1.1rem;
-      text-transform: uppercase; letter-spacing: .1em;
-      color: var(--accent);
-      text-decoration: none;
-    }
-
-    .footer-links { display: flex; gap: 1.5rem; list-style: none; }
-
-    .footer-links a {
-      font-size: .72rem; font-weight: 500;
-      letter-spacing: .14em; text-transform: uppercase;
-      color: var(--muted); transition: color .2s;
-    }
-    .footer-links a:hover { color: var(--text); }
-
-    .footer-copy {
-      width: 100%; font-size: .7rem; color: var(--muted);
-    }
-
-    /* ── Stream & Download ── */
-    #stream { border-top: 1px solid var(--border); }
-
-    .stream-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: .75rem;
-    }
-
-    .stream-link {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      padding: 1rem 1.25rem;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      color: var(--text);
-      font-size: .82rem;
-      font-weight: 500;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-      transition: border-color .2s, background .2s, color .2s;
-    }
-
-    .stream-link:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-      background: rgba(212,147,10,.06);
-    }
-
-    .stream-link svg {
-      flex-shrink: 0;
-      opacity: .5;
-      transition: opacity .2s;
-    }
-    .stream-link:hover svg { opacity: 1; }
-
-    /* ── Videos ── */
-    #videos { border-top: 1px solid var(--border); }
-
-    .videos-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 1.5rem;
-      overflow: visible;
-    }
-
-    .video-item {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      position: relative;
-      transition: border-color .25s, transform .25s;
-      cursor: pointer;
-    }
-    .video-item:hover { border-color: #333; transform: translateY(-3px); }
-    .video-click-overlay {
-      position: absolute;
-      inset: 0;
-      z-index: 5;
-    }
-
-    .video-wrap {
-      position: relative;
-      aspect-ratio: 16 / 9;
-    }
-
-    .video-wrap iframe {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      border: none;
-      display: block;
-    }
-
-    .video-title {
-      padding: .85rem 1rem;
-      font-family: 'Oswald', sans-serif;
-      font-weight: 500;
-      font-size: .95rem;
-      text-transform: uppercase;
-      letter-spacing: .06em;
-      color: var(--text);
-      border-top: 1px solid var(--border);
-    }
-
-    /* ── Gratitude Gallery ── */
-    #gratitude { border-top: 1px solid var(--border); }
-
-    .gallery-intro {
-      max-width: 640px;
-      font-size: .95rem; color: #b0aba4; line-height: 1.8;
-      margin-bottom: 2.75rem;
-    }
-
-    .gallery-intro em { color: var(--accent); font-style: normal; }
-
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-    }
-
-    .gallery-item {
-      position: relative;
-      overflow: hidden;
-      cursor: pointer;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      aspect-ratio: 1;
-    }
-
-    .gallery-item img {
-      width: 100%;
-      display: block;
-      transition: transform .4s ease, filter .4s ease;
-      filter: brightness(.92) saturate(.85);
-    }
-
-    .gallery-item:hover img {
-      transform: scale(1.04);
-      filter: brightness(1) saturate(1);
-    }
-
-    .gallery-item figcaption {
-      position: absolute; inset: 0;
-      display: flex; align-items: flex-end;
-      padding: .75rem;
-      background: linear-gradient(to top, rgba(0,0,0,.72) 0%, transparent 55%);
-      opacity: 0;
-      transition: opacity .3s;
-    }
-
-    .gallery-item:hover figcaption { opacity: 1; }
-
-    .caption-name {
-      font-size: .75rem; font-weight: 500;
-      letter-spacing: .06em; color: #fff;
-      text-shadow: 0 1px 4px rgba(0,0,0,.8);
-    }
-
-    /* Lightbox */
-    .lightbox {
-      display: none;
-      position: fixed; inset: 0; z-index: 200;
-      background: rgba(0,0,0,.94);
-      align-items: center; justify-content: center;
-      padding: 2rem;
-    }
-    .lightbox.open { display: flex; }
-
-    .lightbox-inner {
-      position: relative;
-      max-width: 860px; max-height: 90vh;
-      width: 100%;
-    }
-
-    .lightbox-inner img {
-      width: 100%; max-height: 85vh;
-      object-fit: contain;
-      border: 1px solid var(--border);
-    }
-
-    .lightbox-caption {
-      margin-top: .75rem;
-      font-size: .8rem; color: var(--muted);
-      text-align: center; letter-spacing: .08em;
-    }
-
-    .lightbox-close {
-      position: absolute; top: -2.5rem; right: 0;
-      background: none; border: none; cursor: pointer;
-      color: var(--muted); font-size: 1.4rem;
-      transition: color .2s;
-    }
-    .lightbox-close:hover { color: var(--text); }
-
-    .lightbox-prev,
-    .lightbox-next {
-      position: absolute; top: 50%; transform: translateY(-50%);
-      background: rgba(0,0,0,.6); border: 1px solid var(--border);
-      color: var(--text); cursor: pointer;
-      width: 2.5rem; height: 2.5rem;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1.1rem; transition: background .2s;
-    }
-    .lightbox-prev { left: -3.5rem; }
-    .lightbox-next { right: -3.5rem; }
-    .lightbox-prev:hover,
-    .lightbox-next:hover { background: rgba(212,147,10,.25); }
-
-    /* ── Hamburger toggle ── */
-    .nav-toggle {
-      display: none;
-      flex-direction: column;
-      justify-content: center;
-      gap: 5px;
-      background: none;
-      border: none;
-      cursor: pointer;
-      padding: .35rem;
-    }
-    .nav-toggle span {
-      display: block;
-      width: 22px;
-      height: 2px;
-      background: var(--text);
-      border-radius: 1px;
-      transition: transform .3s, opacity .3s;
-    }
-    .nav-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-    .nav-toggle.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
-    .nav-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-
-    /* ── Responsive ── */
-    @media (max-width: 900px) {
-      .releases { grid-template-columns: 1fr 1fr; }
-      .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
-      .gallery-grid { grid-template-columns: repeat(3, 1fr); }
-      .lightbox-prev { left: -2.75rem; }
-      .lightbox-next { right: -2.75rem; }
-    }
-
-    @media (max-width: 680px) {
-      nav { padding: 1rem 1.25rem; }
-      .nav-toggle { display: flex; }
-      .nav-links {
-        display: none;
-        position: absolute;
-        top: 100%; left: 0; right: 0;
-        flex-direction: column;
-        gap: 0;
-        background: rgba(12,12,12,.97);
-        border-bottom: 1px solid var(--border);
-        padding: .5rem 1.5rem 1rem;
-      }
-      .nav-links.open { display: flex; }
-      .nav-links li a {
-        display: block;
-        padding: .75rem 0;
-        font-size: .82rem;
-        border-bottom: 1px solid var(--border);
-      }
-      .nav-links li:last-child a { border-bottom: none; }
-      .releases { grid-template-columns: 1fr; }
-      section { padding: 3.5rem 1.25rem; }
-      .videos-grid { grid-template-columns: 1fr; gap: 1rem; }
-      .card-actions { width: 100%; }
-      .card-link { width: 100%; justify-content: space-between; }
-      .stream-grid { grid-template-columns: 1fr; }
-      .footer-inner { flex-direction: column; align-items: flex-start; }
-      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
-      .lightbox { padding: 1.25rem .75rem; }
-      .lightbox-close { top: -1.75rem; }
-      .lightbox-prev { left: 0; }
-      .lightbox-next { right: 0; }
-    }
-
-    @media (max-width: 400px) {
-      .gallery-grid { grid-template-columns: 1fr; }
-    }
-    /* ── Scroll reveal ── */
-    .reveal {
-      opacity: 0;
-      transform: translateY(26px);
-      transition: opacity .65s ease, transform .65s ease;
-    }
-    .reveal.visible { opacity: 1; transform: none; }
-    .reveal.d1 { transition-delay: .1s; }
-    .reveal.d2 { transition-delay: .2s; }
-
-    /* ── Hero fade-in (genres + CTA) ── */
-    @keyframes heroFadeUp {
-      from { opacity: 0; transform: translateY(16px); }
-      to   { opacity: 1; transform: none; }
-    }
-    .hero-genres { animation: heroFadeUp .7s ease .45s both; }
-    .hero-cta    { animation: heroFadeUp .7s ease .62s both; }
-
-    /* ── Custom cursor (pointer devices only) ── */
-    @media (hover: hover) {
-      html, html * { cursor: none !important; }
-    }
-    #cursor-dot {
-      position: fixed;
-      width: 10px; height: 7px;
-      background: rgba(255,255,255,.9);
-      border-radius: 50%;
-      pointer-events: none;
-      z-index: 9999;
-      transform: translate(-30%, -100%) rotate(-12deg);
-      transition: opacity .3s, background .2s, width .15s, height .15s;
-      opacity: 0;
-    }
-    #cursor-dot.grow { width: 13px; height: 9px; background: #fff; }
-    .trail-note {
-      position: fixed;
-      font-size: 36px;
-      line-height: 1;
-      color: #fff;
-      pointer-events: none;
-      z-index: 9998;
-      user-select: none;
-      transform: translate(-30%, -87%) rotate(-12deg);
-    }
-
-    /* ── Scroll progress bar ── */
-    #scroll-progress {
-      position: fixed;
-      top: 0; left: 0;
-      height: 2px; width: 0%;
-      background: rgba(255,255,255,.65);
-      z-index: 9997;
-      pointer-events: none;
-    }
-
-    /* ── Active nav link ── */
-    .nav-links a.active { color: var(--text); }
-
-    /* ── Gallery shimmer sweep on hover ── */
-    .gallery-item::before {
-      content: '';
-      position: absolute; inset: 0;
-      background: linear-gradient(120deg, transparent 25%, rgba(255,255,255,.09) 50%, transparent 75%);
-      transform: translateX(-120%);
-      transition: transform .55s ease;
-      z-index: 2;
-      pointer-events: none;
-    }
-    .gallery-item:hover::before { transform: translateX(120%); }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Don Ico — protest music from Singapore. Indie, punk, ska, rock, DIY.">
+<title>Don Ico</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #0c0c0c;
+  --accent: #d4930a;
+  --text: #f0ece4;
+  --muted: #777;
+  --border: #222;
+  --flip-dur: 0.65s;
+  --flip-ease: cubic-bezier(0.4,0,0.2,1);
+}
+
+html, body {
+  width: 100%; height: 100%; overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+}
+
+/* ── Book container ── */
+#book {
+  position: fixed;
+  inset: 0;
+  perspective: 2200px;
+  perspective-origin: center center;
+}
+
+/* ── Pages ── */
+.page {
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+  transform: rotateY(90deg);
+  transition: transform var(--flip-dur) var(--flip-ease);
+  backface-visibility: hidden;
+  pointer-events: none;
+  will-change: transform;
+  overflow: hidden;
+}
+.page.active {
+  transform: rotateY(0deg);
+  pointer-events: all;
+  z-index: 10;
+}
+.page.past {
+  transform: rotateY(-90deg);
+  z-index: 5;
+}
+.page.future {
+  transform: rotateY(90deg);
+  z-index: 1;
+}
+
+/* ── Shared ── */
+.page-nav-hint {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  opacity: 0;
+  animation: fadein 1s 1.2s forwards;
+}
+
+@keyframes fadein { to { opacity: 1; } }
+@keyframes fadeup { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+/* ── Nav dots ── */
+#dots {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  z-index: 100;
+}
+.dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--muted);
+  cursor: pointer;
+  transition: background 0.3s, transform 0.3s;
+}
+.dot.active { background: var(--accent); transform: scale(1.5); }
+
+/* ── Arrows ── */
+#arrow-left, #arrow-right {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 90;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 1.5rem;
+  padding: 1rem 0.75rem;
+  opacity: 0;
+  transition: opacity 0.3s, color 0.3s;
+  pointer-events: none;
+}
+#arrow-left { left: 0.5rem; }
+#arrow-right { right: 0.5rem; }
+#arrow-left.visible, #arrow-right.visible { opacity: 1; pointer-events: all; }
+#arrow-left:hover, #arrow-right:hover { color: var(--accent); }
+
+/* ───────────────────────────────────────────────
+   PAGE 0 — CD COVER
+─────────────────────────────────────────────── */
+#p0 {
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+}
+.p0-left {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  padding: 0 4rem 0 2rem;
+  gap: 1.2rem;
+}
+.p0-artist {
+  font-family: 'Oswald', sans-serif;
+  font-size: clamp(2.8rem, 6vw, 5.5rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  color: var(--text);
+  text-align: right;
+}
+.p0-artist span { color: var(--accent); }
+.p0-genres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  justify-content: flex-end;
+}
+.p0-genre-tag {
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  padding: 0.25rem 0.65rem;
+  border-radius: 2px;
+}
+.p0-tagline {
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 0.4rem;
+  text-align: right;
+}
+.p0-scroll-hint {
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  color: #444;
+  text-align: right;
+  margin-top: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  justify-content: flex-end;
+  animation: fadein 1s 1.5s both;
+  opacity: 0;
+}
+.p0-scroll-hint::after {
+  content: '↓';
+  animation: bounce 2s infinite;
+  display: inline-block;
+}
+@keyframes bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
+
+.p0-right {
+  flex: 0 0 auto;
+  padding: 0 4rem 0 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* CD Case */
+.cd-case {
+  position: relative;
+  width: min(42vmin, 420px);
+  height: min(42vmin, 420px);
+  display: flex;
+  box-shadow:
+    -6px 0 0 #111,
+    0 8px 60px rgba(0,0,0,0.9),
+    0 2px 8px rgba(0,0,0,0.5);
+  animation: fadeup 0.8s 0.3s both;
+}
+.cd-spine {
+  width: 14px;
+  min-width: 14px;
+  height: 100%;
+  background: linear-gradient(to right, #1a1a1a, #2a2a2a, #1a1a1a);
+  flex-shrink: 0;
+  position: relative;
+  overflow: hidden;
+}
+.cd-spine::after {
+  content: 'DON ICO';
+  font-family: 'Oswald', sans-serif;
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: var(--muted);
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%) rotate(180deg);
+  writing-mode: vertical-lr;
+  white-space: nowrap;
+}
+.cd-front {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  background: #111;
+}
+.cd-front img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.cd-sheen {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    125deg,
+    transparent 30%,
+    rgba(255,255,255,0.08) 45%,
+    rgba(255,255,255,0.14) 50%,
+    rgba(255,255,255,0.08) 55%,
+    transparent 70%
+  );
+  pointer-events: none;
+}
+.cd-sheen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(255,255,255,0.04) 0%,
+    transparent 40%,
+    rgba(0,0,0,0.3) 100%
+  );
+}
+.cd-label-strip {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  padding: 0.5rem 0.75rem;
+  background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 100%);
+  font-family: 'Oswald', sans-serif;
+  font-size: 0.6rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  color: rgba(240,236,228,0.6);
+  text-transform: uppercase;
+}
+
+/* ───────────────────────────────────────────────
+   PAGE 1 — GLASS & RAIN
+─────────────────────────────────────────────── */
+#p1 {
+  background: #060810;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#rain-canvas {
+  position: absolute;
+  inset: 0;
+  opacity: 0.55;
+}
+.rain-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 2rem;
+}
+.rain-eyebrow {
+  font-size: 0.65rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  animation: fadeup 0.6s 0.4s both;
+}
+.rain-title {
+  font-family: 'Oswald', sans-serif;
+  font-size: clamp(2rem, 5vw, 4.5rem);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--text);
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  animation: fadeup 0.7s 0.6s both;
+}
+.rain-title em {
+  font-style: normal;
+  color: var(--accent);
+}
+.rain-quote {
+  font-size: clamp(0.8rem, 1.5vw, 1rem);
+  font-weight: 300;
+  font-style: italic;
+  color: var(--muted);
+  max-width: 520px;
+  line-height: 1.8;
+  opacity: 0;
+  animation: fadeup 0.7s 0.9s both;
+}
+.glass-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, rgba(10,15,30,0.3) 0%, rgba(6,8,16,0.7) 100%);
+  pointer-events: none;
+}
+
+/* ───────────────────────────────────────────────
+   PAGE 2 — THE ARTIST
+─────────────────────────────────────────────── */
+#p2 {
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.about-wrap {
+  display: flex;
+  gap: 4rem;
+  align-items: flex-start;
+  max-width: 900px;
+  width: 100%;
+  padding: 2rem 3rem;
+}
+.about-main { flex: 1; }
+.about-eyebrow {
+  font-size: 0.65rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.75rem;
+}
+.about-heading {
+  font-family: 'Oswald', sans-serif;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1;
+  margin-bottom: 1.5rem;
+}
+.about-bio p {
+  font-size: 0.9rem;
+  font-weight: 300;
+  line-height: 1.8;
+  color: rgba(240,236,228,0.85);
+  margin-bottom: 1rem;
+}
+.about-bio em { color: var(--accent); font-style: italic; }
+.about-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 1.2rem;
+}
+.about-tag {
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  border: 1px solid rgba(212,147,10,0.4);
+  padding: 0.25rem 0.65rem;
+  border-radius: 2px;
+}
+.about-sidebar { width: 200px; flex-shrink: 0; }
+.about-sidebar-heading {
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 1.2rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border);
+}
+.meta-row { margin-bottom: 1rem; }
+.meta-label {
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.2rem;
+}
+.meta-value { font-size: 0.82rem; font-weight: 400; color: var(--text); line-height: 1.5; }
+
+/* ───────────────────────────────────────────────
+   PAGE 3 — DISCOGRAPHY
+─────────────────────────────────────────────── */
+#p3 {
+  background: #0a0a0a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.disco-wrap {
+  max-width: 820px;
+  width: 100%;
+  padding: 2rem 3rem;
+}
+.disco-eyebrow {
+  font-size: 0.65rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.5rem;
+}
+.disco-heading {
+  font-family: 'Oswald', sans-serif;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 700;
+  margin-bottom: 2rem;
+}
+.disco-list { display: flex; flex-direction: column; }
+.disco-item {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  padding: 1rem 0.5rem;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  transition: background 0.2s;
+  border-radius: 4px;
+}
+.disco-item:hover { background: rgba(255,255,255,0.03); }
+.disco-item:first-child { border-top: 1px solid var(--border); }
+.disco-num {
+  font-family: 'Oswald', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: #333;
+  width: 24px;
+  text-align: center;
+  flex-shrink: 0;
+}
+.disco-art {
+  width: 56px; height: 56px;
+  flex-shrink: 0;
+  object-fit: cover;
+  border-radius: 2px;
+  background: #1a1a1a;
+}
+.disco-info { flex: 1; min-width: 0; }
+.disco-title {
+  font-family: 'Oswald', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.2;
+}
+.disco-meta { font-size: 0.72rem; color: var(--muted); margin-top: 0.2rem; }
+.disco-badge {
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #0a0a0a;
+  background: var(--accent);
+  padding: 0.2rem 0.5rem;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+.disco-go { font-size: 0.75rem; color: #333; flex-shrink: 0; }
+
+/* ───────────────────────────────────────────────
+   PAGES 4–7 — RELEASE SPREADS
+─────────────────────────────────────────────── */
+.release-page {
+  background: var(--bg);
+  display: flex;
+  align-items: stretch;
+}
+.release-art-side {
+  flex: 0 0 45%;
+  position: relative;
+  overflow: hidden;
+}
+.release-art-side img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.release-art-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, transparent 60%, var(--bg) 100%);
+}
+.release-info-side {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 3rem 3.5rem 3rem 2rem;
+  overflow-y: auto;
+}
+.release-eyebrow {
+  font-size: 0.6rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.6rem;
+}
+.release-title {
+  font-family: 'Oswald', sans-serif;
+  font-size: clamp(1.6rem, 3.5vw, 3rem);
+  font-weight: 700;
+  line-height: 1.05;
+  margin-bottom: 0.4rem;
+}
+.release-date {
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin-bottom: 1.4rem;
+  letter-spacing: 0.05em;
+}
+.release-tracklist {
+  list-style: none;
+  margin-bottom: 1.6rem;
+  border-top: 1px solid var(--border);
+}
+.release-tracklist li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.8rem;
+}
+.tl-num { color: #444; width: 18px; flex-shrink: 0; font-size: 0.7rem; }
+.tl-name { flex: 1; color: var(--text); }
+.tl-feat { font-size: 0.7rem; color: var(--muted); font-style: italic; }
+.tl-dur { color: var(--muted); font-size: 0.7rem; flex-shrink: 0; }
+.release-links-label {
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.6rem;
+}
+.release-links { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.rl-btn {
+  display: inline-block;
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.2s, border-color 0.2s;
+}
+.rl-btn:hover { color: var(--text); border-color: #444; }
+.rl-btn.bandcamp { color: #1da0c3; border-color: rgba(29,160,195,0.4); }
+.rl-btn.bandcamp:hover { color: #2bbfe6; border-color: rgba(29,160,195,0.8); }
+.rl-btn.spotify { color: #1db954; border-color: rgba(29,185,84,0.4); }
+.rl-btn.spotify:hover { color: #22d65f; border-color: rgba(29,185,84,0.8); }
+.rl-btn.apple { color: #fc3c44; border-color: rgba(252,60,68,0.4); }
+.rl-btn.apple:hover { color: #ff5058; border-color: rgba(252,60,68,0.8); }
+.rl-btn.ytmusic { color: #ff4040; border-color: rgba(255,64,64,0.4); }
+.rl-btn.ytmusic:hover { color: #ff5555; border-color: rgba(255,64,64,0.8); }
+
+.release-type-single .release-tracklist { display: none; }
+.release-single-desc {
+  font-size: 0.85rem;
+  font-weight: 300;
+  color: rgba(240,236,228,0.6);
+  line-height: 1.7;
+  margin-bottom: 1.6rem;
+}
+
+/* ───────────────────────────────────────────────
+   RESPONSIVE
+─────────────────────────────────────────────── */
+@media (max-width: 700px) {
+  .p0-left { padding: 0 2rem 0 1.5rem; }
+  .p0-right { padding: 0 1.5rem; }
+  .cd-case { width: min(55vmin, 260px); height: min(55vmin, 260px); }
+  .about-wrap { flex-direction: column; gap: 2rem; padding: 2rem 1.5rem; }
+  .about-sidebar { width: 100%; }
+  .disco-wrap { padding: 1.5rem; }
+  .release-page { flex-direction: column; }
+  .release-art-side { flex: 0 0 40%; }
+  .release-art-overlay { background: linear-gradient(to bottom, transparent 60%, var(--bg) 100%); }
+  .release-info-side { padding: 1.5rem 1.5rem 4rem; }
+}
+
+@media (max-width: 480px) {
+  #p0 { flex-direction: column-reverse; justify-content: center; gap: 2rem; }
+  .p0-left { align-items: center; padding: 0 1rem; }
+  .p0-artist { text-align: center; }
+  .p0-genres { justify-content: center; }
+  .p0-tagline { text-align: center; }
+  .p0-scroll-hint { justify-content: center; }
+  .p0-right { padding: 0; }
+}
+</style>
 </head>
 <body>
-<div id="cursor-dot"></div>
-<div id="scroll-progress"></div>
 
-<!-- ── Navigation ── -->
-<nav>
-  <a href="#hero" class="nav-logo">Don Ico</a>
-  <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
-    <span></span><span></span><span></span>
-  </button>
-  <ul class="nav-links" id="navLinks">
-    <li><a href="#about">About</a></li>
-    <li><a href="#music">Music</a></li>
-    <li><a href="#videos">Videos</a></li>
-    <li><a href="#gratitude">Gratitude</a></li>
-    <li><a href="#stream">Other Links</a></li>
-  </ul>
-</nav>
+<!-- ── NAV DOTS ── -->
+<div id="dots"></div>
 
-<!-- ── Hero ── -->
-<section id="hero">
-  <h1 class="hero-name">
-    <span>Don</span>
-    <span>Ico</span>
-  </h1>
-  <p class="hero-genres">Indie &nbsp;·&nbsp; Punk &nbsp;·&nbsp; Ska &nbsp;·&nbsp; Rock &nbsp;·&nbsp; DIY</p>
-  <a href="#music" class="hero-cta">
-    Listen Now
-    <svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true">
-      <path d="M1 12L12 1M12 1H4M12 1V9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-    </svg>
-  </a>
-  <div class="hero-scroll" aria-hidden="true">
-    <svg width="14" height="22" viewBox="0 0 14 22" fill="none">
-      <rect x="1" y="1" width="12" height="20" rx="6" stroke="currentColor" stroke-width="1.5"/>
-      <circle cx="7" cy="6" r="1.5" fill="currentColor"/>
-    </svg>
-    Scroll
-  </div>
-</section>
+<!-- ── ARROWS ── -->
+<button id="arrow-left" aria-label="Previous page">&#8592;</button>
+<button id="arrow-right" aria-label="Next page">&#8594;</button>
 
-<!-- ── About ── -->
-<section id="about">
-  <div class="container">
-    <p class="eyebrow">The Artist</p>
-    <h2 class="section-heading">About</h2>
-    <div class="about-grid">
-      <div class="about-body">
-        <p>Don Ico has been playing guitar since age 10, moving through bands over the years — <em>Anima Creed</em>, <em>Pennies 4 Jane</em>, <em>Downtools</em>, <em>Bazuka Joes</em>, <em>Sancho's Punani</em>, and others — each one adding to a range of influences and collaborations that would eventually shape his own voice.</p>
-        <p>Now writing and recording as a solo artist, Don Ico channels the raw frustration of the Filipino diaspora into protest anthems that blend indie rock, ska, and punk. His music confronts disinformation, systemic corruption, democratic erosion, and the ongoing fight for truth in the Philippines — not from despair, but from urgent, unflinching hope.</p>
-        <p>Releases are DIY at their core: name-your-price downloads, collaborative recordings with musicians across the Philippines and beyond, and a commitment to keeping music a tool for accountability.</p>
-        <div class="about-tags">
-          <span class="tag">Protest</span>
-          <span class="tag">Indie</span>
-          <span class="tag">Punk</span>
-          <span class="tag">Ska</span>
-          <span class="tag">Rock</span>
-          <span class="tag">Acoustic</span>
-          <span class="tag">DIY</span>
+<!-- ── BOOK ── -->
+<div id="book">
+
+  <!-- PAGE 0 · COVER -->
+  <div class="page" id="p0">
+    <div class="p0-left">
+      <div class="p0-artist">DON<br><span>ICO</span></div>
+      <div class="p0-genres">
+        <span class="p0-genre-tag">Indie</span>
+        <span class="p0-genre-tag">Punk</span>
+        <span class="p0-genre-tag">Ska</span>
+        <span class="p0-genre-tag">Rock</span>
+        <span class="p0-genre-tag">DIY</span>
+      </div>
+      <div class="p0-tagline">Protest Music from Singapore</div>
+      <div class="p0-scroll-hint">Scroll or swipe to open</div>
+    </div>
+    <div class="p0-right">
+      <div class="cd-case">
+        <div class="cd-spine"></div>
+        <div class="cd-front">
+          <img src="Drown You In Truth/Drown You In Truth Artwork - Final.png" alt="Don Ico — Drown You In Truth" loading="eager">
+          <div class="cd-sheen"></div>
+          <div class="cd-label-strip">Don Ico &nbsp;·&nbsp; Latest Release 2026</div>
         </div>
       </div>
-      <aside class="about-meta">
+    </div>
+  </div>
+
+  <!-- PAGE 1 · GLASS & RAIN -->
+  <div class="page" id="p1">
+    <canvas id="rain-canvas"></canvas>
+    <div class="glass-overlay"></div>
+    <div class="rain-content">
+      <div class="rain-eyebrow">Don Ico</div>
+      <div class="rain-title">Behind the glass<br>and <em>raindrops</em></div>
+      <div class="rain-quote">
+        Music from the margins. Protest from the diaspora.<br>
+        Truth from the other side of the glass.
+      </div>
+    </div>
+    <div class="page-nav-hint">Scroll to continue</div>
+  </div>
+
+  <!-- PAGE 2 · THE ARTIST -->
+  <div class="page" id="p2">
+    <div class="about-wrap">
+      <div class="about-main">
+        <div class="about-eyebrow">The Artist</div>
+        <h2 class="about-heading">About</h2>
+        <div class="about-bio">
+          <p>Don Ico has been playing guitar since age 10, moving through bands over the years — <em>Anima Creed</em>, <em>Pennies 4 Jane</em>, <em>Downtools</em>, <em>Bazuka Joes</em>, <em>Sancho's Punani</em>, and others — each one adding to a range of influences and collaborations that would eventually shape his own voice.</p>
+          <p>Now writing and recording as a solo artist, Don Ico channels the raw frustration of the Filipino diaspora into protest anthems that blend indie rock, ska, and punk. His music confronts disinformation, systemic corruption, democratic erosion, and the ongoing fight for truth in the Philippines — not from despair, but from urgent, unflinching hope.</p>
+          <p>Releases are DIY at their core: name-your-price downloads, collaborative recordings with musicians across the Philippines and beyond, and a commitment to keeping music a tool for accountability.</p>
+        </div>
+        <div class="about-tags">
+          <span class="about-tag">Indie Rock</span>
+          <span class="about-tag">Punk</span>
+          <span class="about-tag">Ska</span>
+          <span class="about-tag">Acoustic</span>
+          <span class="about-tag">DIY</span>
+          <span class="about-tag">Protest Music</span>
+        </div>
+      </div>
+      <aside class="about-sidebar">
+        <div class="about-sidebar-heading">Info</div>
         <div class="meta-row">
           <div class="meta-label">Based In</div>
           <div class="meta-value">Singapore</div>
@@ -809,1017 +722,293 @@
           <div class="meta-label">Music</div>
           <div class="meta-value">Name your price on Bandcamp</div>
         </div>
+        <div class="meta-row">
+          <div class="meta-label">Bandcamp</div>
+          <div class="meta-value"><a href="https://donico.bandcamp.com/" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:none;">donico.bandcamp.com</a></div>
+        </div>
       </aside>
     </div>
   </div>
-</section>
 
-<!-- ── Music ── -->
-<section id="music">
-  <div class="container">
-    <p class="eyebrow">Discography</p>
-    <h2 class="section-heading">Music</h2>
-    <div class="releases">
-
-      <!-- Drown You In Truth -->
-      <article class="card">
-        <div class="card-cover has-gallery" data-images='["Drown%20You%20In%20Truth/Drown%20You%20In%20Truth%20Artwork%20-%20Final.png"]'>
-          <img
-            src="Drown%20You%20In%20Truth/Drown%20You%20In%20Truth%20Artwork%20-%20Final.png"
-            alt="Drown You In Truth cover art"
-            loading="lazy"
-          >
-          <span class="badge new">Latest</span>
-        </div>
-        <div class="card-body">
-          <div class="card-date">October 10, 2026 &nbsp;·&nbsp; Single</div>
-          <h3 class="card-title">Drown You<br>In Truth</h3>
-          <p class="card-desc">Standing your ground when lies become louder than facts. Anger, resistance, and frustration turned into a song, with one simple message: truth eventually catches up.</p>
-          <div class="tracklist">
-            <div class="tl-head">Track</div>
-            <ul class="tl-list">
-              <li>
-                <span class="tl-name">Drown You In Truth</span>
-                <span class="tl-dur"></span>
-              </li>
-            </ul>
+  <!-- PAGE 3 · DISCOGRAPHY -->
+  <div class="page" id="p3">
+    <div class="disco-wrap">
+      <div class="disco-eyebrow">All Releases</div>
+      <h2 class="disco-heading">Discography</h2>
+      <div class="disco-list">
+        <div class="disco-item" data-goto="4">
+          <div class="disco-num">1</div>
+          <img class="disco-art" src="Drown You In Truth/Drown You In Truth Artwork - Final.png" alt="">
+          <div class="disco-info">
+            <div class="disco-title">Drown You In Truth</div>
+            <div class="disco-meta">Single &nbsp;·&nbsp; Oct 10, 2026</div>
           </div>
-          <div class="card-actions">
-            <a href="https://donico.bandcamp.com/track/drown-you-in-truth" target="_blank" rel="noopener" class="card-link">
-              Listen on Bandcamp
-              <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
-                <path d="M1 9L9 1M9 1H3M9 1V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </a>
-            <a href="https://open.spotify.com/album/4z8vlldoooS3CalkivZqwI" target="_blank" rel="noopener" class="card-link spotify">
-              Listen on Spotify
-              <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
-                <path d="M1 9L9 1M9 1H3M9 1V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </a>
-            <a href="https://music.apple.com/us/album/drown-you-in-truth/6827927810?i=6827927811" target="_blank" rel="noopener" class="card-link apple">
-              Listen on Apple Music
-              <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
-                <path d="M1 9L9 1M9 1H3M9 1V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </a>
-            <a href="https://music.youtube.com/playlist?list=OLAK5uy_k-5kT5S_fScNUdGXFe0dP0zh8txuQHxCs" target="_blank" rel="noopener" class="card-link ytmusic">
-              Listen on YouTube Music
-              <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
-                <path d="M1 9L9 1M9 1H3M9 1V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </a>
-          </div>
+          <span class="disco-badge">New</span>
+          <span class="disco-go">›</span>
         </div>
-      </article>
-
-      <!-- The Devil Is In The Detail -->
-      <article class="card">
-        <div class="card-cover has-gallery" data-images='["The%20Devil%20Is%20In%20The%20Detail/The%20Devil%20Is%20In%20The%20Detail%20Singe%20Cover%20-%20Final.jpg"]'>
-          <img
-            src="https://f4.bcbits.com/img/a1392049751_10.jpg"
-            alt="The Devil Is In The Detail cover art"
-            loading="lazy"
-          >
-          <span class="badge">Single</span>
-        </div>
-        <div class="card-body">
-          <div class="card-date">September 21, 2025 &nbsp;·&nbsp; Single</div>
-          <h3 class="card-title">The Devil Is In<br>The Detail</h3>
-          <p class="card-desc">A reflection on how corruption conceals itself within contracts, policies, and backroom dealings. It warns that silence can be complicity — scrutinize the fine print.</p>
-          <div class="tracklist">
-            <div class="tl-head">Track</div>
-            <ul class="tl-list">
-              <li>
-                <span class="tl-name">The Devil Is In The Detail</span>
-                <span class="tl-dur"></span>
-              </li>
-            </ul>
+        <div class="disco-item" data-goto="5">
+          <div class="disco-num">2</div>
+          <img class="disco-art" src="https://f4.bcbits.com/img/a1392049751_10.jpg" alt="">
+          <div class="disco-info">
+            <div class="disco-title">The Devil Is In The Detail</div>
+            <div class="disco-meta">Single &nbsp;·&nbsp; Sep 21, 2025</div>
           </div>
-          <div class="card-actions">
-            <a href="https://donico.bandcamp.com/track/the-devil-is-in-the-detail" target="_blank" rel="noopener" class="card-link">
-              Listen on Bandcamp
-              <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
-                <path d="M1 9L9 1M9 1H3M9 1V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </a>
-            <a href="https://open.spotify.com/album/2UcHdmfRKW82Ts5c7iDK9C" target="_blank" rel="noopener" class="card-link spotify">
-              Listen on Spotify
-              <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
-                <path d="M1 9L9 1M9 1H3M9 1V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </a>
-            <a href="https://music.apple.com/us/album/the-devil-is-in-the-detail-feat-christian-agapito/1852658051?i=1852658052" target="_blank" rel="noopener" class="card-link apple">
-              Listen on Apple Music
-              <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
-                <path d="M1 9L9 1M9 1H3M9 1V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </a>
-            <a href="https://music.youtube.com/playlist?list=OLAK5uy_lDK55RymcBUYNwCRuQE5hFFGSywlj4wBI" target="_blank" rel="noopener" class="card-link ytmusic">
-              Listen on YouTube Music
-              <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
-                <path d="M1 9L9 1M9 1H3M9 1V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </a>
-          </div>
+          <span class="disco-go">›</span>
         </div>
-      </article>
-
-      <!-- Before The Sunrise EP -->
-      <article class="card">
-        <div class="card-cover has-gallery" data-images='["Before%20The%20Sunrise/Front.png","Before%20The%20Sunrise/Back.png","Before%20The%20Sunrise/Inlay%20-%20L.png","Before%20The%20Sunrise/Inlay%20-%20R.png","Before%20The%20Sunrise/Leaflet%20-%20Front.png","Before%20The%20Sunrise/Leaflet%20-%20Back.png","Before%20The%20Sunrise/Leaflet%20%20-%20Inside%20L.png","Before%20The%20Sunrise/Leaflet%20-%20Inside%20R.png"]'>
-          <img
-            src="https://f4.bcbits.com/img/a2080358641_10.jpg"
-            alt="Before The Sunrise EP cover art"
-            loading="lazy"
-          >
-          <span class="badge">EP</span>
-        </div>
-        <div class="card-body">
-          <div class="card-date">January 23, 2025 &nbsp;·&nbsp; EP</div>
-          <h3 class="card-title">Before The Sunrise EP</h3>
-          <p class="card-desc">A searing journey through the dark complexities of modern-day society — fake news, corruption, the West Philippine Sea dispute, and moral ambiguity.</p>
-          <div class="tracklist">
-            <div class="tl-head">Tracks</div>
-            <ul class="tl-list">
-              <li>
-                <span class="tl-name">Disinformation This Information<em class="tl-feat">feat. December Ysabelle</em></span>
-                <span class="tl-dur">2:54</span>
-              </li>
-              <li>
-                <span class="tl-name">Raise Your Flag</span>
-                <span class="tl-dur">3:21</span>
-              </li>
-              <li>
-                <span class="tl-name">Oras Na<em class="tl-feat">feat. Christian Agapito, Path Basmayor, Elise Bruckert</em></span>
-                <span class="tl-dur">3:04</span>
-              </li>
-              <li>
-                <span class="tl-name">Shadows Of Deception</span>
-                <span class="tl-dur">2:29</span>
-              </li>
-              <li>
-                <span class="tl-name">In Limbo</span>
-                <span class="tl-dur">2:56</span>
-              </li>
-              <li>
-                <span class="tl-name">Walking Contradiction<em class="tl-feat">feat. Borgy Arevalo, Marvin Barrameda, Path Basmayor</em></span>
-                <span class="tl-dur">2:56</span>
-              </li>
-              <li>
-                <span class="tl-name">Disinformation This Information V.2<em class="tl-feat">feat. Dmitry Santos, Zoltan Pabon, December Ysabelle</em></span>
-                <span class="tl-dur">2:57</span>
-              </li>
-            </ul>
+        <div class="disco-item" data-goto="6">
+          <div class="disco-num">3</div>
+          <img class="disco-art" src="https://f4.bcbits.com/img/a2080358641_10.jpg" alt="">
+          <div class="disco-info">
+            <div class="disco-title">Before The Sunrise EP</div>
+            <div class="disco-meta">EP &nbsp;·&nbsp; Jan 23, 2025 &nbsp;·&nbsp; 7 tracks</div>
           </div>
-          <div class="card-actions">
-            <a href="https://donico.bandcamp.com/album/before-the-sunrise-ep" target="_blank" rel="noopener" class="card-link">
-              Listen on Bandcamp
-              <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
-                <path d="M1 9L9 1M9 1H3M9 1V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </a>
-            <a href="https://open.spotify.com/album/7LuTqMlysg3TucMRQlXeFk" target="_blank" rel="noopener" class="card-link spotify">
-              Listen on Spotify
-              <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
-                <path d="M1 9L9 1M9 1H3M9 1V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </a>
-            <a href="https://music.apple.com/us/album/before-the-sunrise/1832946633" target="_blank" rel="noopener" class="card-link apple">
-              Listen on Apple Music
-              <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
-                <path d="M1 9L9 1M9 1H3M9 1V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </a>
-            <a href="https://music.youtube.com/playlist?list=OLAK5uy_nclvzDyEV6CAA_Zi34Gg0B2iTN0-3Yqc4" target="_blank" rel="noopener" class="card-link ytmusic">
-              Listen on YouTube Music
-              <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
-                <path d="M1 9L9 1M9 1H3M9 1V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </a>
-          </div>
+          <span class="disco-go">›</span>
         </div>
-      </article>
-
-      <!-- Bagong Pag-Asa EP -->
-      <article class="card">
-        <div class="card-cover has-gallery" data-images='["Bagong%20Pag-Asa/1.png","Bagong%20Pag-Asa/2.png","Bagong%20Pag-Asa/5.png","Bagong%20Pag-Asa/4.png","Bagong%20Pag-Asa/3.png","Bagong%20Pag-Asa/7.png","Bagong%20Pag-Asa/8.png"]'>
-          <img
-            src="https://f4.bcbits.com/img/a0067663531_10.jpg"
-            alt="Bagong Pag-Asa EP cover art"
-            loading="lazy"
-          >
-          <span class="badge">EP</span>
-        </div>
-        <div class="card-body">
-          <div class="card-date">December 14, 2022 &nbsp;·&nbsp; EP</div>
-          <h3 class="card-title">Bagong Pag-Asa EP</h3>
-          <p class="card-desc">Born out of urgency — a call to action and an unwavering belief in the power of truth and resistance. Confronting Filipino political struggles while centering hope and collective resistance. Dedicated <em>For Leni</em>.</p>
-          <div class="tracklist">
-            <div class="tl-head">Tracks</div>
-            <ul class="tl-list">
-              <li>
-                <span class="tl-name">Bagong Pag-Asa</span>
-                <span class="tl-dur">3:36</span>
-              </li>
-              <li>
-                <span class="tl-name">Kalayaan</span>
-                <span class="tl-dur">2:43</span>
-              </li>
-              <li>
-                <span class="tl-name">Bagong Pag-Asa (Acoustic Version)<em class="tl-feat">feat. December Ysabelle</em></span>
-                <span class="tl-dur">3:41</span>
-              </li>
-              <li>
-                <span class="tl-name">Kalayaan (Acoustic Version)<em class="tl-feat">feat. December Ysabelle</em></span>
-                <span class="tl-dur">3:00</span>
-              </li>
-            </ul>
+        <div class="disco-item" data-goto="7">
+          <div class="disco-num">4</div>
+          <img class="disco-art" src="https://f4.bcbits.com/img/a0067663531_10.jpg" alt="">
+          <div class="disco-info">
+            <div class="disco-title">Bagong Pag-Asa EP</div>
+            <div class="disco-meta">EP &nbsp;·&nbsp; Dec 14, 2022 &nbsp;·&nbsp; 4 tracks</div>
           </div>
-          <div class="card-actions">
-            <a href="https://donico.bandcamp.com/album/bagong-pag-asa-ep" target="_blank" rel="noopener" class="card-link">
-              Listen on Bandcamp
-              <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
-                <path d="M1 9L9 1M9 1H3M9 1V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </a>
-            <a href="https://open.spotify.com/album/2laYiLXltguW1R7j5iI6N4" target="_blank" rel="noopener" class="card-link spotify">
-              Listen on Spotify
-              <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
-                <path d="M1 9L9 1M9 1H3M9 1V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </a>
-            <a href="https://music.apple.com/us/album/bagong-pag-asa-ep/1656816230" target="_blank" rel="noopener" class="card-link apple">
-              Listen on Apple Music
-              <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
-                <path d="M1 9L9 1M9 1H3M9 1V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </a>
-            <a href="https://music.youtube.com/playlist?list=OLAK5uy_n6E5UAAMuYfTTlqTGHgvW7LnwhFrfv5gk" target="_blank" rel="noopener" class="card-link ytmusic">
-              Listen on YouTube Music
-              <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
-                <path d="M1 9L9 1M9 1H3M9 1V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </a>
-          </div>
+          <span class="disco-go">›</span>
         </div>
-      </article>
-
+      </div>
     </div>
   </div>
-</section>
 
-<!-- ── Videos ── -->
-<section id="videos">
-  <div class="container">
-    <p class="eyebrow">Watch</p>
-    <h2 class="section-heading">Music Videos</h2>
-    <div class="videos-grid">
-
-      <div class="video-item">
-        <div class="video-wrap">
-          <iframe src="https://www.youtube.com/embed/xDFtZNEXAAw?enablejsapi=1" title="Binondo Loco" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-        </div>
-        <div class="video-title">Binondo Loco</div>
+  <!-- PAGE 4 · DROWN YOU IN TRUTH -->
+  <div class="page release-page release-type-single" id="p4">
+    <div class="release-art-side">
+      <img src="Drown You In Truth/Drown You In Truth Artwork - Final.png" alt="Drown You In Truth">
+      <div class="release-art-overlay"></div>
+    </div>
+    <div class="release-info-side">
+      <div class="release-eyebrow">Single &nbsp;·&nbsp; Latest Release</div>
+      <h2 class="release-title">Drown You<br>In Truth</h2>
+      <div class="release-date">October 10, 2026</div>
+      <div class="release-single-desc">
+        A visceral confrontation with manipulation and willful blindness — built on driving rhythms and unflinching honesty.
       </div>
-
-      <div class="video-item">
-        <div class="video-wrap">
-          <iframe src="https://www.youtube.com/embed/7ksb4n5xrH0?enablejsapi=1" title="Drown You In Truth" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-        </div>
-        <div class="video-title">Drown You In Truth</div>
+      <div class="release-links-label">Stream or Download</div>
+      <div class="release-links">
+        <a class="rl-btn bandcamp" href="https://donico.bandcamp.com/track/drown-you-in-truth" target="_blank" rel="noopener">Bandcamp</a>
+        <a class="rl-btn spotify" href="https://open.spotify.com/album/4z8vlldoooS3CalkivZqwI" target="_blank" rel="noopener">Spotify</a>
+        <a class="rl-btn apple" href="https://music.apple.com/us/album/drown-you-in-truth/6827927810?i=6827927811" target="_blank" rel="noopener">Apple Music</a>
+        <a class="rl-btn ytmusic" href="https://music.youtube.com/playlist?list=OLAK5uy_k-5kT5S_fScNUdGXFe0dP0zh8txuQHxCs" target="_blank" rel="noopener">YT Music</a>
       </div>
-
-      <div class="video-item">
-        <div class="video-wrap">
-          <iframe src="https://www.youtube.com/embed/Iv10Jdwlr8o?enablejsapi=1" title="The Devil Is In The Detail" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-        </div>
-        <div class="video-title">The Devil Is In The Detail</div>
-      </div>
-
-      <div class="video-item">
-        <div class="video-wrap">
-          <iframe src="https://www.youtube.com/embed/tg9R26GsElE?enablejsapi=1" title="Disinformation This Information V.2" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-        </div>
-        <div class="video-title">Disinformation This Information V.2</div>
-      </div>
-
-      <div class="video-item">
-        <div class="video-wrap">
-          <iframe src="https://www.youtube.com/embed/ElKITFQxjLM?enablejsapi=1" title="Oras Na" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-        </div>
-        <div class="video-title">Oras Na</div>
-      </div>
-
-      <div class="video-item">
-        <div class="video-wrap">
-          <iframe src="https://www.youtube.com/embed/RmfPHPKdvK4?enablejsapi=1" title="Raise Your Flag" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-        </div>
-        <div class="video-title">Raise Your Flag</div>
-      </div>
-
-      <div class="video-item">
-        <div class="video-wrap">
-          <iframe src="https://www.youtube.com/embed/LVl7LM_GF_Q?enablejsapi=1" title="Shadows of Deception" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-        </div>
-        <div class="video-title">Shadows of Deception</div>
-      </div>
-
-      <div class="video-item">
-        <div class="video-wrap">
-          <iframe src="https://www.youtube.com/embed/gz40eAkkub0?enablejsapi=1" title="Kalayaan" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-        </div>
-        <div class="video-title">Kalayaan</div>
-      </div>
-
-      <div class="video-item">
-        <div class="video-wrap">
-          <iframe src="https://www.youtube.com/embed/HCq2LtCmNwk?enablejsapi=1" title="Bagong Pag-Asa" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-        </div>
-        <div class="video-title">Bagong Pag-Asa</div>
-      </div>
-
     </div>
   </div>
-</section>
 
-<!-- ── Gratitude Gallery ── -->
-<!--
-  HOW TO ADD PHOTOS:
-  1. Create a folder named "gallery" next to this index.html file
-  2. Copy your photos into it (any name, any format: jpg/png/webp)
-  3. For each photo, add a <figure> block below following the pattern shown.
-     The data-name attribute is optional — it shows on hover.
-  4. The lightbox and responsive grid work automatically for any number of photos.
--->
-<section id="gratitude">
-  <div class="container">
-    <p class="eyebrow">Thank You</p>
-    <h2 class="section-heading">Gratitude Gallery</h2>
-    <p class="gallery-intro">
-      These are the people who believed in this music enough to hold it in their hands —
-      supporters who purchased a physical CD of <em>Before The Sunrise EP</em>.
-      Thank you for making this real.
-    </p>
-
-    <div class="gallery-grid" id="galleryGrid">
-
-      <figure class="gallery-item" data-name="Eboy, M50 &amp; Muloy">
-        <img src="Gratitude%20Gallery/1.%20Eboy-M50-Muloy.jpg" alt="Eboy, M50 &amp; Muloy" loading="lazy">
-        <figcaption><span class="caption-name">Eboy, M50 &amp; Muloy</span></figcaption>
-      </figure>
-
-      <figure class="gallery-item" data-name="Juyi">
-        <img src="Gratitude%20Gallery/2.%20Juyi.jpg" alt="Juyi" loading="lazy">
-        <figcaption><span class="caption-name">Juyi</span></figcaption>
-      </figure>
-
-      <figure class="gallery-item" data-name="Path">
-        <img src="Gratitude%20Gallery/3.%20Path.jpg" alt="Path" loading="lazy">
-        <figcaption><span class="caption-name">Path</span></figcaption>
-      </figure>
-
-      <figure class="gallery-item" data-name="Christian">
-        <img src="Gratitude%20Gallery/4.%20Christian.jpg" alt="Christian" loading="lazy">
-        <figcaption><span class="caption-name">Christian</span></figcaption>
-      </figure>
-
-      <figure class="gallery-item" data-name="Mush">
-        <img src="Gratitude%20Gallery/5.%20Mush.jpg" alt="Mush" loading="lazy">
-        <figcaption><span class="caption-name">Mush</span></figcaption>
-      </figure>
-
-      <figure class="gallery-item" data-name="Elise">
-        <img src="Gratitude%20Gallery/6.%20Elise.jpg" alt="Elise" loading="lazy">
-        <figcaption><span class="caption-name">Elise</span></figcaption>
-      </figure>
-
-      <figure class="gallery-item" data-name="Papoy">
-        <img src="Gratitude%20Gallery/7.%20Papoy.jpg" alt="Papoy" loading="lazy">
-        <figcaption><span class="caption-name">Papoy</span></figcaption>
-      </figure>
-
-      <figure class="gallery-item" data-name="Ron">
-        <img src="Gratitude%20Gallery/8.%20Ron.jpg" alt="Ron" loading="lazy">
-        <figcaption><span class="caption-name">Ron</span></figcaption>
-      </figure>
-
-      <figure class="gallery-item" data-name="Borgy">
-        <img src="Gratitude%20Gallery/9.%20Borgy.jpg" alt="Borgy" loading="lazy">
-        <figcaption><span class="caption-name">Borgy</span></figcaption>
-      </figure>
-
-      <figure class="gallery-item" data-name="Marvin">
-        <img src="Gratitude%20Gallery/10.%20Marvin.jpg" alt="Marvin" loading="lazy">
-        <figcaption><span class="caption-name">Marvin</span></figcaption>
-      </figure>
-
-      <figure class="gallery-item" data-name="Allie">
-        <img src="Gratitude%20Gallery/11.%20Allie.jpg" alt="Allie" loading="lazy">
-        <figcaption><span class="caption-name">Allie</span></figcaption>
-      </figure>
-
-      <figure class="gallery-item" data-name="JM &amp; Mac">
-        <img src="Gratitude%20Gallery/12.%20JM%20and%20Mac.jpg" alt="JM &amp; Mac" loading="lazy">
-        <figcaption><span class="caption-name">JM &amp; Mac</span></figcaption>
-      </figure>
-
-      <figure class="gallery-item" data-name="Meek">
-        <img src="Gratitude%20Gallery/13.%20Meek.jpg" alt="Meek" loading="lazy">
-        <figcaption><span class="caption-name">Meek</span></figcaption>
-      </figure>
-
-      <figure class="gallery-item" data-name="Dutch">
-        <img src="Gratitude%20Gallery/14.%20Dutch.jpg" alt="Dutch" loading="lazy">
-        <figcaption><span class="caption-name">Dutch</span></figcaption>
-      </figure>
-
-      <figure class="gallery-item" data-name="Bons">
-        <img src="Gratitude%20Gallery/15.%20Bons.jpg" alt="Bons" loading="lazy">
-        <figcaption><span class="caption-name">Bons</span></figcaption>
-      </figure>
-
-      <figure class="gallery-item" data-name="NJ">
-        <img src="Gratitude%20Gallery/16.%20NJ.jpg" alt="NJ" loading="lazy">
-        <figcaption><span class="caption-name">NJ</span></figcaption>
-      </figure>
-
-      <figure class="gallery-item" data-name="Doods">
-        <img src="Gratitude%20Gallery/17.%20Doods.jpg" alt="Doods" loading="lazy">
-        <figcaption><span class="caption-name">Doods</span></figcaption>
-      </figure>
-
-      <figure class="gallery-item" data-name="Pau, Van &amp; Steve">
-        <img src="Gratitude%20Gallery/18.%20Pau-Van-Steve.jpg" alt="Pau, Van &amp; Steve" loading="lazy">
-        <figcaption><span class="caption-name">Pau, Van &amp; Steve</span></figcaption>
-      </figure>
-
-      <figure class="gallery-item" data-name="Pipo">
-        <img src="Gratitude%20Gallery/19.%20Pipo.jpg" alt="Pipo" loading="lazy">
-        <figcaption><span class="caption-name">Pipo</span></figcaption>
-      </figure>
-
-      <figure class="gallery-item" data-name="Louie">
-        <img src="Gratitude%20Gallery/20.%20Louie.jpg" alt="Louie" loading="lazy">
-        <figcaption><span class="caption-name">Louie</span></figcaption>
-      </figure>
-
-      <figure class="gallery-item" data-name="Jazz">
-        <img src="Gratitude%20Gallery/21.%20Jazz.jpg" alt="Jazz" loading="lazy">
-        <figcaption><span class="caption-name">Jazz</span></figcaption>
-      </figure>
-
-      <figure class="gallery-item" data-name="Mickey">
-        <img src="Gratitude%20Gallery/22.%20Mickey.jpg" alt="Mickey" loading="lazy">
-        <figcaption><span class="caption-name">Mickey</span></figcaption>
-      </figure>
-
-      <figure class="gallery-item" data-name="Dong">
-        <img src="Gratitude%20Gallery/23.%20Dong.jpg" alt="Dong" loading="lazy">
-        <figcaption><span class="caption-name">Dong</span></figcaption>
-      </figure>
-
-      <figure class="gallery-item" data-name="Lloyd &amp; Ian">
-        <img src="Gratitude%20Gallery/24.%20Lloyd%20and%20Ian.jpg" alt="Lloyd &amp; Ian" loading="lazy">
-        <figcaption><span class="caption-name">Lloyd &amp; Ian</span></figcaption>
-      </figure>
-
-      <figure class="gallery-item" data-name="Japoy">
-        <img src="Gratitude%20Gallery/25.%20Japoy.jpg" alt="Japoy" loading="lazy">
-        <figcaption><span class="caption-name">Japoy</span></figcaption>
-      </figure>
-
-      <figure class="gallery-item" data-name="Xin">
-        <img src="Gratitude%20Gallery/26.%20Xin.jpg" alt="Xin" loading="lazy">
-        <figcaption><span class="caption-name">Xin</span></figcaption>
-      </figure>
-
-      <figure class="gallery-item" data-name="Bola">
-        <img src="Gratitude%20Gallery/27.%20Bola.jpg" alt="Bola" loading="lazy">
-        <figcaption><span class="caption-name">Bola</span></figcaption>
-      </figure>
-
-      <figure class="gallery-item" data-name="James">
-        <img src="Gratitude%20Gallery/28.%20James.jpg" alt="James" loading="lazy">
-        <figcaption><span class="caption-name">James</span></figcaption>
-      </figure>
-
-      <figure class="gallery-item" data-name="Jawaid Erwin">
-        <img src="Gratitude%20Gallery/29.%20Jawaid%20Erwin.jpg" alt="Jawaid Erwin" loading="lazy">
-        <figcaption><span class="caption-name">Jawaid Erwin</span></figcaption>
-      </figure>
-
-      <figure class="gallery-item" data-name="Mike">
-        <img src="Gratitude%20Gallery/30.%20Mike.jpg" alt="Mike" loading="lazy">
-        <figcaption><span class="caption-name">Mike</span></figcaption>
-      </figure>
-
-      <figure class="gallery-item" data-name="Muloy">
-        <img src="Gratitude%20Gallery/31.%20Muloy.jpg" alt="Muloy" loading="lazy">
-        <figcaption><span class="caption-name">Muloy</span></figcaption>
-      </figure>
-
-      <figure class="gallery-item" data-name="Rhany">
-        <img src="Gratitude%20Gallery/32.%20Rhany.jpg" alt="Rhany" loading="lazy">
-        <figcaption><span class="caption-name">Rhany</span></figcaption>
-      </figure>
-
-      <figure class="gallery-item" data-name="Nono">
-        <img src="Gratitude%20Gallery/33.%20Nono.jpg" alt="Nono" loading="lazy">
-        <figcaption><span class="caption-name">Nono</span></figcaption>
-      </figure>
-
-      <figure class="gallery-item" data-name="Utoy">
-        <img src="Gratitude%20Gallery/34.%20Utoy.jpg" alt="Utoy" loading="lazy">
-        <figcaption><span class="caption-name">Utoy</span></figcaption>
-      </figure>
-
-      <figure class="gallery-item" data-name="Ambo">
-        <img src="Gratitude%20Gallery/35.%20Ambo.jpg" alt="Ambo" loading="lazy">
-        <figcaption><span class="caption-name">Ambo</span></figcaption>
-      </figure>
-
-      <figure class="gallery-item" data-name="Jimbo">
-        <img src="Gratitude%20Gallery/36.%20Jimbo.jpg" alt="Jimbo" loading="lazy">
-        <figcaption><span class="caption-name">Jimbo</span></figcaption>
-      </figure>
-
-      <figure class="gallery-item" data-name="Ian">
-        <img src="Gratitude%20Gallery/37.%20Ian.jpg" alt="Ian" loading="lazy">
-        <figcaption><span class="caption-name">Ian</span></figcaption>
-      </figure>
-
-      <figure class="gallery-item" data-name="Butch">
-        <img src="Gratitude%20Gallery/38.%20Butch.jpg" alt="Butch" loading="lazy">
-        <figcaption><span class="caption-name">Butch</span></figcaption>
-      </figure>
-
-      <figure class="gallery-item" data-name="Fred">
-        <img src="Gratitude%20Gallery/39.%20Fred.jpg" alt="Fred" loading="lazy">
-        <figcaption><span class="caption-name">Fred</span></figcaption>
-      </figure>
-
-      <figure class="gallery-item" data-name="Mhond">
-        <img src="Gratitude%20Gallery/40.%20Mhond.jpg" alt="Mhond" loading="lazy">
-        <figcaption><span class="caption-name">Mhond</span></figcaption>
-      </figure>
-
-      <figure class="gallery-item" data-name="Joelle">
-        <img src="Gratitude%20Gallery/41.%20Joelle.jpg" alt="Joelle" loading="lazy">
-        <figcaption><span class="caption-name">Joelle</span></figcaption>
-      </figure>
-
-      <figure class="gallery-item" data-name="Bonks">
-        <img src="Gratitude%20Gallery/42.%20Bonks.jpg" alt="Bonks" loading="lazy">
-        <figcaption><span class="caption-name">Bonks</span></figcaption>
-      </figure>
-
-      <figure class="gallery-item" data-name="Elmer">
-        <img src="Gratitude%20Gallery/43.%20Elmer.jpg" alt="Elmer" loading="lazy">
-        <figcaption><span class="caption-name">Elmer</span></figcaption>
-      </figure>
-
-      <figure class="gallery-item" data-name="Butz">
-        <img src="Gratitude%20Gallery/44.%20Butz.jpeg" alt="Butz" loading="lazy">
-        <figcaption><span class="caption-name">Butz</span></figcaption>
-      </figure>
-
+  <!-- PAGE 5 · THE DEVIL IS IN THE DETAIL -->
+  <div class="page release-page release-type-single" id="p5">
+    <div class="release-art-side">
+      <img src="https://f4.bcbits.com/img/a1392049751_10.jpg" alt="The Devil Is In The Detail">
+      <div class="release-art-overlay"></div>
+    </div>
+    <div class="release-info-side">
+      <div class="release-eyebrow">Single</div>
+      <h2 class="release-title">The Devil Is In<br>The Detail</h2>
+      <div class="release-date">September 21, 2025 &nbsp;·&nbsp; feat. Christian Agapito</div>
+      <div class="release-single-desc">
+        A collaboration examining the machinery of deception — where the truth is buried in footnotes and fine print.
+      </div>
+      <div class="release-links-label">Stream or Download</div>
+      <div class="release-links">
+        <a class="rl-btn bandcamp" href="https://donico.bandcamp.com/track/the-devil-is-in-the-detail" target="_blank" rel="noopener">Bandcamp</a>
+        <a class="rl-btn spotify" href="https://open.spotify.com/album/2UcHdmfRKW82Ts5c7iDK9C" target="_blank" rel="noopener">Spotify</a>
+        <a class="rl-btn apple" href="https://music.apple.com/us/album/the-devil-is-in-the-detail-feat-christian-agapito/1852658051?i=1852658052" target="_blank" rel="noopener">Apple Music</a>
+        <a class="rl-btn ytmusic" href="https://music.youtube.com/playlist?list=OLAK5uy_lDK55RymcBUYNwCRuQE5hFFGSywlj4wBI" target="_blank" rel="noopener">YT Music</a>
+      </div>
     </div>
   </div>
-</section>
 
-<!-- Lightbox -->
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
-  <div class="lightbox-inner">
-    <button class="lightbox-close" id="lightboxClose" aria-label="Close">&times;</button>
-    <button class="lightbox-prev" id="lightboxPrev" aria-label="Previous">&#8592;</button>
-    <button class="lightbox-next" id="lightboxNext" aria-label="Next">&#8594;</button>
-    <img src="" alt="" id="lightboxImg">
-    <p class="lightbox-caption" id="lightboxCaption"></p>
+  <!-- PAGE 6 · BEFORE THE SUNRISE EP -->
+  <div class="page release-page" id="p6">
+    <div class="release-art-side">
+      <img src="https://f4.bcbits.com/img/a2080358641_10.jpg" alt="Before The Sunrise EP">
+      <div class="release-art-overlay"></div>
+    </div>
+    <div class="release-info-side">
+      <div class="release-eyebrow">EP &nbsp;·&nbsp; 7 Tracks</div>
+      <h2 class="release-title">Before The<br>Sunrise EP</h2>
+      <div class="release-date">January 23, 2025</div>
+      <ol class="release-tracklist">
+        <li><span class="tl-num">1</span><span class="tl-name">Disinformation This Information</span><span class="tl-feat">feat. December Ysabelle</span><span class="tl-dur">2:54</span></li>
+        <li><span class="tl-num">2</span><span class="tl-name">Raise Your Flag</span><span class="tl-dur">3:21</span></li>
+        <li><span class="tl-num">3</span><span class="tl-name">Oras Na</span><span class="tl-feat">feat. Christian Agapito, Path Basmayor, Elise Bruckert</span><span class="tl-dur">3:04</span></li>
+        <li><span class="tl-num">4</span><span class="tl-name">Shadows Of Deception</span><span class="tl-dur">2:29</span></li>
+        <li><span class="tl-num">5</span><span class="tl-name">In Limbo</span><span class="tl-dur">2:56</span></li>
+        <li><span class="tl-num">6</span><span class="tl-name">Walking Contradiction</span><span class="tl-feat">feat. Borgy Arevalo, Marvin Barrameda, Path Basmayor</span><span class="tl-dur">2:56</span></li>
+        <li><span class="tl-num">7</span><span class="tl-name">Disinformation This Information V.2</span><span class="tl-feat">feat. Dmitry Santos, Zoltan Pabon, December Ysabelle</span><span class="tl-dur">2:57</span></li>
+      </ol>
+      <div class="release-links-label">Stream or Download</div>
+      <div class="release-links">
+        <a class="rl-btn bandcamp" href="https://donico.bandcamp.com/album/before-the-sunrise-ep" target="_blank" rel="noopener">Bandcamp</a>
+        <a class="rl-btn spotify" href="https://open.spotify.com/album/7LuTqMlysg3TucMRQlXeFk" target="_blank" rel="noopener">Spotify</a>
+        <a class="rl-btn apple" href="https://music.apple.com/us/album/before-the-sunrise/1832946633" target="_blank" rel="noopener">Apple Music</a>
+        <a class="rl-btn ytmusic" href="https://music.youtube.com/playlist?list=OLAK5uy_nclvzDyEV6CAA_Zi34Gg0B2iTN0-3Yqc4" target="_blank" rel="noopener">YT Music</a>
+      </div>
+    </div>
   </div>
-</div>
 
+  <!-- PAGE 7 · BAGONG PAG-ASA EP -->
+  <div class="page release-page" id="p7">
+    <div class="release-art-side">
+      <img src="https://f4.bcbits.com/img/a0067663531_10.jpg" alt="Bagong Pag-Asa EP">
+      <div class="release-art-overlay"></div>
+    </div>
+    <div class="release-info-side">
+      <div class="release-eyebrow">EP &nbsp;·&nbsp; 4 Tracks</div>
+      <h2 class="release-title">Bagong<br>Pag-Asa EP</h2>
+      <div class="release-date">December 14, 2022</div>
+      <ol class="release-tracklist">
+        <li><span class="tl-num">1</span><span class="tl-name">Bagong Pag-Asa</span><span class="tl-dur">3:36</span></li>
+        <li><span class="tl-num">2</span><span class="tl-name">Kalayaan</span><span class="tl-dur">2:43</span></li>
+        <li><span class="tl-num">3</span><span class="tl-name">Bagong Pag-Asa Acoustic</span><span class="tl-feat">feat. December Ysabelle</span><span class="tl-dur">3:41</span></li>
+        <li><span class="tl-num">4</span><span class="tl-name">Kalayaan Acoustic</span><span class="tl-feat">feat. December Ysabelle</span><span class="tl-dur">3:00</span></li>
+      </ol>
+      <div class="release-links-label">Stream or Download</div>
+      <div class="release-links">
+        <a class="rl-btn bandcamp" href="https://donico.bandcamp.com/album/bagong-pag-asa-ep" target="_blank" rel="noopener">Bandcamp</a>
+        <a class="rl-btn spotify" href="https://open.spotify.com/album/2laYiLXltguW1R7j5iI6N4" target="_blank" rel="noopener">Spotify</a>
+        <a class="rl-btn apple" href="https://music.apple.com/us/album/bagong-pag-asa-ep/1656816230" target="_blank" rel="noopener">Apple Music</a>
+        <a class="rl-btn ytmusic" href="https://music.youtube.com/playlist?list=OLAK5uy_n6E5UAAMuYfTTlqTGHgvW7LnwhFrfv5gk" target="_blank" rel="noopener">YT Music</a>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /#book -->
 
 <script>
-  (function () {
-    const lightbox  = document.getElementById('lightbox');
-    const lbImg     = document.getElementById('lightboxImg');
-    const lbCaption = document.getElementById('lightboxCaption');
-    const lbClose   = document.getElementById('lightboxClose');
-    const lbPrev    = document.getElementById('lightboxPrev');
-    const lbNext    = document.getElementById('lightboxNext');
+// ── Page flip engine ──────────────────────────────────
+const TOTAL = 8;
+let current = 0;
+let flipping = false;
 
-    // Unified image list: [{src, caption}]
-    let images  = [];
-    let current = 0;
+const pages = Array.from({ length: TOTAL }, (_, i) => document.getElementById('p' + i));
+const dotsEl = document.getElementById('dots');
+const arrowL = document.getElementById('arrow-left');
+const arrowR = document.getElementById('arrow-right');
 
-    function show(index) {
-      current = (index + images.length) % images.length;
-      lbImg.src = images[current].src;
-      lbImg.alt = images[current].caption || '';
-      lbCaption.textContent = images[current].caption || '';
-      lbPrev.style.visibility = images.length > 1 ? 'visible' : 'hidden';
-      lbNext.style.visibility = images.length > 1 ? 'visible' : 'hidden';
-    }
+pages.forEach((_, i) => {
+  const d = document.createElement('div');
+  d.className = 'dot';
+  d.addEventListener('click', () => goTo(i));
+  dotsEl.appendChild(d);
+});
 
-    function open(imgArray, startIndex) {
-      images = imgArray;
-      show(startIndex || 0);
-      lightbox.classList.add('open');
-      document.body.style.overflow = 'hidden';
-    }
+function updateUI() {
+  document.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === current));
+  arrowL.classList.toggle('visible', current > 0);
+  arrowR.classList.toggle('visible', current < TOTAL - 1);
+}
 
-    function close() {
-      lightbox.classList.remove('open');
-      document.body.style.overflow = '';
-    }
+function setStates() {
+  pages.forEach((p, i) => {
+    p.classList.remove('active', 'past', 'future');
+    if (i === current) p.classList.add('active');
+    else if (i < current) p.classList.add('past');
+    else p.classList.add('future');
+  });
+}
 
-    // Gratitude Gallery
-    const grid = document.getElementById('galleryGrid');
-    if (grid) {
-      grid.addEventListener('click', function (e) {
-        const fig = e.target.closest('.gallery-item');
-        if (!fig) return;
-        const figs = Array.from(grid.querySelectorAll('.gallery-item'));
-        open(figs.map(f => ({ src: f.querySelector('img').src, caption: f.dataset.name || '' })),
-             figs.indexOf(fig));
-      });
-    }
+function goTo(idx) {
+  if (flipping || idx === current || idx < 0 || idx >= TOTAL) return;
+  flipping = true;
+  current = idx;
+  setStates();
+  updateUI();
+  setTimeout(() => { flipping = false; }, 700);
+}
 
-    // Album cover galleries
-    document.querySelectorAll('.card-cover.has-gallery').forEach(function (cover) {
-      cover.addEventListener('click', function () {
-        const srcs = JSON.parse(this.dataset.images);
-        open(srcs.map(function (s) { return { src: s, caption: '' }; }), 0);
-      });
-    });
+function next() { goTo(current + 1); }
+function prev() { goTo(current - 1); }
 
-    lbClose.addEventListener('click', close);
-    lbPrev.addEventListener('click', function () { show(current - 1); });
-    lbNext.addEventListener('click', function () { show(current + 1); });
-    lightbox.addEventListener('click', function (e) { if (e.target === lightbox) close(); });
-    document.addEventListener('keydown', function (e) {
-      if (!lightbox.classList.contains('open')) return;
-      if (e.key === 'Escape')     close();
-      if (e.key === 'ArrowLeft')  show(current - 1);
-      if (e.key === 'ArrowRight') show(current + 1);
-    });
+setStates();
+updateUI();
 
-    // Mouse wheel scrolls through images
-    var lastWheel = 0;
-    lightbox.addEventListener('wheel', function (e) {
-      if (images.length <= 1) return;
-      var now = Date.now();
-      if (now - lastWheel < 350) return;
-      lastWheel = now;
-      e.preventDefault();
-      if (e.deltaY > 0) show(current + 1);
-      else              show(current - 1);
-    }, { passive: false });
-  })();
-</script>
+// Discography click-through
+document.querySelectorAll('.disco-item[data-goto]').forEach(el => {
+  el.addEventListener('click', () => goTo(parseInt(el.dataset.goto)));
+});
 
-<!-- ── Stream & Download ── -->
-<section id="stream">
-  <div class="container">
-    <p class="eyebrow">Audio Streaming &amp; Download</p>
-    <h2 class="section-heading">Other Links</h2>
-    <div class="stream-grid">
+arrowL.addEventListener('click', prev);
+arrowR.addEventListener('click', next);
 
-      <a href="https://music.youtube.com/playlist?list=OLAK5uy_nclvzDyEV6CAA_Zi34Gg0B2iTN0-3Yqc4" target="_blank" rel="noopener" class="stream-link">
-        YouTube Music
-        <svg width="11" height="11" viewBox="0 0 11 11" fill="none"><path d="M1 10L10 1M10 1H3M10 1V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
+// Wheel
+let wheelCooldown = false;
+window.addEventListener('wheel', e => {
+  e.preventDefault();
+  if (flipping || wheelCooldown) return;
+  if (Math.abs(e.deltaY) < 20 && Math.abs(e.deltaX) < 20) return;
+  wheelCooldown = true;
+  setTimeout(() => { wheelCooldown = false; }, 800);
+  (e.deltaY > 0 || e.deltaX > 0) ? next() : prev();
+}, { passive: false });
 
-      <a href="https://music.apple.com/us/artist/don-ico/1632778884" target="_blank" rel="noopener" class="stream-link">
-        Apple Music
-        <svg width="11" height="11" viewBox="0 0 11 11" fill="none"><path d="M1 10L10 1M10 1H3M10 1V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
+// Keyboard
+window.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next();
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') prev();
+});
 
-      <a href="https://sptfy.bio/donico" target="_blank" rel="noopener" class="stream-link">
-        Spotify
-        <svg width="11" height="11" viewBox="0 0 11 11" fill="none"><path d="M1 10L10 1M10 1H3M10 1V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
-
-      <a href="https://music.amazon.com/albums/B0FLQMQ59R" target="_blank" rel="noopener" class="stream-link">
-        Amazon Music
-        <svg width="11" height="11" viewBox="0 0 11 11" fill="none"><path d="M1 10L10 1M10 1H3M10 1V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
-
-      <a href="https://donico.bandcamp.com/" target="_blank" rel="noopener" class="stream-link">
-        Bandcamp
-        <svg width="11" height="11" viewBox="0 0 11 11" fill="none"><path d="M1 10L10 1M10 1H3M10 1V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
-
-      <a href="https://soundcloud.com/donvico21" target="_blank" rel="noopener" class="stream-link">
-        SoundCloud
-        <svg width="11" height="11" viewBox="0 0 11 11" fill="none"><path d="M1 10L10 1M10 1H3M10 1V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
-
-      <a href="https://www.deezer.com/en/album/802233121" target="_blank" rel="noopener" class="stream-link">
-        Deezer
-        <svg width="11" height="11" viewBox="0 0 11 11" fill="none"><path d="M1 10L10 1M10 1H3M10 1V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
-
-      <a href="https://www.qobuz.com/us-en/album/before-the-sunrise-ep/r6ej8pazqtshc" target="_blank" rel="noopener" class="stream-link">
-        Qobuz
-        <svg width="11" height="11" viewBox="0 0 11 11" fill="none"><path d="M1 10L10 1M10 1H3M10 1V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
-
-      <a href="https://us.7digital.com/artist/don-ico/release/before-the-sunrise-58441042" target="_blank" rel="noopener" class="stream-link">
-        7digital
-        <svg width="11" height="11" viewBox="0 0 11 11" fill="none"><path d="M1 10L10 1M10 1H3M10 1V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
-
-    </div>
-  </div>
-</section>
-
-<!-- ── Footer ── -->
-<footer>
-  <div class="footer-inner">
-    <a href="#hero" class="footer-logo">Don Ico</a>
-    <ul class="footer-links">
-      <li><a href="https://donico.bandcamp.com" target="_blank" rel="noopener">Bandcamp</a></li>
-      <li><a href="https://www.facebook.com/photo/?fbid=10163048759159881&set=a.443456504880" target="_blank" rel="noopener">Facebook</a></li>
-    </ul>
-    <p class="footer-copy">Based in Singapore &nbsp;·&nbsp; Protest Music &nbsp;·&nbsp; DIY</p>
-  </div>
-</footer>
-
-
-<script>
-  // Hamburger nav toggle
-  (function () {
-    var toggle = document.getElementById('navToggle');
-    var links  = document.getElementById('navLinks');
-    if (!toggle || !links) return;
-    toggle.addEventListener('click', function () {
-      var open = links.classList.toggle('open');
-      toggle.classList.toggle('open', open);
-      toggle.setAttribute('aria-expanded', String(open));
-    });
-    links.querySelectorAll('a').forEach(function (a) {
-      a.addEventListener('click', function () {
-        links.classList.remove('open');
-        toggle.classList.remove('open');
-        toggle.setAttribute('aria-expanded', 'false');
-      });
-    });
-  })();
-
-  // Touch swipe for lightbox
-  (function () {
-    var lb = document.getElementById('lightbox');
-    var startX = 0;
-    lb.addEventListener('touchstart', function (e) {
-      startX = e.touches[0].clientX;
-    }, { passive: true });
-    lb.addEventListener('touchend', function (e) {
-      var dx = e.changedTouches[0].clientX - startX;
-      if (Math.abs(dx) < 40) return;
-      if (dx < 0) document.getElementById('lightboxNext').click();
-      else         document.getElementById('lightboxPrev').click();
-    }, { passive: true });
-  })();
-
-
-  // Custom cursor + chain trail (pointer devices only)
-  (function () {
-    if (!window.matchMedia('(hover: hover)').matches) return;
-    var dot = document.getElementById('cursor-dot');
-    var mx = -200, my = -200, pmx = -200, pmy = -200, velSmooth = 0;
-
-    /* Chain: cursor → ♩ → ♪ → ♫ → ♬
-       Each note lerps toward the element ahead of it, so the trail
-       naturally follows the mouse path and scales in length with speed. */
-    var CHAIN = [
-      { lerp: 1,    char: null  },  /* 0: cursor anchor          */
-      { lerp: 0.22, char: '♩'  },  /* 1: quarter  — closest     */
-      { lerp: 0.14, char: '♪'  },  /* 2: eighth                 */
-      { lerp: 0.09, char: '♫'  },  /* 3: beamed eighth          */
-      { lerp: 0.05, char: '♬'  },  /* 4: sixteenth — farthest   */
-    ];
-
-    /* Position state for each chain link */
-    var pos = CHAIN.map(function () { return { x: -200, y: -200 }; });
-
-    /* DOM elements for the 4 trail notes (chain[1..4]) */
-    var trailEls = CHAIN.slice(1).map(function (n) {
-      var el = document.createElement('div');
-      el.className = 'trail-note';
-      el.textContent = n.char;
-      document.body.appendChild(el);
-      return el;
-    });
-
-    document.addEventListener('mousemove', function (e) {
-      pmx = mx; pmy = my;
-      mx = e.clientX; my = e.clientY;
-      var dx = mx - pmx, dy = my - pmy;
-      velSmooth = velSmooth * 0.6 + Math.sqrt(dx * dx + dy * dy) * 0.4;
-      dot.style.left = mx + 'px';
-      dot.style.top  = my + 'px';
-      dot.style.opacity = '1';
-    });
-
-    (function animateTrail() {
-      velSmooth *= 0.88;
-
-      /* Anchor: chain[0] always sits at the cursor */
-      pos[0].x = mx; pos[0].y = my;
-
-      /* Each subsequent link follows the one ahead */
-      for (var i = 1; i < CHAIN.length; i++) {
-        pos[i].x += (pos[i - 1].x - pos[i].x) * CHAIN[i].lerp;
-        pos[i].y += (pos[i - 1].y - pos[i].y) * CHAIN[i].lerp;
-      }
-
-      /* Opacity:
-           moving  → all notes at full opacity (always visible while dragging)
-           stopped → fade to 0 as each note converges on cursor ("blend" effect) */
-      var moving = Math.min(1, velSmooth); /* 1 while moving, decays to 0 at rest */
-
-      for (var i = 0; i < trailEls.length; i++) {
-        var p   = pos[i + 1];
-        var dx  = mx - p.x, dy = my - p.y;
-        var dist = Math.sqrt(dx * dx + dy * dy);
-        var fadeOpacity = Math.min(1, dist / 8) * 0.8; /* fades within 8 px of cursor */
-        var opacity = 0.8 * moving + fadeOpacity * (1 - moving);
-        trailEls[i].style.left    = p.x + 'px';
-        trailEls[i].style.top     = p.y + 'px';
-        trailEls[i].style.opacity = String(opacity);
-      }
-
-      requestAnimationFrame(animateTrail);
-    })();
-
-    document.querySelectorAll('a, button, .card, .gallery-item, .card-link').forEach(function (el) {
-      el.addEventListener('mouseenter', function () { dot.classList.add('grow'); });
-      el.addEventListener('mouseleave', function () { dot.classList.remove('grow'); });
-    });
-  })();
-
-  // Scroll progress bar
-  (function () {
-    var bar = document.getElementById('scroll-progress');
-    window.addEventListener('scroll', function () {
-      var pct = window.scrollY / (document.body.scrollHeight - window.innerHeight) * 100;
-      bar.style.width = pct + '%';
-    }, { passive: true });
-  })();
-
-  // Active nav highlight
-  (function () {
-    var navLinks = document.querySelectorAll('.nav-links a');
-    var obs = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        var id = e.target.id;
-        navLinks.forEach(function (a) {
-          a.classList.toggle('active', a.getAttribute('href') === '#' + id);
-        });
-      });
-    }, { threshold: 0.35 });
-    document.querySelectorAll('section[id]').forEach(function (s) { obs.observe(s); });
-  })();
-
-  // Scramble helper
-  var _scrambleChars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ!@#';
-  var _scrambleActive = {};
-  function scrambleEl(el) {
-    var id = el.dataset.scrambleId || (el.dataset.scrambleId = Math.random().toString(36).slice(2));
-    if (_scrambleActive[id]) { clearInterval(_scrambleActive[id]); }
-    var orig = el.dataset.orig || el.textContent;
-    el.dataset.orig = orig;
-    var tickMs = 28;
-    var totalTicks = Math.round(1000 / tickMs); // 1 s
-    var resolvedAt = {};
-    for (var i = 0; i < orig.length; i++) {
-      if (orig[i] !== ' ') {
-        resolvedAt[i] = Math.floor(totalTicks * 0.15 + Math.random() * totalTicks * 0.85);
-      }
-    }
-    var iter = 0;
-    _scrambleActive[id] = setInterval(function () {
-      el.textContent = orig.split('').map(function (ch, i) {
-        if (ch === ' ') return ' ';
-        if (iter >= resolvedAt[i]) return orig[i];
-        return _scrambleChars[Math.floor(Math.random() * _scrambleChars.length)];
-      }).join('');
-      iter++;
-      if (iter > totalTicks) { clearInterval(_scrambleActive[id]); delete _scrambleActive[id]; el.textContent = orig; }
-    }, tickMs);
+// Touch
+let touchStartX = 0, touchStartY = 0;
+window.addEventListener('touchstart', e => {
+  touchStartX = e.touches[0].clientX;
+  touchStartY = e.touches[0].clientY;
+}, { passive: true });
+window.addEventListener('touchend', e => {
+  const dx = e.changedTouches[0].clientX - touchStartX;
+  const dy = e.changedTouches[0].clientY - touchStartY;
+  if (Math.abs(dy) > Math.abs(dx)) {
+    if (Math.abs(dy) > 40) { dy < 0 ? next() : prev(); }
+  } else {
+    if (Math.abs(dx) > 40) { dx < 0 ? next() : prev(); }
   }
+}, { passive: true });
 
+// ── Rain canvas ───────────────────────────────────────
+(function() {
+  const canvas = document.getElementById('rain-canvas');
+  const ctx = canvas.getContext('2d');
+  let drops = [];
 
-  // Scroll reveal
-  (function () {
-    // One-shot observer for cards, videos, gallery, eyebrows
-    var obs = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
-      });
-    }, { threshold: 0.1 });
+  function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    drops = Array.from({ length: 160 }, () => ({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      len: 10 + Math.random() * 25,
+      speed: 1.5 + Math.random() * 3.5,
+      opacity: 0.1 + Math.random() * 0.4,
+      width: 0.5 + Math.random() * 1,
+    }));
+  }
+  resize();
+  window.addEventListener('resize', resize);
 
-    // Bidirectional observer for section headings — re-scrambles every time
-    var headingObs = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) {
-          e.target.classList.add('visible');
-          var delay = parseInt(e.target.dataset.scrambleDelay || '0', 10);
-          setTimeout(function () { scrambleEl(e.target); }, delay);
-        } else {
-          e.target.classList.remove('visible');
-        }
-      });
-    }, { threshold: 0.5 });
-
-    document.querySelectorAll('.section-heading').forEach(function (el) {
-      el.classList.add('reveal'); headingObs.observe(el);
+  function drawRain() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    drops.forEach(d => {
+      ctx.beginPath();
+      ctx.moveTo(d.x, d.y);
+      ctx.lineTo(d.x - 1, d.y + d.len);
+      ctx.strokeStyle = `rgba(140,180,220,${d.opacity})`;
+      ctx.lineWidth = d.width;
+      ctx.stroke();
+      d.y += d.speed;
+      if (d.y > canvas.height + d.len) {
+        d.y = -d.len;
+        d.x = Math.random() * canvas.width;
+      }
     });
-    document.querySelectorAll('.hero-name span').forEach(function (el, i) {
-      el.dataset.scrambleDelay = i * 200;
-      headingObs.observe(el);
-    });
-    document.querySelectorAll('.eyebrow').forEach(function (el) {
-      el.classList.add('reveal'); obs.observe(el);
-    });
-    document.querySelectorAll('#music .card').forEach(function (el, i) {
-      el.classList.add('reveal');
-      if (i % 3 === 1) el.classList.add('d1');
-      if (i % 3 === 2) el.classList.add('d2');
-      obs.observe(el);
-    });
-    document.querySelectorAll('#videos .video-item').forEach(function (el, i) {
-      el.classList.add('reveal');
-      if (i % 3 === 1) el.classList.add('d1');
-      if (i % 3 === 2) el.classList.add('d2');
-      obs.observe(el);
-    });
-
-    document.querySelectorAll('.gallery-item').forEach(function (el, i) {
-      el.classList.add('reveal');
-      if (i % 4 === 1) el.classList.add('d1');
-      if (i % 4 === 2) el.classList.add('d2');
-      obs.observe(el);
-    });
-  })();
-
-  /* Click-to-fullscreen with auto-stop */
-  (function () {
-    function pauseOthers(exceptFrame) {
-      document.querySelectorAll('.video-wrap iframe').forEach(function (f) {
-        if (f !== exceptFrame) {
-          f.contentWindow.postMessage(
-            JSON.stringify({ event: 'command', func: 'pauseVideo', args: [] }), '*'
-          );
-        }
-      });
-    }
-
-    /* Transparent overlay on each video — intercepts first click,
-       goes fullscreen, plays, then removes itself */
-    document.querySelectorAll('.video-wrap').forEach(function (wrap) {
-      var overlay = document.createElement('div');
-      overlay.className = 'video-click-overlay';
-      wrap.appendChild(overlay);
-
-      overlay.addEventListener('click', function () {
-        overlay.remove();
-        var iframe = wrap.querySelector('iframe');
-        pauseOthers(iframe);
-        var el = iframe;
-        if (el.requestFullscreen) el.requestFullscreen();
-        else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
-        else if (el.mozRequestFullScreen) el.mozRequestFullScreen();
-        else if (el.msRequestFullscreen) el.msRequestFullscreen();
-        setTimeout(function () {
-          iframe.contentWindow.postMessage(
-            JSON.stringify({ event: 'command', func: 'playVideo', args: [] }), '*'
-          );
-        }, 200);
-      });
-    });
-
-    /* Belt-and-suspenders: also stop others when any video starts playing */
-    window.addEventListener('message', function (e) {
-      if (e.origin !== 'https://www.youtube.com') return;
-      try {
-        var d = JSON.parse(e.data);
-        if (d.event === 'onStateChange' && d.info === 1) {
-          document.querySelectorAll('.video-wrap iframe').forEach(function (f) {
-            if (f.contentWindow !== e.source) {
-              f.contentWindow.postMessage(
-                JSON.stringify({ event: 'command', func: 'pauseVideo', args: [] }), '*'
-              );
-            }
-          });
-        }
-      } catch (err) {}
-    });
-  })();
-
+    requestAnimationFrame(drawRain);
+  }
+  drawRain();
+})();
 </script>
 </body>
 </html>
