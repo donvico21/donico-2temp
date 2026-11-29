@@ -728,12 +728,12 @@ function goTo(idx) {
   if (flipping || idx === current || idx < 0 || idx >= TOTAL) return;
   flipping = true;
 
-  const from = current;   // committed page — do NOT update until animation ends
+  const from = current;
   const to   = idx;
   const fwd  = to > from;
   const dir  = fwd ? 'forward' : 'backward';
 
-  // Snap non-adjacent pages instantly — avoids spurious 180° spins
+  // Snap non-adjacent pages instantly
   pages.forEach((p, i) => {
     if (i === from || i === to) return;
     p.style.transition = 'none';
@@ -744,70 +744,101 @@ function goTo(idx) {
   const fromPage = pages[from];
   const toPage   = pages[to];
 
-  // fromPage stays FULLY VISIBLE (no clip-path) — covers the entire viewport
-  fromPage.style.zIndex     = '10';
-  fromPage.style.clipPath   = '';
-  fromPage.style.transform  = 'rotateY(0deg)';
-  fromPage.style.transition = 'none';
-
-  // toPage sits hidden underneath; revealed only after animation completes
+  // ── LAYER 1: toPage — stationary destination, fully visible underneath ──
   toPage.style.transition = 'none';
   toPage.classList.remove('active', 'past', 'future');
   toPage.style.transform  = 'rotateY(0deg)';
-  toPage.style.zIndex     = '5';
-  toPage.style.opacity    = '0';
-  void toPage.offsetHeight;
+  toPage.style.zIndex     = '2';
+  toPage.style.opacity    = '1';
 
-  // ── BUILD LEAF ──────────────────────────────────────────────────────────────
-  // A half-viewport element that pivots around the spine.
-  // Front face = snapshot of fromPage's half. Back face = dark texture.
-  // fromPage behind it covers the stationary half throughout the flip.
-  // ──────────────────────────────────────────────────────────────────────────
+  // fromPage is hidden — the shield and leaf now own its visual appearance
+  fromPage.style.zIndex      = '-1';
+  fromPage.style.opacity     = '0';
+  fromPage.style.pointerEvents = 'none';
+  void fromPage.offsetHeight;
+
+  // ── LAYER 2: shield — static snapshot of fromPage's non-flipping half ──
+  // fwd: covers left half (stays stationary while right half flips)
+  // bwd: covers right half (stays stationary while left half flips)
+  const shield = document.createElement('div');
+  shield.style.cssText = [
+    'position:fixed;top:0;bottom:0;z-index:5;overflow:hidden;pointer-events:none;',
+    fwd ? 'left:0;right:50%;' : 'left:50%;right:0;',
+  ].join('');
+
+  const shieldClone = fromPage.cloneNode(true);
+  // fwd: left=0 shows left half. bwd: left=-100% shifts clone so right half shows.
+  shieldClone.style.cssText = [
+    'position:absolute;top:0;bottom:0;right:auto;',
+    'width:200%;height:100%;',
+    fwd ? 'left:0;' : 'left:-100%;',
+    'transform:none;transition:none;clip-path:none;opacity:1;',
+    'pointer-events:none;z-index:auto;backface-visibility:visible;will-change:auto;',
+  ].join('');
+  shieldClone.classList.remove('active', 'past', 'future');
+  shield.appendChild(shieldClone);
+  document.body.appendChild(shield);
+
+  // ── LAYER 3: leaf — the flipping half, preserve-3d, pivots at the spine ──
   const leaf = document.createElement('div');
   leaf.style.cssText = [
-    'position:fixed;top:0;bottom:0;z-index:20;pointer-events:none;',
+    'position:fixed;top:0;bottom:0;z-index:10;pointer-events:none;',
     fwd ? 'left:50%;right:0;' : 'left:0;right:50%;',
     'transform-style:preserve-3d;',
     fwd ? 'transform-origin:left center;' : 'transform-origin:right center;',
     'transform:perspective(1500px) rotateY(0deg);',
   ].join('');
 
-  // Front face: overflow-hidden wrapper that crops the clone to this half-width
+  // Front face: fromPage's flipping half (visible 0°→90°)
   const front = document.createElement('div');
   front.style.cssText = 'position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;';
-
-  // Clone of fromPage sized to 100vw, offset so the correct half shows through front.
-  // front is 50vw wide; left:-100% = -50vw → clone left-edge at viewport left-edge.
-  const clone = fromPage.cloneNode(true);
-  clone.style.cssText = [
+  const frontClone = fromPage.cloneNode(true);
+  // fwd: left=-100% offsets so the right half of the full-page clone shows through.
+  // bwd: left=0 shows the left half naturally.
+  frontClone.style.cssText = [
     'position:absolute;top:0;bottom:0;right:auto;',
     'width:200%;height:100%;',
     fwd ? 'left:-100%;' : 'left:0;',
     'transform:none;transition:none;clip-path:none;opacity:1;',
     'pointer-events:none;z-index:auto;backface-visibility:visible;will-change:auto;',
   ].join('');
-  clone.classList.remove('active', 'past', 'future');
-  front.appendChild(clone);
+  frontClone.classList.remove('active', 'past', 'future');
+  front.appendChild(frontClone);
 
-  // Back face: visible once leaf rotates past 90°
+  // Back face: toPage's opposite half — what lands after the full 180° flip (visible 90°→180°).
+  // Double-rotation math: back face +180° + leaf -180°/+180° = 0° net, so content is not mirrored.
+  // fwd back face: left=0 shows toPage left half (the new left page after the flip).
+  // bwd back face: left=-100% shows toPage right half (the new right page after the flip).
   const back = document.createElement('div');
   back.style.cssText = [
-    'position:absolute;inset:0;',
-    'background:linear-gradient(135deg,#1c1c1c 0%,#080808 100%);',
+    'position:absolute;inset:0;overflow:hidden;',
     'transform:rotateY(180deg);backface-visibility:hidden;',
   ].join('');
+  const backClone = toPage.cloneNode(true);
+  backClone.style.cssText = [
+    'position:absolute;top:0;bottom:0;right:auto;',
+    'width:200%;height:100%;',
+    fwd ? 'left:0;' : 'left:-100%;',
+    'transform:none;transition:none;clip-path:none;opacity:1;',
+    'pointer-events:none;z-index:auto;backface-visibility:visible;will-change:auto;',
+  ].join('');
+  backClone.classList.remove('active', 'past', 'future');
+  back.appendChild(backClone);
 
   leaf.appendChild(front);
   leaf.appendChild(back);
   document.body.appendChild(leaf);
-  void leaf.offsetHeight; // force reflow before transition
+  void leaf.offsetHeight;
 
   addFoldShadow(dir);
 
   leaf.style.transition = 'transform 0.52s ease-in';
-  leaf.style.transform  = fwd ? 'perspective(1500px) rotateY(-180deg)' : 'perspective(1500px) rotateY(180deg)';
+  leaf.style.transform  = fwd
+    ? 'perspective(1500px) rotateY(-180deg)'
+    : 'perspective(1500px) rotateY(180deg)';
 
   setTimeout(() => {
+    shield.remove();
     leaf.remove();
 
     current = to; // commit page state only after animation completes
