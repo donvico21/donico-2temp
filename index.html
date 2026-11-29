@@ -547,6 +547,67 @@ nav {
   color: rgba(255,255,255,.55); white-space: nowrap;
 }
 
+/* ── CD Booklet Viewer ── */
+#cdb {
+  position: fixed; inset: 0; z-index: 10050;
+  background: #000;
+  display: none;
+  overflow: hidden;
+}
+#cdb.open { display: block; }
+.cdb-book {
+  position: absolute; inset: 0;
+  perspective: 1600px;
+  perspective-origin: 50% 50%;
+}
+.cdb-spread {
+  position: absolute; inset: 0;
+  display: flex;
+  transform: rotateY(90deg);
+  transform-origin: 50% 50%;
+  backface-visibility: hidden;
+  pointer-events: none;
+  will-change: transform;
+  transition: transform 0.52s ease-in-out;
+}
+.cdb-spread.active  { transform: rotateY(0deg); pointer-events: all; z-index: 10; }
+.cdb-spread.past    { transform: rotateY(-90deg); z-index: 5; }
+.cdb-spread.future  { transform: rotateY(90deg); z-index: 1; }
+.cdb-panel { flex: 1; position: relative; overflow: hidden; }
+.cdb-panel.solo { flex: 2; }
+.cdb-panel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.cdb-close, .cdb-nav {
+  position: fixed; z-index: 10060;
+  background: rgba(0,0,0,.55); border: 1px solid rgba(255,255,255,.18);
+  color: rgba(255,255,255,.75); font-size: 1.1rem; line-height: 1;
+  width: 2.4rem; height: 2.4rem; border-radius: 50%; cursor: pointer;
+  display: none; align-items: center; justify-content: center;
+  transition: color .2s, border-color .2s;
+}
+.cdb-close { top: 1.25rem; right: 1.5rem; }
+.cdb-nav   { top: 50%; transform: translateY(-50%); opacity: 0; pointer-events: none; transition: color .2s, border-color .2s, opacity .2s; }
+.cdb-nav.prev { left: 1.5rem; }
+.cdb-nav.next { right: 1.5rem; }
+#cdb.open .cdb-close, #cdb.open .cdb-nav { display: flex; }
+#cdb.open .cdb-nav.visible { opacity: 1; pointer-events: all; }
+.cdb-close:hover, .cdb-nav:hover { color: #fff; border-color: rgba(255,255,255,.45); }
+.cdb-counter {
+  position: fixed; bottom: 1.25rem; left: 50%; transform: translateX(-50%);
+  z-index: 10060; font-size: .65rem; letter-spacing: .2em; text-transform: uppercase;
+  color: rgba(255,255,255,.45); display: none; pointer-events: none;
+}
+#cdb.open .cdb-counter { display: block; }
+.release-art-side[data-cdb] { cursor: pointer; }
+.cdb-hint {
+  position: absolute; inset: 0;
+  display: flex; align-items: flex-end; justify-content: flex-start;
+  padding: 1.5rem;
+  background: linear-gradient(to top, rgba(0,0,0,.55) 0%, transparent 40%);
+  opacity: 0; transition: opacity .3s; pointer-events: none;
+}
+.release-art-side[data-cdb]:hover .cdb-hint { opacity: 1; }
+.cdb-hint span { font-size: .6rem; letter-spacing: .22em; text-transform: uppercase; color: rgba(255,255,255,.7); }
+
 /* ── Responsive ── */
 @media (max-width: 768px) {
   #p1 { grid-template-columns: 1fr; }
@@ -796,8 +857,9 @@ nav {
       </div>
       </div><!-- /.cd-page -->
     </div>
-    <div class="release-art-side">
+    <div class="release-art-side" data-cdb="5" onclick="openCDB(5)">
       <img class="artwork-square" src="https://f4.bcbits.com/img/a2080358641_10.jpg" alt="Before The Sunrise EP">
+      <div class="cdb-hint"><span>View CD booklet</span></div>
     </div>
   </div>
 
@@ -824,8 +886,9 @@ nav {
       </div>
       </div><!-- /.cd-page -->
     </div>
-    <div class="release-art-side">
+    <div class="release-art-side" data-cdb="6" onclick="openCDB(6)">
       <img class="artwork-square" src="https://f4.bcbits.com/img/a0067663531_10.jpg" alt="Bagong Pag-Asa EP">
+      <div class="cdb-hint"><span>View CD booklet</span></div>
     </div>
   </div>
 
@@ -1138,6 +1201,15 @@ nav {
 
 </div><!-- /#book -->
 
+<!-- CD Booklet Viewer -->
+<div id="cdb">
+  <div class="cdb-book"></div>
+  <button class="cdb-close" aria-label="Close booklet">&times;</button>
+  <button class="cdb-nav prev" aria-label="Previous spread">&#8592;</button>
+  <button class="cdb-nav next" aria-label="Next spread">&#8594;</button>
+  <span class="cdb-counter" id="cdb-counter"></span>
+</div>
+
 <!-- Lightbox -->
 <div id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
   <button id="lb-close" aria-label="Close">&times;</button>
@@ -1224,6 +1296,7 @@ function addFoldShadow(dir) {
 
 function goTo(idx) {
   if (document.getElementById('lb') && document.getElementById('lb').classList.contains('open')) return;
+  if (document.getElementById('cdb') && document.getElementById('cdb').classList.contains('open')) return;
   if (flipping || idx === current || idx < 0 || idx >= TOTAL) return;
   flipping = true;
 
@@ -1512,6 +1585,113 @@ window.addEventListener('touchend', e => {
     if (e.key === 'ArrowLeft')  show(cur - 1);
     if (e.key === 'ArrowRight') show(cur + 1);
   });
+})();
+
+// ── CD Booklet Viewer ────────────────────────────────
+(function () {
+  var BTS_SPREADS = [
+    { l: 'Before The Sunrise/Inlay - L.png',          r: 'Before The Sunrise/Inlay - R.png' },
+    { l: 'Before The Sunrise/Leaflet  - Inside L.png', r: 'Before The Sunrise/Leaflet - Inside R.png' },
+    { l: 'Before The Sunrise/Leaflet - Back.png',      r: 'Before The Sunrise/Leaflet - Front.png' },
+    { l: 'Before The Sunrise/Back.png',                r: null }
+  ];
+  var BPA_SPREADS = [
+    { l: 'Bagong Pag-Asa/1.png', r: 'Bagong Pag-Asa/2.png' },
+    { l: 'Bagong Pag-Asa/3.png', r: 'Bagong Pag-Asa/4.png' },
+    { l: 'Bagong Pag-Asa/5.png', r: 'Bagong Pag-Asa/7.png' },
+    { l: 'Bagong Pag-Asa/8.png', r: null }
+  ];
+  var EP_SPREADS = { 5: BTS_SPREADS, 6: BPA_SPREADS };
+
+  var cdbCurrent = 0, cdbSpreads = [], cdbFlipping = false, cdbWheelCooldown = false;
+  var overlay = document.getElementById('cdb');
+  var book    = overlay.querySelector('.cdb-book');
+  var counter = document.getElementById('cdb-counter');
+
+  window.openCDB = function (epIdx) {
+    cdbSpreads = EP_SPREADS[epIdx] || [];
+    if (!cdbSpreads.length) return;
+    cdbCurrent = 0;
+    buildSpreads();
+    overlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  };
+
+  function closeCDB() {
+    overlay.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function buildSpreads() {
+    book.innerHTML = '';
+    cdbSpreads.forEach(function (s, i) {
+      var div = document.createElement('div');
+      div.className = 'cdb-spread' + (i === 0 ? ' active' : ' future');
+      if (s.r) {
+        div.innerHTML =
+          '<div class="cdb-panel"><img src="' + s.l + '" alt=""></div>' +
+          '<div class="cdb-panel"><img src="' + s.r + '" alt=""></div>';
+      } else {
+        div.innerHTML = '<div class="cdb-panel solo"><img src="' + s.l + '" alt=""></div>';
+      }
+      book.appendChild(div);
+    });
+    updateCDB();
+  }
+
+  function updateCDB() {
+    overlay.querySelector('.cdb-nav.prev').classList.toggle('visible', cdbCurrent > 0);
+    overlay.querySelector('.cdb-nav.next').classList.toggle('visible', cdbCurrent < cdbSpreads.length - 1);
+    counter.textContent = (cdbCurrent + 1) + ' / ' + cdbSpreads.length;
+  }
+
+  function cdbGoTo(idx) {
+    if (cdbFlipping || idx === cdbCurrent || idx < 0 || idx >= cdbSpreads.length) return;
+    cdbFlipping = true;
+    var spreads = book.querySelectorAll('.cdb-spread');
+    var fwd = idx > cdbCurrent;
+    spreads[cdbCurrent].className = 'cdb-spread ' + (fwd ? 'past' : 'future');
+    spreads[idx].className = 'cdb-spread active';
+    cdbCurrent = idx;
+    setTimeout(function () { cdbFlipping = false; }, 560);
+    updateCDB();
+  }
+
+  overlay.querySelector('.cdb-close').addEventListener('click', closeCDB);
+  overlay.querySelector('.cdb-nav.prev').addEventListener('click', function () { cdbGoTo(cdbCurrent - 1); });
+  overlay.querySelector('.cdb-nav.next').addEventListener('click', function () { cdbGoTo(cdbCurrent + 1); });
+  overlay.addEventListener('click', function (e) { if (e.target === overlay) closeCDB(); });
+
+  overlay.addEventListener('wheel', function (e) {
+    e.preventDefault(); e.stopPropagation();
+    if (cdbFlipping || cdbWheelCooldown) return;
+    if (Math.abs(e.deltaY) < 15 && Math.abs(e.deltaX) < 15) return;
+    cdbWheelCooldown = true;
+    setTimeout(function () { cdbWheelCooldown = false; }, 800);
+    (e.deltaY > 0 || e.deltaX > 0) ? cdbGoTo(cdbCurrent + 1) : cdbGoTo(cdbCurrent - 1);
+  }, { passive: false });
+
+  document.addEventListener('keydown', function (e) {
+    if (!overlay.classList.contains('open')) return;
+    e.stopPropagation();
+    if (e.key === 'Escape')    closeCDB();
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') cdbGoTo(cdbCurrent + 1);
+    if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')   cdbGoTo(cdbCurrent - 1);
+  });
+
+  var ctx = 0, cty = 0;
+  overlay.addEventListener('touchstart', function (e) {
+    ctx = e.touches[0].clientX; cty = e.touches[0].clientY;
+  }, { passive: true });
+  overlay.addEventListener('touchend', function (e) {
+    var dx = e.changedTouches[0].clientX - ctx;
+    var dy = e.changedTouches[0].clientY - cty;
+    if (Math.abs(dy) > Math.abs(dx)) {
+      if (Math.abs(dy) > 40) { dy < 0 ? cdbGoTo(cdbCurrent + 1) : cdbGoTo(cdbCurrent - 1); }
+    } else {
+      if (Math.abs(dx) > 40) { dx < 0 ? cdbGoTo(cdbCurrent + 1) : cdbGoTo(cdbCurrent - 1); }
+    }
+  }, { passive: true });
 })();
 </script>
 </body>
