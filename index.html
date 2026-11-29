@@ -360,7 +360,8 @@ nav {
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  object-position: center;
   display: block;
 }
 .release-info-side {
@@ -557,7 +558,9 @@ nav {
 .bk-left, .bk-right { flex: 0 0 50%; position: relative; overflow: hidden; }
 .bk-left img, .bk-right img {
   position: absolute; inset: 0;
-  width: 100%; height: 100%; object-fit: cover; display: block;
+  width: 100%; height: 100%;
+  object-fit: contain; object-position: center;
+  display: block;
 }
 .release-art-side.bk-entry { cursor: pointer; }
 .cdb-hint {
