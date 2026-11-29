@@ -554,12 +554,20 @@ nav {
   display: flex;
   background: #000;
   opacity: 0; z-index: -99; pointer-events: none;
+  padding-top: 4.5rem;   /* clear the fixed nav */
 }
 .bk-left, .bk-right { flex: 0 0 50%; position: relative; overflow: hidden; }
-.bk-left img, .bk-right img {
+/* Anchor each half to the spine so images meet at center with no gap */
+.bk-left img {
   position: absolute; inset: 0;
   width: 100%; height: 100%;
-  object-fit: contain; object-position: center;
+  object-fit: contain; object-position: right center;
+  display: block;
+}
+.bk-right img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: contain; object-position: left center;
   display: block;
 }
 .release-art-side.bk-entry { cursor: pointer; }
