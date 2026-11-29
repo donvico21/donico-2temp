@@ -570,6 +570,14 @@ nav {
   object-fit: contain; object-position: left center;
   display: block;
 }
+/* Full-spread single image spanning entire booklet width */
+.bk-full { flex: 0 0 100%; position: relative; overflow: hidden; }
+.bk-full img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: contain; object-position: center;
+  display: block;
+}
 .release-art-side.bk-entry { cursor: pointer; }
 .cdb-hint {
   position: absolute; inset: 0;
@@ -1190,24 +1198,29 @@ nav {
     <div class="bk-right"></div>
   </div>
 
-  <!-- BPA (p6) booklet spreads — 1–8 in order, 8 finishes on left -->
+  <!-- BPA (p6) booklet spreads — 1/2/4 are full spreads; 3/5/6/7/8 are single pages -->
   <div class="bk-page" id="bk6-1">
-    <div class="bk-left"><img src="Bagong Pag-Asa/1.png" alt=""></div>
-    <div class="bk-right"><img src="Bagong Pag-Asa/2.png" alt=""></div>
+    <div class="bk-full"><img src="Bagong Pag-Asa/1.png" alt=""></div>
   </div>
   <div class="bk-page" id="bk6-2">
-    <div class="bk-left"><img src="Bagong Pag-Asa/3.png" alt=""></div>
-    <div class="bk-right"><img src="Bagong Pag-Asa/4.png" alt=""></div>
+    <div class="bk-full"><img src="Bagong Pag-Asa/2.png" alt=""></div>
   </div>
   <div class="bk-page" id="bk6-3">
-    <div class="bk-left"><img src="Bagong Pag-Asa/5.png" alt=""></div>
-    <div class="bk-right"><img src="Bagong Pag-Asa/6.png" alt=""></div>
-  </div>
-  <div class="bk-page" id="bk6-4">
-    <div class="bk-left"><img src="Bagong Pag-Asa/7.png" alt=""></div>
+    <div class="bk-left"><img src="Bagong Pag-Asa/3.png" alt=""></div>
     <div class="bk-right"></div>
   </div>
+  <div class="bk-page" id="bk6-4">
+    <div class="bk-full"><img src="Bagong Pag-Asa/4.png" alt=""></div>
+  </div>
   <div class="bk-page" id="bk6-5">
+    <div class="bk-left"><img src="Bagong Pag-Asa/5.png" alt=""></div>
+    <div class="bk-right"></div>
+  </div>
+  <div class="bk-page" id="bk6-6">
+    <div class="bk-left"><img src="Bagong Pag-Asa/6.png" alt=""></div>
+    <div class="bk-right"><img src="Bagong Pag-Asa/7.png" alt=""></div>
+  </div>
+  <div class="bk-page" id="bk6-7">
     <div class="bk-left"><img src="Bagong Pag-Asa/8.png" alt=""></div>
     <div class="bk-right"></div>
   </div>
@@ -1616,7 +1629,7 @@ window.addEventListener('touchend', e => {
 
   var BOOKLET_IDS = {
     5: ['p5', 'bk5-1', 'bk5-2', 'bk5-3', 'bk5-4'],
-    6: ['p6', 'bk6-1', 'bk6-2', 'bk6-3', 'bk6-4', 'bk6-5']
+    6: ['p6', 'bk6-1', 'bk6-2', 'bk6-3', 'bk6-4', 'bk6-5', 'bk6-6', 'bk6-7']
   };
 
   window.openBooklet = function (epIdx) {
