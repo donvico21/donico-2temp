@@ -364,6 +364,16 @@ nav {
 .release-info-side {
   flex: 1; position: relative;
 }
+.release-back {
+  position: absolute; top: 5.5rem; left: 6vw; z-index: 5;
+  background: none; border: none; cursor: pointer;
+  font-family: 'Inter', sans-serif;
+  font-size: .68rem; letter-spacing: .3em; text-transform: uppercase;
+  color: var(--muted); padding: .3rem 0;
+  display: flex; align-items: center; gap: .5rem;
+  transition: color .2s;
+}
+.release-back:hover { color: var(--accent); }
 .release-eyebrow {
   font-size: .6rem; letter-spacing: .25em; text-transform: uppercase;
   color: var(--accent); margin-bottom: .6rem;
@@ -565,7 +575,6 @@ nav {
   <ul class="nav-links">
     <li><a onclick="goTo(1)">About</a></li>
     <li><a onclick="goTo(2)">Music</a></li>
-    <li><a onclick="goTo(3)">Latest</a></li>
     <li><a onclick="goTo(7)">Videos</a></li>
     <li><a onclick="goTo(8)">Gratitude</a></li>
     <li><a onclick="goTo(9)">Other Links</a></li>
@@ -720,6 +729,7 @@ nav {
       <div class="release-art-overlay"></div>
     </div>
     <div class="release-info-side">
+      <button class="release-back" onclick="goTo(2)">← Discography</button>
       <div class="cd-page">
       <div class="release-eyebrow">Single &nbsp;·&nbsp; Latest Release</div>
       <h2 class="release-title">Drown You<br>In Truth</h2>
@@ -743,6 +753,7 @@ nav {
       <div class="release-art-overlay"></div>
     </div>
     <div class="release-info-side">
+      <button class="release-back" onclick="goTo(2)">← Discography</button>
       <div class="cd-page">
       <div class="release-eyebrow">Single</div>
       <h2 class="release-title">The Devil Is In<br>The Detail</h2>
@@ -766,6 +777,7 @@ nav {
       <div class="release-art-overlay"></div>
     </div>
     <div class="release-info-side">
+      <button class="release-back" onclick="goTo(2)">← Discography</button>
       <div class="cd-page">
       <div class="release-eyebrow">EP &nbsp;·&nbsp; 7 Tracks</div>
       <h2 class="release-title">Before The<br>Sunrise EP</h2>
@@ -797,6 +809,7 @@ nav {
       <div class="release-art-overlay"></div>
     </div>
     <div class="release-info-side">
+      <button class="release-back" onclick="goTo(2)">← Discography</button>
       <div class="cd-page">
       <div class="release-eyebrow">EP &nbsp;·&nbsp; 4 Tracks</div>
       <h2 class="release-title">Bagong<br>Pag-Asa EP</h2>
@@ -1171,18 +1184,22 @@ const dotsEl = document.getElementById('dots');
 const arrowL = document.getElementById('arrow-left');
 const arrowR = document.getElementById('arrow-right');
 
-// Build dots
-pages.forEach((_, i) => {
+// Main navigation sequence — release detail pages (3–6) are sub-pages of MUSIC, not in the scroll sequence
+const MAIN_SEQ = [0, 1, 2, 7, 8, 9];
+
+// Build dots — one per main-sequence page only
+MAIN_SEQ.forEach(pageIdx => {
   const d = document.createElement('div');
   d.className = 'dot';
-  d.addEventListener('click', () => goTo(i));
+  d.addEventListener('click', () => goTo(pageIdx));
   dotsEl.appendChild(d);
 });
 
 function updateUI() {
-  document.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === current));
-  arrowL.classList.toggle('visible', current > 0);
-  arrowR.classList.toggle('visible', current < TOTAL - 1);
+  const seqPos = MAIN_SEQ.indexOf(current);
+  document.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', MAIN_SEQ[i] === current));
+  arrowL.classList.toggle('visible', seqPos > 0 || seqPos === -1);
+  arrowR.classList.toggle('visible', (seqPos !== -1 && seqPos < MAIN_SEQ.length - 1) || seqPos === -1);
 }
 
 function triggerScramble(idx) {
@@ -1342,8 +1359,16 @@ function goTo(idx) {
   updateUI();
 }
 
-function next() { goTo(current + 1); }
-function prev() { goTo(current - 1); }
+function next() {
+  const pos = MAIN_SEQ.indexOf(current);
+  if (pos !== -1) goTo(MAIN_SEQ[Math.min(pos + 1, MAIN_SEQ.length - 1)]);
+  else goTo(7); // from a release detail, forward goes to Videos
+}
+function prev() {
+  const pos = MAIN_SEQ.indexOf(current);
+  if (pos !== -1) goTo(MAIN_SEQ[Math.max(pos - 1, 0)]);
+  else goTo(2); // from a release detail, back goes to Music
+}
 
 // Init — page 0 active, all others future
 pages[0].classList.add('active');
