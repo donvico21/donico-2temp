@@ -282,11 +282,20 @@ nav {
 ══════════════════════════════════════════ */
 #p2 {
   background: #0a0a0a;
-  display: flex; align-items: center; justify-content: center;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: stretch;
 }
-.disco-wrap {
-  max-width: 820px; width: 100%;
-  padding: 2rem 3rem;
+.disco-left-panel {
+  display: flex; flex-direction: column;
+  justify-content: flex-start; align-items: flex-start;
+  padding: 5rem 3rem 3rem 3.5rem;
+}
+.disco-right-panel {
+  display: flex; flex-direction: column;
+  justify-content: center; align-items: flex-start;
+  padding: 5rem 3.5rem 3rem 3rem;
+  overflow-y: auto;
 }
 .section-eyebrow {
   font-size: .68rem; font-weight: 500;
@@ -410,7 +419,8 @@ nav {
 @media (max-width: 768px) {
   #p1 { grid-template-columns: 1fr; }
   .about-left-panel, .about-right-panel { padding: 1.5rem; }
-  .disco-wrap { padding: 1.5rem; }
+  #p2 { grid-template-columns: 1fr; }
+  .disco-left-panel, .disco-right-panel { padding: 1.5rem; }
   .release-page { flex-direction: column; }
   .release-art-side { flex: 0 0 40%; }
   .release-art-overlay { background: linear-gradient(to bottom, transparent 55%, var(--bg) 100%); }
@@ -520,9 +530,13 @@ nav {
 
   <!-- PAGE 2 · DISCOGRAPHY -->
   <div class="page" id="p2">
-    <div class="disco-wrap">
+    <!-- Left panel: section label + heading, anchored upper-left -->
+    <div class="disco-left-panel">
       <p class="section-eyebrow">All Releases</p>
       <h2 class="section-heading">Discography</h2>
+    </div>
+    <!-- Right panel: release list, centered vertically -->
+    <div class="disco-right-panel">
       <div class="disco-list">
         <div class="disco-item" data-goto="3">
           <div class="disco-num">1</div>
