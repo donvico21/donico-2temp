@@ -412,12 +412,139 @@ nav {
   margin-bottom: 1.5rem;
 }
 
+/* ═══════════════════════════════════════════
+   PAGES 7–9
+══════════════════════════════════════════ */
+#p7 {
+  background: #0a0a0a;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: stretch;
+  height: 100%;
+}
+#p8 {
+  background: var(--bg);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: stretch;
+  height: 100%;
+}
+#p9 {
+  background: #0a0a0a;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: stretch;
+  height: 100%;
+}
+.videos-left-panel, .videos-right-panel,
+.grat-left-panel,  .grat-right-panel,
+.links-left-panel, .links-right-panel { position: relative; }
+
+.section-body {
+  font-size: .85rem; font-weight: 300;
+  color: rgba(240,236,228,.55);
+  line-height: 1.75; margin-top: 1.4rem;
+}
+
+/* ── Music Video list ── */
+.video-list { display: flex; flex-direction: column; width: 100%; }
+.video-list-item {
+  display: flex; align-items: center; gap: 1rem;
+  padding: .75rem .5rem;
+  border-bottom: 1px solid var(--border);
+  transition: background .2s; border-radius: 4px;
+  text-decoration: none; color: inherit;
+}
+.video-list-item:first-child { border-top: 1px solid var(--border); }
+.video-list-item:hover { background: rgba(255,255,255,.03); }
+.video-num {
+  font-family: 'Oswald', sans-serif;
+  font-size: .75rem; color: #333;
+  width: 24px; text-align: center; flex-shrink: 0;
+}
+.video-name { flex: 1; font-size: .88rem; color: var(--text); }
+.video-ext { font-size: .68rem; color: #444; flex-shrink: 0; }
+
+/* ── Gratitude photo grid ── */
+.grat-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: .3rem;
+  width: 100%;
+}
+.grat-thumb {
+  position: relative; overflow: hidden;
+  aspect-ratio: 1; cursor: pointer;
+  background: #1a1a1a;
+}
+.grat-thumb img {
+  width: 100%; height: 100%;
+  object-fit: cover; display: block;
+  transition: transform .35s;
+}
+.grat-thumb:hover img { transform: scale(1.07); }
+.grat-thumb figcaption {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  padding: .35rem .25rem .2rem;
+  background: linear-gradient(to top, rgba(0,0,0,.8) 0%, transparent 100%);
+  opacity: 0; transition: opacity .2s;
+}
+.grat-thumb:hover figcaption { opacity: 1; }
+.grat-name { font-size: .55rem; color: var(--text); line-height: 1.2; }
+
+/* ── Other Links list ── */
+.links-list { display: flex; flex-direction: column; width: 100%; }
+.links-item {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: .9rem .5rem;
+  border-bottom: 1px solid var(--border);
+  font-size: .88rem; color: var(--muted);
+  transition: color .2s, background .2s;
+  border-radius: 4px; text-decoration: none;
+}
+.links-item:first-child { border-top: 1px solid var(--border); }
+.links-item:hover { color: var(--accent); background: rgba(212,147,10,.04); }
+.links-item svg { flex-shrink: 0; opacity: .4; transition: opacity .2s; }
+.links-item:hover svg { opacity: 1; }
+
+/* ── Lightbox ── */
+#lb {
+  display: none; position: fixed; inset: 0; z-index: 10100;
+  background: rgba(0,0,0,.92);
+  align-items: center; justify-content: center;
+}
+#lb.open { display: flex; }
+#lb-img { max-width: 85vw; max-height: 85vh; object-fit: contain; display: block; }
+#lb-close {
+  position: absolute; top: 1.25rem; right: 1.5rem;
+  background: none; border: none; color: #fff;
+  font-size: 2rem; cursor: pointer; line-height: 1; opacity: .7;
+}
+#lb-close:hover { opacity: 1; }
+#lb-prev, #lb-next {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  background: none; border: none; color: #fff;
+  font-size: 2rem; padding: 1rem; cursor: pointer; opacity: .45;
+}
+#lb-prev:hover, #lb-next:hover { opacity: 1; }
+#lb-prev { left: .25rem; }
+#lb-next { right: .25rem; }
+#lb-caption {
+  position: absolute; bottom: 1.25rem; left: 50%; transform: translateX(-50%);
+  font-size: .7rem; letter-spacing: .15em; text-transform: uppercase;
+  color: rgba(255,255,255,.55); white-space: nowrap;
+}
+
 /* ── Responsive ── */
 @media (max-width: 768px) {
   #p1 { grid-template-columns: 1fr; }
   #p2 { grid-template-columns: 1fr; }
+  #p7, #p8, #p9 { grid-template-columns: 1fr; }
   .about-left-panel, .about-right-panel,
   .disco-left-panel, .disco-right-panel,
+  .videos-left-panel, .videos-right-panel,
+  .grat-left-panel, .grat-right-panel,
+  .links-left-panel, .links-right-panel,
   .release-info-side { overflow-y: auto; }
   .cd-page { position: static; padding: 4rem 1.5rem 2rem; height: auto; overflow-y: visible; }
   .release-page { flex-direction: column; }
@@ -439,8 +566,9 @@ nav {
     <li><a onclick="goTo(1)">About</a></li>
     <li><a onclick="goTo(2)">Music</a></li>
     <li><a onclick="goTo(3)">Latest</a></li>
-    <li><a onclick="goTo(0)" href="https://donvico21.github.io/don-ico/#gratitude" target="_blank">Gratitude</a></li>
-    <li><a onclick="goTo(0)" href="https://donvico21.github.io/don-ico/#stream" target="_blank">Other Links</a></li>
+    <li><a onclick="goTo(7)">Videos</a></li>
+    <li><a onclick="goTo(8)">Gratitude</a></li>
+    <li><a onclick="goTo(9)">Other Links</a></li>
   </ul>
 </nav>
 
@@ -690,7 +818,323 @@ nav {
     </div>
   </div>
 
+
+  <!-- PAGE 7 · MUSIC VIDEOS -->
+  <div class="page" id="p7">
+    <div class="videos-left-panel">
+      <div class="cd-page">
+        <p class="section-eyebrow">Watch</p>
+        <h2 class="section-heading">Music<br>Videos</h2>
+      </div>
+    </div>
+    <div class="videos-right-panel">
+      <div class="cd-page">
+        <div class="video-list">
+          <a class="video-list-item" href="https://www.youtube.com/watch?v=xDFtZNEXAAw" target="_blank" rel="noopener">
+            <span class="video-num">1</span>
+            <span class="video-name">Binondo Loco</span>
+            <span class="video-ext">↗</span>
+          </a>
+          <a class="video-list-item" href="https://www.youtube.com/watch?v=7ksb4n5xrH0" target="_blank" rel="noopener">
+            <span class="video-num">2</span>
+            <span class="video-name">Drown You In Truth</span>
+            <span class="video-ext">↗</span>
+          </a>
+          <a class="video-list-item" href="https://www.youtube.com/watch?v=Iv10Jdwlr8o" target="_blank" rel="noopener">
+            <span class="video-num">3</span>
+            <span class="video-name">The Devil Is In The Detail</span>
+            <span class="video-ext">↗</span>
+          </a>
+          <a class="video-list-item" href="https://www.youtube.com/watch?v=tg9R26GsElE" target="_blank" rel="noopener">
+            <span class="video-num">4</span>
+            <span class="video-name">Disinformation This Information V.2</span>
+            <span class="video-ext">↗</span>
+          </a>
+          <a class="video-list-item" href="https://www.youtube.com/watch?v=ElKITFQxjLM" target="_blank" rel="noopener">
+            <span class="video-num">5</span>
+            <span class="video-name">Oras Na</span>
+            <span class="video-ext">↗</span>
+          </a>
+          <a class="video-list-item" href="https://www.youtube.com/watch?v=RmfPHPKdvK4" target="_blank" rel="noopener">
+            <span class="video-num">6</span>
+            <span class="video-name">Raise Your Flag</span>
+            <span class="video-ext">↗</span>
+          </a>
+          <a class="video-list-item" href="https://www.youtube.com/watch?v=LVl7LM_GF_Q" target="_blank" rel="noopener">
+            <span class="video-num">7</span>
+            <span class="video-name">Shadows of Deception</span>
+            <span class="video-ext">↗</span>
+          </a>
+          <a class="video-list-item" href="https://www.youtube.com/watch?v=gz40eAkkub0" target="_blank" rel="noopener">
+            <span class="video-num">8</span>
+            <span class="video-name">Kalayaan</span>
+            <span class="video-ext">↗</span>
+          </a>
+          <a class="video-list-item" href="https://www.youtube.com/watch?v=HCq2LtCmNwk" target="_blank" rel="noopener">
+            <span class="video-num">9</span>
+            <span class="video-name">Bagong Pag-Asa</span>
+            <span class="video-ext">↗</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 8 · GRATITUDE GALLERY -->
+  <div class="page" id="p8">
+    <div class="grat-left-panel">
+      <div class="cd-page">
+        <p class="section-eyebrow">Thank You</p>
+        <h2 class="section-heading">Gratitude<br>Gallery</h2>
+        <p class="section-body">These are the people who believed in this music — supporters who purchased a physical CD of <em>Before The Sunrise EP</em>. Thank you for making this real.</p>
+      </div>
+    </div>
+    <div class="grat-right-panel">
+      <div class="cd-page">
+        <div class="grat-grid" id="gratGrid">
+          <figure class="grat-thumb" data-name="Eboy, M50 &amp; Muloy">
+            <img src="https://donvico21.github.io/don-ico/Gratitude%20Gallery/1.%20Eboy-M50-Muloy.jpg" alt="Eboy, M50 &amp; Muloy" loading="lazy">
+            <figcaption><span class="grat-name">Eboy, M50 &amp; Muloy</span></figcaption>
+          </figure>
+          <figure class="grat-thumb" data-name="Juyi">
+            <img src="https://donvico21.github.io/don-ico/Gratitude%20Gallery/2.%20Juyi.jpg" alt="Juyi" loading="lazy">
+            <figcaption><span class="grat-name">Juyi</span></figcaption>
+          </figure>
+          <figure class="grat-thumb" data-name="Path">
+            <img src="https://donvico21.github.io/don-ico/Gratitude%20Gallery/3.%20Path.jpg" alt="Path" loading="lazy">
+            <figcaption><span class="grat-name">Path</span></figcaption>
+          </figure>
+          <figure class="grat-thumb" data-name="Christian">
+            <img src="https://donvico21.github.io/don-ico/Gratitude%20Gallery/4.%20Christian.jpg" alt="Christian" loading="lazy">
+            <figcaption><span class="grat-name">Christian</span></figcaption>
+          </figure>
+          <figure class="grat-thumb" data-name="Mush">
+            <img src="https://donvico21.github.io/don-ico/Gratitude%20Gallery/5.%20Mush.jpg" alt="Mush" loading="lazy">
+            <figcaption><span class="grat-name">Mush</span></figcaption>
+          </figure>
+          <figure class="grat-thumb" data-name="Elise">
+            <img src="https://donvico21.github.io/don-ico/Gratitude%20Gallery/6.%20Elise.jpg" alt="Elise" loading="lazy">
+            <figcaption><span class="grat-name">Elise</span></figcaption>
+          </figure>
+          <figure class="grat-thumb" data-name="Papoy">
+            <img src="https://donvico21.github.io/don-ico/Gratitude%20Gallery/7.%20Papoy.jpg" alt="Papoy" loading="lazy">
+            <figcaption><span class="grat-name">Papoy</span></figcaption>
+          </figure>
+          <figure class="grat-thumb" data-name="Ron">
+            <img src="https://donvico21.github.io/don-ico/Gratitude%20Gallery/8.%20Ron.jpg" alt="Ron" loading="lazy">
+            <figcaption><span class="grat-name">Ron</span></figcaption>
+          </figure>
+          <figure class="grat-thumb" data-name="Borgy">
+            <img src="https://donvico21.github.io/don-ico/Gratitude%20Gallery/9.%20Borgy.jpg" alt="Borgy" loading="lazy">
+            <figcaption><span class="grat-name">Borgy</span></figcaption>
+          </figure>
+          <figure class="grat-thumb" data-name="Marvin">
+            <img src="https://donvico21.github.io/don-ico/Gratitude%20Gallery/10.%20Marvin.jpg" alt="Marvin" loading="lazy">
+            <figcaption><span class="grat-name">Marvin</span></figcaption>
+          </figure>
+          <figure class="grat-thumb" data-name="Allie">
+            <img src="https://donvico21.github.io/don-ico/Gratitude%20Gallery/11.%20Allie.jpg" alt="Allie" loading="lazy">
+            <figcaption><span class="grat-name">Allie</span></figcaption>
+          </figure>
+          <figure class="grat-thumb" data-name="JM &amp; Mac">
+            <img src="https://donvico21.github.io/don-ico/Gratitude%20Gallery/12.%20JM%20and%20Mac.jpg" alt="JM &amp; Mac" loading="lazy">
+            <figcaption><span class="grat-name">JM &amp; Mac</span></figcaption>
+          </figure>
+          <figure class="grat-thumb" data-name="Meek">
+            <img src="https://donvico21.github.io/don-ico/Gratitude%20Gallery/13.%20Meek.jpg" alt="Meek" loading="lazy">
+            <figcaption><span class="grat-name">Meek</span></figcaption>
+          </figure>
+          <figure class="grat-thumb" data-name="Dutch">
+            <img src="https://donvico21.github.io/don-ico/Gratitude%20Gallery/14.%20Dutch.jpg" alt="Dutch" loading="lazy">
+            <figcaption><span class="grat-name">Dutch</span></figcaption>
+          </figure>
+          <figure class="grat-thumb" data-name="Bons">
+            <img src="https://donvico21.github.io/don-ico/Gratitude%20Gallery/15.%20Bons.jpg" alt="Bons" loading="lazy">
+            <figcaption><span class="grat-name">Bons</span></figcaption>
+          </figure>
+          <figure class="grat-thumb" data-name="NJ">
+            <img src="https://donvico21.github.io/don-ico/Gratitude%20Gallery/16.%20NJ.jpg" alt="NJ" loading="lazy">
+            <figcaption><span class="grat-name">NJ</span></figcaption>
+          </figure>
+          <figure class="grat-thumb" data-name="Doods">
+            <img src="https://donvico21.github.io/don-ico/Gratitude%20Gallery/17.%20Doods.jpg" alt="Doods" loading="lazy">
+            <figcaption><span class="grat-name">Doods</span></figcaption>
+          </figure>
+          <figure class="grat-thumb" data-name="Pau, Van &amp; Steve">
+            <img src="https://donvico21.github.io/don-ico/Gratitude%20Gallery/18.%20Pau-Van-Steve.jpg" alt="Pau, Van &amp; Steve" loading="lazy">
+            <figcaption><span class="grat-name">Pau, Van &amp; Steve</span></figcaption>
+          </figure>
+          <figure class="grat-thumb" data-name="Pipo">
+            <img src="https://donvico21.github.io/don-ico/Gratitude%20Gallery/19.%20Pipo.jpg" alt="Pipo" loading="lazy">
+            <figcaption><span class="grat-name">Pipo</span></figcaption>
+          </figure>
+          <figure class="grat-thumb" data-name="Louie">
+            <img src="https://donvico21.github.io/don-ico/Gratitude%20Gallery/20.%20Louie.jpg" alt="Louie" loading="lazy">
+            <figcaption><span class="grat-name">Louie</span></figcaption>
+          </figure>
+          <figure class="grat-thumb" data-name="Jazz">
+            <img src="https://donvico21.github.io/don-ico/Gratitude%20Gallery/21.%20Jazz.jpg" alt="Jazz" loading="lazy">
+            <figcaption><span class="grat-name">Jazz</span></figcaption>
+          </figure>
+          <figure class="grat-thumb" data-name="Mickey">
+            <img src="https://donvico21.github.io/don-ico/Gratitude%20Gallery/22.%20Mickey.jpg" alt="Mickey" loading="lazy">
+            <figcaption><span class="grat-name">Mickey</span></figcaption>
+          </figure>
+          <figure class="grat-thumb" data-name="Dong">
+            <img src="https://donvico21.github.io/don-ico/Gratitude%20Gallery/23.%20Dong.jpg" alt="Dong" loading="lazy">
+            <figcaption><span class="grat-name">Dong</span></figcaption>
+          </figure>
+          <figure class="grat-thumb" data-name="Lloyd &amp; Ian">
+            <img src="https://donvico21.github.io/don-ico/Gratitude%20Gallery/24.%20Lloyd%20and%20Ian.jpg" alt="Lloyd &amp; Ian" loading="lazy">
+            <figcaption><span class="grat-name">Lloyd &amp; Ian</span></figcaption>
+          </figure>
+          <figure class="grat-thumb" data-name="Japoy">
+            <img src="https://donvico21.github.io/don-ico/Gratitude%20Gallery/25.%20Japoy.jpg" alt="Japoy" loading="lazy">
+            <figcaption><span class="grat-name">Japoy</span></figcaption>
+          </figure>
+          <figure class="grat-thumb" data-name="Xin">
+            <img src="https://donvico21.github.io/don-ico/Gratitude%20Gallery/26.%20Xin.jpg" alt="Xin" loading="lazy">
+            <figcaption><span class="grat-name">Xin</span></figcaption>
+          </figure>
+          <figure class="grat-thumb" data-name="Bola">
+            <img src="https://donvico21.github.io/don-ico/Gratitude%20Gallery/27.%20Bola.jpg" alt="Bola" loading="lazy">
+            <figcaption><span class="grat-name">Bola</span></figcaption>
+          </figure>
+          <figure class="grat-thumb" data-name="James">
+            <img src="https://donvico21.github.io/don-ico/Gratitude%20Gallery/28.%20James.jpg" alt="James" loading="lazy">
+            <figcaption><span class="grat-name">James</span></figcaption>
+          </figure>
+          <figure class="grat-thumb" data-name="Jawaid Erwin">
+            <img src="https://donvico21.github.io/don-ico/Gratitude%20Gallery/29.%20Jawaid%20Erwin.jpg" alt="Jawaid Erwin" loading="lazy">
+            <figcaption><span class="grat-name">Jawaid Erwin</span></figcaption>
+          </figure>
+          <figure class="grat-thumb" data-name="Mike">
+            <img src="https://donvico21.github.io/don-ico/Gratitude%20Gallery/30.%20Mike.jpg" alt="Mike" loading="lazy">
+            <figcaption><span class="grat-name">Mike</span></figcaption>
+          </figure>
+          <figure class="grat-thumb" data-name="Muloy">
+            <img src="https://donvico21.github.io/don-ico/Gratitude%20Gallery/31.%20Muloy.jpg" alt="Muloy" loading="lazy">
+            <figcaption><span class="grat-name">Muloy</span></figcaption>
+          </figure>
+          <figure class="grat-thumb" data-name="Rhany">
+            <img src="https://donvico21.github.io/don-ico/Gratitude%20Gallery/32.%20Rhany.jpg" alt="Rhany" loading="lazy">
+            <figcaption><span class="grat-name">Rhany</span></figcaption>
+          </figure>
+          <figure class="grat-thumb" data-name="Nono">
+            <img src="https://donvico21.github.io/don-ico/Gratitude%20Gallery/33.%20Nono.jpg" alt="Nono" loading="lazy">
+            <figcaption><span class="grat-name">Nono</span></figcaption>
+          </figure>
+          <figure class="grat-thumb" data-name="Utoy">
+            <img src="https://donvico21.github.io/don-ico/Gratitude%20Gallery/34.%20Utoy.jpg" alt="Utoy" loading="lazy">
+            <figcaption><span class="grat-name">Utoy</span></figcaption>
+          </figure>
+          <figure class="grat-thumb" data-name="Ambo">
+            <img src="https://donvico21.github.io/don-ico/Gratitude%20Gallery/35.%20Ambo.jpg" alt="Ambo" loading="lazy">
+            <figcaption><span class="grat-name">Ambo</span></figcaption>
+          </figure>
+          <figure class="grat-thumb" data-name="Jimbo">
+            <img src="https://donvico21.github.io/don-ico/Gratitude%20Gallery/36.%20Jimbo.jpg" alt="Jimbo" loading="lazy">
+            <figcaption><span class="grat-name">Jimbo</span></figcaption>
+          </figure>
+          <figure class="grat-thumb" data-name="Ian">
+            <img src="https://donvico21.github.io/don-ico/Gratitude%20Gallery/37.%20Ian.jpg" alt="Ian" loading="lazy">
+            <figcaption><span class="grat-name">Ian</span></figcaption>
+          </figure>
+          <figure class="grat-thumb" data-name="Butch">
+            <img src="https://donvico21.github.io/don-ico/Gratitude%20Gallery/38.%20Butch.jpg" alt="Butch" loading="lazy">
+            <figcaption><span class="grat-name">Butch</span></figcaption>
+          </figure>
+          <figure class="grat-thumb" data-name="Fred">
+            <img src="https://donvico21.github.io/don-ico/Gratitude%20Gallery/39.%20Fred.jpg" alt="Fred" loading="lazy">
+            <figcaption><span class="grat-name">Fred</span></figcaption>
+          </figure>
+          <figure class="grat-thumb" data-name="Mhond">
+            <img src="https://donvico21.github.io/don-ico/Gratitude%20Gallery/40.%20Mhond.jpg" alt="Mhond" loading="lazy">
+            <figcaption><span class="grat-name">Mhond</span></figcaption>
+          </figure>
+          <figure class="grat-thumb" data-name="Joelle">
+            <img src="https://donvico21.github.io/don-ico/Gratitude%20Gallery/41.%20Joelle.jpg" alt="Joelle" loading="lazy">
+            <figcaption><span class="grat-name">Joelle</span></figcaption>
+          </figure>
+          <figure class="grat-thumb" data-name="Bonks">
+            <img src="https://donvico21.github.io/don-ico/Gratitude%20Gallery/42.%20Bonks.jpg" alt="Bonks" loading="lazy">
+            <figcaption><span class="grat-name">Bonks</span></figcaption>
+          </figure>
+          <figure class="grat-thumb" data-name="Elmer">
+            <img src="https://donvico21.github.io/don-ico/Gratitude%20Gallery/43.%20Elmer.jpg" alt="Elmer" loading="lazy">
+            <figcaption><span class="grat-name">Elmer</span></figcaption>
+          </figure>
+          <figure class="grat-thumb" data-name="Butz">
+            <img src="https://donvico21.github.io/don-ico/Gratitude%20Gallery/44.%20Butz.jpeg" alt="Butz" loading="lazy">
+            <figcaption><span class="grat-name">Butz</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 9 · OTHER LINKS -->
+  <div class="page" id="p9">
+    <div class="links-left-panel">
+      <div class="cd-page">
+        <p class="section-eyebrow">Stream &amp; Download</p>
+        <h2 class="section-heading">Other<br>Links</h2>
+      </div>
+    </div>
+    <div class="links-right-panel">
+      <div class="cd-page">
+        <div class="links-list">
+          <a href="https://music.youtube.com/playlist?list=OLAK5uy_nclvzDyEV6CAA_Zi34Gg0B2iTN0-3Yqc4" target="_blank" rel="noopener" class="links-item">
+            YouTube Music
+            <svg width="11" height="11" viewBox="0 0 11 11" fill="none"><path d="M1 10L10 1M10 1H3M10 1V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a href="https://music.apple.com/us/artist/don-ico/1632778884" target="_blank" rel="noopener" class="links-item">
+            Apple Music
+            <svg width="11" height="11" viewBox="0 0 11 11" fill="none"><path d="M1 10L10 1M10 1H3M10 1V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a href="https://sptfy.bio/donico" target="_blank" rel="noopener" class="links-item">
+            Spotify
+            <svg width="11" height="11" viewBox="0 0 11 11" fill="none"><path d="M1 10L10 1M10 1H3M10 1V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a href="https://music.amazon.com/albums/B0FLQMQ59R" target="_blank" rel="noopener" class="links-item">
+            Amazon Music
+            <svg width="11" height="11" viewBox="0 0 11 11" fill="none"><path d="M1 10L10 1M10 1H3M10 1V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a href="https://donico.bandcamp.com/" target="_blank" rel="noopener" class="links-item">
+            Bandcamp
+            <svg width="11" height="11" viewBox="0 0 11 11" fill="none"><path d="M1 10L10 1M10 1H3M10 1V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a href="https://soundcloud.com/donvico21" target="_blank" rel="noopener" class="links-item">
+            SoundCloud
+            <svg width="11" height="11" viewBox="0 0 11 11" fill="none"><path d="M1 10L10 1M10 1H3M10 1V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a href="https://www.deezer.com/en/album/802233121" target="_blank" rel="noopener" class="links-item">
+            Deezer
+            <svg width="11" height="11" viewBox="0 0 11 11" fill="none"><path d="M1 10L10 1M10 1H3M10 1V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a href="https://www.qobuz.com/us-en/album/before-the-sunrise-ep/r6ej8pazqtshc" target="_blank" rel="noopener" class="links-item">
+            Qobuz
+            <svg width="11" height="11" viewBox="0 0 11 11" fill="none"><path d="M1 10L10 1M10 1H3M10 1V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a href="https://us.7digital.com/artist/don-ico/release/before-the-sunrise-58441042" target="_blank" rel="noopener" class="links-item">
+            7digital
+            <svg width="11" height="11" viewBox="0 0 11 11" fill="none"><path d="M1 10L10 1M10 1H3M10 1V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
 </div><!-- /#book -->
+
+<!-- Lightbox -->
+<div id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button id="lb-close" aria-label="Close">&times;</button>
+  <button id="lb-prev" aria-label="Previous">&#8592;</button>
+  <button id="lb-next" aria-label="Next">&#8594;</button>
+  <img id="lb-img" src="" alt="">
+  <p id="lb-caption"></p>
+</div>
 
 <script>
 // ── Scramble text effect ─────────────────────────────
@@ -719,7 +1163,7 @@ function scrambleEl(el) {
 }
 
 // ── Page flip engine ─────────────────────────────────
-const TOTAL = 7;
+const TOTAL = 10;
 let current = 0, flipping = false;
 
 const pages  = Array.from({ length: TOTAL }, (_, i) => document.getElementById('p' + i));
@@ -764,6 +1208,7 @@ function addFoldShadow(dir) {
 }
 
 function goTo(idx) {
+  if (document.getElementById('lb') && document.getElementById('lb').classList.contains('open')) return;
   if (flipping || idx === current || idx < 0 || idx >= TOTAL) return;
   flipping = true;
 
@@ -998,9 +1443,51 @@ window.addEventListener('touchend', e => {
     requestAnimationFrame(animateTrail);
   })();
 
-  document.querySelectorAll('a, button, .disco-item, .hero-cta').forEach(function (el) {
+  document.querySelectorAll('a, button, .disco-item, .hero-cta, .grat-thumb').forEach(function (el) {
     el.addEventListener('mouseenter', function () { dot.classList.add('grow'); });
     el.addEventListener('mouseleave', function () { dot.classList.remove('grow'); });
+  });
+})();
+
+// ── Gratitude lightbox ───────────────────────────────
+(function () {
+  var lb  = document.getElementById('lb');
+  var img = document.getElementById('lb-img');
+  var cap = document.getElementById('lb-caption');
+  var imgs = [], cur = 0;
+
+  function show(i) {
+    cur = (i + imgs.length) % imgs.length;
+    img.src = imgs[cur].src;
+    img.alt = imgs[cur].name || '';
+    cap.textContent = imgs[cur].name || '';
+  }
+  function lbOpen(arr, i) { imgs = arr; show(i); lb.classList.add('open'); }
+  function lbClose() { lb.classList.remove('open'); }
+
+  var grid = document.getElementById('gratGrid');
+  if (grid) {
+    grid.addEventListener('click', function (e) {
+      var th = e.target.closest('.grat-thumb');
+      if (!th) return;
+      var all = Array.from(grid.querySelectorAll('.grat-thumb'));
+      lbOpen(all.map(function (t) {
+        return { src: t.querySelector('img').src, name: t.dataset.name || '' };
+      }), all.indexOf(th));
+    });
+  }
+
+  document.getElementById('lb-close').addEventListener('click', lbClose);
+  document.getElementById('lb-prev').addEventListener('click', function () { show(cur - 1); });
+  document.getElementById('lb-next').addEventListener('click', function () { show(cur + 1); });
+  lb.addEventListener('click', function (e) { if (e.target === lb) lbClose(); });
+
+  document.addEventListener('keydown', function (e) {
+    if (!lb.classList.contains('open')) return;
+    e.stopPropagation();
+    if (e.key === 'Escape')     lbClose();
+    if (e.key === 'ArrowLeft')  show(cur - 1);
+    if (e.key === 'ArrowRight') show(cur + 1);
   });
 })();
 </script>
