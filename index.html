@@ -756,7 +756,7 @@ function addFoldShadow(dir) {
   const fwd = dir === 'forward';
   s.style.cssText = [
     'position:fixed;top:0;bottom:0;z-index:9;pointer-events:none;',
-    fwd ? 'left:48%;right:0;' : 'right:48%;left:0;',
+    fwd ? 'left:48%;right:0;' : 'left:0;right:52%;',
     'background:linear-gradient(to ' + (fwd ? 'right' : 'left') + ',rgba(0,0,0,0.32) 0%,transparent 55%);',
     'opacity:1;transition:opacity 0.45s ease-out;',
   ].join('');
