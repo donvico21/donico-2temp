@@ -88,7 +88,7 @@ nav {
 #book {
   position: fixed;
   inset: 0;
-  perspective: 1400px;
+  perspective: 900px;
   perspective-origin: 50% 50%;
 }
 
@@ -98,7 +98,6 @@ nav {
   inset: 0;
   transform-origin: center center;
   transform: rotateY(90deg);
-  transition: transform var(--flip);
   backface-visibility: hidden;
   pointer-events: none;
   will-change: transform;
@@ -214,31 +213,6 @@ nav {
   55%       { transform: translateX(-50%) translateY(7px); }
 }
 
-/* Poem overlay — right column */
-.hero-poem {
-  position: absolute;
-  right: 2rem; bottom: 5rem;
-  width: min(400px, 38vw);
-  text-align: right;
-  z-index: 2;
-  pointer-events: none;
-  line-height: 1.65;
-}
-.hero-poem p {
-  font-size: clamp(.7rem, 1.1vw, .85rem);
-  font-weight: 300;
-  font-style: italic;
-  color: rgba(240,236,228,.55);
-  margin: 0;
-}
-.hero-poem p.accent { color: rgba(212,147,10,.85); }
-.hero-poem .photo-credit {
-  display: block;
-  margin-top: .75rem;
-  font-size: .68rem;
-  font-style: italic;
-  color: rgba(212,147,10,.7);
-}
 
 /* ═══════════════════════════════════════════
    PAGE 1 — ABOUT
@@ -481,26 +455,6 @@ nav {
       </svg>
     </a>
 
-    <!-- Poem — right side -->
-    <div class="hero-poem">
-      <p>Behind the glass and raindrops</p>
-      <p>lies a story too familiar.</p>
-      <p>An ordinary Filipino child,</p>
-      <p class="accent">blurred by a storm that never ends.</p>
-      <p>Decades of promises</p>
-      <p>have drowned in corruption,</p>
-      <p>with leaders elected to serve</p>
-      <p>but choosing to steal.</p>
-      <p>Poverty is not a choice here.</p>
-      <p>It is a sentence</p>
-      <p class="accent">written by the hands of those entrusted with power.</p>
-      <p>The innocent keep waiting in silence,</p>
-      <p>but we will not.</p>
-      <p class="accent">We will rise, speak, and break the chains of injustice</p>
-      <p>that have bound generations.</p>
-      <span class="photo-credit">Photo by Juyi Fabricante</span>
-    </div>
-
     <!-- Scroll hint -->
     <div class="hero-scroll" aria-hidden="true">
       <svg width="14" height="22" viewBox="0 0 14 22" fill="none">
@@ -700,6 +654,31 @@ nav {
 </div><!-- /#book -->
 
 <script>
+// ── Scramble text effect ─────────────────────────────
+var _scrambleChars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ!@#';
+var _scrambleActive = {};
+function scrambleEl(el) {
+  var id = el.dataset.scrambleId || (el.dataset.scrambleId = Math.random().toString(36).slice(2));
+  if (_scrambleActive[id]) { clearInterval(_scrambleActive[id]); }
+  var orig = el.dataset.orig || el.textContent;
+  el.dataset.orig = orig;
+  var tickMs = 28, totalTicks = Math.round(1000 / tickMs);
+  var resolvedAt = {};
+  for (var i = 0; i < orig.length; i++) {
+    if (orig[i] !== ' ') resolvedAt[i] = Math.floor(totalTicks * 0.15 + Math.random() * totalTicks * 0.85);
+  }
+  var iter = 0;
+  _scrambleActive[id] = setInterval(function () {
+    el.textContent = orig.split('').map(function (ch, i) {
+      if (ch === ' ') return ' ';
+      if (iter >= resolvedAt[i]) return orig[i];
+      return _scrambleChars[Math.floor(Math.random() * _scrambleChars.length)];
+    }).join('');
+    iter++;
+    if (iter > totalTicks) { clearInterval(_scrambleActive[id]); delete _scrambleActive[id]; el.textContent = orig; }
+  }, tickMs);
+}
+
 // ── Page flip engine ─────────────────────────────────
 const TOTAL = 7;
 let current = 0, flipping = false;
@@ -717,36 +696,78 @@ pages.forEach((_, i) => {
   dotsEl.appendChild(d);
 });
 
-function setStates() {
-  pages.forEach((p, i) => {
-    p.classList.remove('active', 'past', 'future');
-    if      (i === current) p.classList.add('active');
-    else if (i  <  current) p.classList.add('past');
-    else                    p.classList.add('future');
-  });
-}
-
 function updateUI() {
   document.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === current));
   arrowL.classList.toggle('visible', current > 0);
   arrowR.classList.toggle('visible', current < TOTAL - 1);
 }
 
+function triggerScramble(idx) {
+  const page = pages[idx];
+  if (!page) return;
+  page.querySelectorAll('.hero-name span').forEach((el, i) => setTimeout(() => scrambleEl(el), i * 200));
+  page.querySelectorAll('.about-heading, .section-heading, .release-title').forEach(el => scrambleEl(el));
+}
+
 function goTo(idx) {
   if (flipping || idx === current || idx < 0 || idx >= TOTAL) return;
   flipping = true;
-  current = idx;
-  setStates();
+
+  const from = current;
+  const to   = idx;
+  const dir  = to > from ? 'forward' : 'backward';
+  current = to;
+
+  // Snap all non-adjacent pages instantly to their final state (no animation)
+  pages.forEach((p, i) => {
+    if (i === from || i === to) return;
+    p.style.transition = 'none';
+    p.classList.remove('active', 'past', 'future');
+    p.classList.add(i < to ? 'past' : 'future');
+  });
+  void pages[0].offsetHeight; // force reflow
+
+  // Phase 1: fold the outgoing page to edge-on (ease-in, 350ms)
+  const fromPage = pages[from];
+  fromPage.style.transition = 'transform 0.35s ease-in';
+  fromPage.classList.remove('active');
+  fromPage.classList.add(dir === 'forward' ? 'past' : 'future');
+
+  // Phase 2: once edge-on, snap incoming to edge-on and unfold it (ease-out, 380ms)
+  setTimeout(() => {
+    const toPage = pages[to];
+    toPage.classList.remove('active', 'past', 'future');
+    toPage.style.transition = 'none';
+    toPage.style.transform  = dir === 'forward' ? 'rotateY(90deg)' : 'rotateY(-90deg)';
+    toPage.style.zIndex     = '15';
+    void toPage.offsetHeight; // force reflow
+
+    toPage.style.transition = 'transform 0.38s ease-out';
+    toPage.style.transform  = 'rotateY(0deg)';
+
+    setTimeout(() => {
+      toPage.style.transition = '';
+      toPage.style.transform  = '';
+      toPage.style.zIndex     = '';
+      toPage.classList.add('active');
+      fromPage.style.transition = '';
+      updateUI();
+      triggerScramble(to);
+      flipping = false;
+    }, 400);
+  }, 340);
+
   updateUI();
-  setTimeout(() => { flipping = false; }, 750);
 }
 
 function next() { goTo(current + 1); }
 function prev() { goTo(current - 1); }
 
-// Init
-setStates();
+// Init — page 0 visible immediately, all others future
+pages[0].classList.add('active');
+pages.forEach((p, i) => { if (i > 0) p.classList.add('future'); });
 updateUI();
+setTimeout(() => triggerScramble(0), 400);
 
 // Discography click-through
 document.querySelectorAll('.disco-item[data-goto]').forEach(el => {
