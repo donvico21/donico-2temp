@@ -219,17 +219,23 @@ nav {
 ══════════════════════════════════════════ */
 #p1 {
   background: var(--bg);
-  display: flex; align-items: center; justify-content: center;
-}
-.about-wrap {
   display: grid;
-  grid-template-columns: 3fr 2fr;
-  gap: 4rem;
-  align-items: start;
-  max-width: 1000px;
-  width: 100%;
-  padding: 2rem 3rem;
+  grid-template-columns: 1fr 1fr;
+  align-items: stretch;
 }
+/* Each panel centers its own content independently.
+   The inner padding (spine-side) forms the dead-zone gutter. */
+.about-left-panel {
+  display: flex; align-items: center; justify-content: center;
+  padding: 5rem 3rem 3rem 3.5rem;
+  overflow-y: auto;
+}
+.about-right-panel {
+  display: flex; align-items: center; justify-content: center;
+  padding: 5rem 3.5rem 3rem 3rem;
+}
+.about-main { width: 100%; }
+.about-meta  { width: 100%; max-width: 300px; }
 .about-eyebrow {
   font-size: .68rem; font-weight: 500;
   letter-spacing: .32em; text-transform: uppercase;
@@ -402,7 +408,8 @@ nav {
 
 /* ── Responsive ── */
 @media (max-width: 768px) {
-  .about-wrap { grid-template-columns: 1fr; gap: 2rem; padding: 1.5rem; }
+  #p1 { grid-template-columns: 1fr; }
+  .about-left-panel, .about-right-panel { padding: 1.5rem; }
   .disco-wrap { padding: 1.5rem; }
   .release-page { flex-direction: column; }
   .release-art-side { flex: 0 0 40%; }
@@ -467,7 +474,8 @@ nav {
 
   <!-- PAGE 1 · ABOUT -->
   <div class="page" id="p1">
-    <div class="about-wrap">
+    <!-- Left panel: bio content, centered within the left CD square -->
+    <div class="about-left-panel">
       <div class="about-main">
         <p class="about-eyebrow">The Artist</p>
         <h2 class="about-heading">About</h2>
@@ -486,6 +494,9 @@ nav {
           </div>
         </div>
       </div>
+    </div>
+    <!-- Right panel: metadata, centered within the right CD square -->
+    <div class="about-right-panel">
       <aside class="about-meta">
         <div class="meta-row">
           <div class="meta-label">Based In</div>
