@@ -352,17 +352,16 @@ nav {
 }
 .release-art-side {
   flex: 0 0 50%;
-  display: flex;
-  align-items: flex-start;
-  padding: 4.5rem 6vw 0;
+  position: relative;
+  overflow: hidden;
 }
-/* shared class — identical boundaries to .cd-page on a 50vw panel */
 .artwork-square {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  aspect-ratio: 1/1;
+  height: 100%;
   object-fit: cover;
   display: block;
-  flex-shrink: 0;
 }
 .release-info-side {
   flex: 1; position: relative;
@@ -561,8 +560,8 @@ nav {
   .release-info-side { overflow-y: auto; }
   .cd-page { position: static; padding: 4rem 1.5rem 2rem; height: auto; overflow-y: visible; }
   .release-page { flex-direction: column; }
-  .release-art-side { flex: 0 0 auto; padding: 1.5rem; }
-  .artwork-square { width: 100%; aspect-ratio: 1/1; height: auto; }
+  .release-art-side { flex: 0 0 50vw; min-height: 50vw; }
+  .artwork-square { position: absolute; inset: 0; width: 100%; height: 100%; }
   .hero-poem { display: none; }
   .nav-links { display: none; }
 }
