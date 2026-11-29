@@ -145,6 +145,7 @@ nav {
 
 /* ── CD booklet page squares — one reusable box for every panel ── */
 /* position:absolute within position:relative panels; identical 6vw inset on all sides */
+/* --page-content-top: shared Y anchor — left title top = right content top across every spread */
 .cd-page {
   position: absolute;
   top: 4.5rem;
@@ -155,7 +156,8 @@ nav {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  justify-content: safe center;
+  justify-content: flex-start;
+  padding-top: 19vh;
 }
 
 /* ═══════════════════════════════════════════
