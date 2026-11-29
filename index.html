@@ -3,45 +3,102 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Don Ico — protest music from Singapore. Indie, punk, ska, rock, DIY.">
+<meta name="description" content="Don Ico — protest music from Singapore. Indie, punk, ska, rock, acoustic, DIY.">
 <title>Don Ico</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
-  --bg: #0c0c0c;
-  --accent: #d4930a;
-  --text: #f0ece4;
-  --muted: #777;
-  --border: #222;
-  --flip-dur: 0.65s;
-  --flip-ease: cubic-bezier(0.4,0,0.2,1);
+  --bg:      #0c0c0c;
+  --bg-card: #141414;
+  --accent:  #d4930a;
+  --text:    #f0ece4;
+  --muted:   #777;
+  --border:  #222;
+  --flip:    0.7s cubic-bezier(0.42, 0, 0.58, 1);
 }
 
 html, body {
-  width: 100%; height: 100%; overflow: hidden;
+  width: 100%; height: 100%;
+  overflow: hidden;
   background: var(--bg);
   color: var(--text);
   font-family: 'Inter', sans-serif;
 }
 
-/* ── Book container ── */
+a { color: inherit; text-decoration: none; }
+em { font-style: italic; }
+
+/* ── Custom cursor ── */
+@media (hover: hover) { html, html * { cursor: none !important; } }
+
+#cursor-dot {
+  position: fixed;
+  width: 10px; height: 7px;
+  background: rgba(255,255,255,.9);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-30%, -100%) rotate(-12deg);
+  transition: opacity .3s, background .2s, width .15s, height .15s;
+  opacity: 0;
+}
+#cursor-dot.grow { width: 13px; height: 9px; background: #fff; }
+.trail-note {
+  position: fixed;
+  font-size: 36px;
+  line-height: 1;
+  color: #fff;
+  pointer-events: none;
+  z-index: 9998;
+  user-select: none;
+  transform: translate(-30%, -87%) rotate(-12deg);
+}
+
+/* ── Nav ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 1000;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.1rem 2rem;
+  background: rgba(12,12,12,.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo {
+  font-family: 'Oswald', sans-serif;
+  font-weight: 700; font-size: 1.15rem;
+  letter-spacing: .1em; text-transform: uppercase;
+  color: var(--accent);
+  cursor: pointer;
+}
+.nav-links { display: flex; gap: 2rem; list-style: none; }
+.nav-links a {
+  font-size: .75rem; font-weight: 500;
+  letter-spacing: .18em; text-transform: uppercase;
+  color: var(--muted); transition: color .2s;
+  cursor: pointer;
+}
+.nav-links a:hover { color: var(--text); }
+
+/* ── Book / flip container ── */
 #book {
   position: fixed;
   inset: 0;
-  perspective: 2200px;
-  perspective-origin: center center;
+  perspective: 1400px;
+  perspective-origin: 50% 50%;
 }
 
 /* ── Pages ── */
 .page {
   position: absolute;
   inset: 0;
-  transform-origin: left center;
+  transform-origin: center center;
   transform: rotateY(90deg);
-  transition: transform var(--flip-dur) var(--flip-ease);
+  transition: transform var(--flip);
   backface-visibility: hidden;
   pointer-events: none;
   will-change: transform;
@@ -52,660 +109,430 @@ html, body {
   pointer-events: all;
   z-index: 10;
 }
-.page.past {
-  transform: rotateY(-90deg);
-  z-index: 5;
-}
-.page.future {
-  transform: rotateY(90deg);
-  z-index: 1;
-}
-
-/* ── Shared ── */
-.page-nav-hint {
-  position: absolute;
-  bottom: 1.5rem;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: 0.72rem;
-  letter-spacing: 0.1em;
-  color: var(--muted);
-  opacity: 0;
-  animation: fadein 1s 1.2s forwards;
-}
-
-@keyframes fadein { to { opacity: 1; } }
-@keyframes fadeup { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+.page.past  { transform: rotateY(-90deg); z-index: 5; }
+.page.future{ transform: rotateY(90deg);  z-index: 1; }
 
 /* ── Nav dots ── */
 #dots {
   position: fixed;
-  bottom: 1.5rem;
-  right: 2rem;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  z-index: 100;
+  bottom: 1.5rem; right: 1.75rem;
+  display: flex; flex-direction: column; gap: 6px;
+  z-index: 999;
 }
 .dot {
-  width: 6px; height: 6px;
-  border-radius: 50%;
+  width: 6px; height: 6px; border-radius: 50%;
   background: var(--muted);
   cursor: pointer;
-  transition: background 0.3s, transform 0.3s;
+  transition: background .3s, transform .3s;
 }
 .dot.active { background: var(--accent); transform: scale(1.5); }
 
-/* ── Arrows ── */
+/* ── Arrow buttons ── */
 #arrow-left, #arrow-right {
-  position: fixed;
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 90;
-  background: none;
-  border: none;
+  position: fixed; top: 50%; transform: translateY(-50%);
+  z-index: 999;
+  background: none; border: none;
+  color: var(--muted); font-size: 1.5rem;
+  padding: 1rem .75rem;
   cursor: pointer;
-  color: var(--muted);
-  font-size: 1.5rem;
-  padding: 1rem 0.75rem;
-  opacity: 0;
-  transition: opacity 0.3s, color 0.3s;
-  pointer-events: none;
+  opacity: 0; pointer-events: none;
+  transition: opacity .3s, color .3s;
 }
-#arrow-left { left: 0.5rem; }
-#arrow-right { right: 0.5rem; }
-#arrow-left.visible, #arrow-right.visible { opacity: 1; pointer-events: all; }
+#arrow-left  { left: .5rem; }
+#arrow-right { right: .5rem; }
+#arrow-left.visible,
+#arrow-right.visible { opacity: 1; pointer-events: all; }
 #arrow-left:hover, #arrow-right:hover { color: var(--accent); }
 
-/* ───────────────────────────────────────────────
-   PAGE 0 — CD COVER
-─────────────────────────────────────────────── */
+/* ═══════════════════════════════════════════
+   PAGE 0 — HERO
+══════════════════════════════════════════ */
 #p0 {
-  background: var(--bg);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0;
+  background-image: url('Main%20Page%20Background.png');
+  background-size: cover;
+  background-position: center;
+  display: flex; flex-direction: column;
+  align-items: flex-start; justify-content: center;
+  padding: 7rem 2rem 5rem clamp(2rem, 8vw, 8rem);
 }
-.p0-left {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  padding: 0 4rem 0 2rem;
-  gap: 1.2rem;
-}
-.p0-artist {
-  font-family: 'Oswald', sans-serif;
-  font-size: clamp(2.8rem, 6vw, 5.5rem);
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  line-height: 1;
-  color: var(--text);
-  text-align: right;
-}
-.p0-artist span { color: var(--accent); }
-.p0-genres {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  justify-content: flex-end;
-}
-.p0-genre-tag {
-  font-size: 0.65rem;
-  font-weight: 500;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: var(--muted);
-  border: 1px solid var(--border);
-  padding: 0.25rem 0.65rem;
-  border-radius: 2px;
-}
-.p0-tagline {
-  font-size: 0.75rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin-top: 0.4rem;
-  text-align: right;
-}
-.p0-scroll-hint {
-  font-size: 0.7rem;
-  letter-spacing: 0.1em;
-  color: #444;
-  text-align: right;
-  margin-top: 1.5rem;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  justify-content: flex-end;
-  animation: fadein 1s 1.5s both;
-  opacity: 0;
-}
-.p0-scroll-hint::after {
-  content: '↓';
-  animation: bounce 2s infinite;
-  display: inline-block;
-}
-@keyframes bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
-
-.p0-right {
-  flex: 0 0 auto;
-  padding: 0 4rem 0 2rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-/* CD Case */
-.cd-case {
-  position: relative;
-  width: min(42vmin, 420px);
-  height: min(42vmin, 420px);
-  display: flex;
-  box-shadow:
-    -6px 0 0 #111,
-    0 8px 60px rgba(0,0,0,0.9),
-    0 2px 8px rgba(0,0,0,0.5);
-  animation: fadeup 0.8s 0.3s both;
-}
-.cd-spine {
-  width: 14px;
-  min-width: 14px;
-  height: 100%;
-  background: linear-gradient(to right, #1a1a1a, #2a2a2a, #1a1a1a);
-  flex-shrink: 0;
-  position: relative;
-  overflow: hidden;
-}
-.cd-spine::after {
-  content: 'DON ICO';
-  font-family: 'Oswald', sans-serif;
-  font-size: 7px;
-  font-weight: 700;
-  letter-spacing: 0.15em;
-  color: var(--muted);
-  position: absolute;
-  bottom: 10px;
-  left: 50%;
-  transform: translateX(-50%) rotate(180deg);
-  writing-mode: vertical-lr;
-  white-space: nowrap;
-}
-.cd-front {
-  flex: 1;
-  position: relative;
-  overflow: hidden;
-  background: #111;
-}
-.cd-front img {
-  width: 100%; height: 100%;
-  object-fit: cover;
-  display: block;
-}
-.cd-sheen {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    125deg,
-    transparent 30%,
-    rgba(255,255,255,0.08) 45%,
-    rgba(255,255,255,0.14) 50%,
-    rgba(255,255,255,0.08) 55%,
-    transparent 70%
-  );
+#p0::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(to bottom, rgba(0,0,0,.1) 0%, transparent 40%, rgba(0,0,0,.25) 100%);
   pointer-events: none;
 }
-.cd-sheen::after {
+#p0::after {
   content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    to bottom,
-    rgba(255,255,255,0.04) 0%,
-    transparent 40%,
-    rgba(0,0,0,0.3) 100%
-  );
-}
-.cd-label-strip {
-  position: absolute;
-  bottom: 0; left: 0; right: 0;
-  padding: 0.5rem 0.75rem;
-  background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 100%);
-  font-family: 'Oswald', sans-serif;
-  font-size: 0.6rem;
-  font-weight: 400;
-  letter-spacing: 0.1em;
-  color: rgba(240,236,228,0.6);
-  text-transform: uppercase;
+  position: absolute; inset: 0;
+  background: rgba(0,0,0,.18);
+  pointer-events: none;
 }
 
-/* ───────────────────────────────────────────────
-   PAGE 1 — GLASS & RAIN
-─────────────────────────────────────────────── */
-#p1 {
-  background: #060810;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-#rain-canvas {
-  position: absolute;
-  inset: 0;
-  opacity: 0.55;
-}
-.rain-content {
-  position: relative;
-  z-index: 2;
-  text-align: center;
-  padding: 2rem;
-}
-.rain-eyebrow {
-  font-size: 0.65rem;
-  letter-spacing: 0.25em;
-  text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: 1.5rem;
-  opacity: 0;
-  animation: fadeup 0.6s 0.4s both;
-}
-.rain-title {
+.hero-name {
+  position: relative; z-index: 1;
   font-family: 'Oswald', sans-serif;
-  font-size: clamp(2rem, 5vw, 4.5rem);
   font-weight: 700;
-  line-height: 1.1;
+  font-size: clamp(5.5rem, 20vw, 15rem);
+  line-height: .88;
+  text-transform: uppercase;
   color: var(--text);
-  margin-bottom: 1.5rem;
-  opacity: 0;
-  animation: fadeup 0.7s 0.6s both;
+  margin-bottom: 1.75rem;
+  width: fit-content;
 }
-.rain-title em {
-  font-style: normal;
-  color: var(--accent);
+.hero-name span { display: block; text-align: center; }
+
+.hero-genres {
+  position: relative; z-index: 1;
+  font-size: clamp(.8rem, 2vw, 1rem);
+  font-weight: 300;
+  letter-spacing: .25em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 3rem;
 }
-.rain-quote {
-  font-size: clamp(0.8rem, 1.5vw, 1rem);
+.hero-cta {
+  position: relative; z-index: 1;
+  display: inline-flex; align-items: center; gap: .65rem;
+  padding: .85rem 2rem;
+  background: var(--accent); color: #000;
+  font-family: 'Oswald', sans-serif;
+  font-weight: 600; font-size: .82rem;
+  letter-spacing: .16em; text-transform: uppercase;
+  transition: background .2s, transform .2s;
+  cursor: pointer;
+}
+.hero-cta:hover { background: #e8a820; transform: translateY(-2px); }
+
+.hero-scroll {
+  position: absolute; bottom: 2.25rem; left: 50%;
+  transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: .4rem;
+  font-size: .65rem; letter-spacing: .2em; text-transform: uppercase;
+  color: var(--muted); z-index: 1;
+  animation: scrollBounce 2.2s ease-in-out infinite;
+}
+@keyframes scrollBounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  55%       { transform: translateX(-50%) translateY(7px); }
+}
+
+/* Poem overlay — right column */
+.hero-poem {
+  position: absolute;
+  right: 2rem; bottom: 5rem;
+  width: min(400px, 38vw);
+  text-align: right;
+  z-index: 2;
+  pointer-events: none;
+  line-height: 1.65;
+}
+.hero-poem p {
+  font-size: clamp(.7rem, 1.1vw, .85rem);
   font-weight: 300;
   font-style: italic;
-  color: var(--muted);
-  max-width: 520px;
-  line-height: 1.8;
-  opacity: 0;
-  animation: fadeup 0.7s 0.9s both;
+  color: rgba(240,236,228,.55);
+  margin: 0;
 }
-.glass-overlay {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse at center, rgba(10,15,30,0.3) 0%, rgba(6,8,16,0.7) 100%);
-  pointer-events: none;
+.hero-poem p.accent { color: rgba(212,147,10,.85); }
+.hero-poem .photo-credit {
+  display: block;
+  margin-top: .75rem;
+  font-size: .68rem;
+  font-style: italic;
+  color: rgba(212,147,10,.7);
 }
 
-/* ───────────────────────────────────────────────
-   PAGE 2 — THE ARTIST
-─────────────────────────────────────────────── */
-#p2 {
+/* ═══════════════════════════════════════════
+   PAGE 1 — ABOUT
+══════════════════════════════════════════ */
+#p1 {
   background: var(--bg);
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: flex; align-items: center; justify-content: center;
 }
 .about-wrap {
-  display: flex;
+  display: grid;
+  grid-template-columns: 3fr 2fr;
   gap: 4rem;
-  align-items: flex-start;
-  max-width: 900px;
+  align-items: start;
+  max-width: 1000px;
   width: 100%;
   padding: 2rem 3rem;
 }
-.about-main { flex: 1; }
 .about-eyebrow {
-  font-size: 0.65rem;
-  letter-spacing: 0.25em;
-  text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: 0.75rem;
+  font-size: .68rem; font-weight: 500;
+  letter-spacing: .32em; text-transform: uppercase;
+  color: var(--accent); margin-bottom: .6rem;
 }
 .about-heading {
   font-family: 'Oswald', sans-serif;
-  font-size: clamp(2rem, 4vw, 3.5rem);
   font-weight: 700;
-  line-height: 1;
-  margin-bottom: 1.5rem;
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  text-transform: uppercase; line-height: 1;
+  margin-bottom: 2rem;
 }
-.about-bio p {
-  font-size: 0.9rem;
-  font-weight: 300;
-  line-height: 1.8;
-  color: rgba(240,236,228,0.85);
-  margin-bottom: 1rem;
+.about-body p {
+  color: #c0bbb4; line-height: 1.85;
+  margin-bottom: 1.2rem; font-size: .9rem;
 }
-.about-bio em { color: var(--accent); font-style: italic; }
+.about-body p:last-of-type { margin-bottom: 0; }
 .about-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  margin-top: 1.2rem;
+  display: flex; flex-wrap: wrap; gap: .45rem;
+  margin-top: 2rem;
 }
-.about-tag {
-  font-size: 0.65rem;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--accent);
-  border: 1px solid rgba(212,147,10,0.4);
-  padding: 0.25rem 0.65rem;
-  border-radius: 2px;
-}
-.about-sidebar { width: 200px; flex-shrink: 0; }
-.about-sidebar-heading {
-  font-size: 0.6rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
+.tag {
+  padding: .25rem .7rem;
+  border: 1px solid var(--border);
+  font-size: .7rem; font-weight: 500;
+  letter-spacing: .1em; text-transform: uppercase;
   color: var(--muted);
-  margin-bottom: 1.2rem;
-  padding-bottom: 0.5rem;
+}
+.about-meta { padding-top: .2rem; }
+.meta-row {
+  padding: 1.1rem 0;
   border-bottom: 1px solid var(--border);
 }
-.meta-row { margin-bottom: 1rem; }
+.meta-row:first-child { border-top: 1px solid var(--border); }
 .meta-label {
-  font-size: 0.6rem;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin-bottom: 0.2rem;
+  font-size: .66rem; font-weight: 500;
+  letter-spacing: .2em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: .3rem;
 }
-.meta-value { font-size: 0.82rem; font-weight: 400; color: var(--text); line-height: 1.5; }
+.meta-value { font-size: .9rem; color: var(--text); }
 
-/* ───────────────────────────────────────────────
-   PAGE 3 — DISCOGRAPHY
-─────────────────────────────────────────────── */
-#p3 {
+/* ═══════════════════════════════════════════
+   PAGE 2 — DISCOGRAPHY
+══════════════════════════════════════════ */
+#p2 {
   background: #0a0a0a;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: flex; align-items: center; justify-content: center;
 }
 .disco-wrap {
-  max-width: 820px;
-  width: 100%;
+  max-width: 820px; width: 100%;
   padding: 2rem 3rem;
 }
-.disco-eyebrow {
-  font-size: 0.65rem;
-  letter-spacing: 0.25em;
-  text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: 0.5rem;
+.section-eyebrow {
+  font-size: .68rem; font-weight: 500;
+  letter-spacing: .32em; text-transform: uppercase;
+  color: var(--accent); margin-bottom: .6rem;
 }
-.disco-heading {
+.section-heading {
   font-family: 'Oswald', sans-serif;
-  font-size: clamp(2rem, 4vw, 3.2rem);
   font-weight: 700;
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  text-transform: uppercase; line-height: 1;
   margin-bottom: 2rem;
 }
 .disco-list { display: flex; flex-direction: column; }
 .disco-item {
-  display: flex;
-  align-items: center;
-  gap: 1.2rem;
-  padding: 1rem 0.5rem;
+  display: flex; align-items: center; gap: 1.2rem;
+  padding: .9rem .5rem;
   border-bottom: 1px solid var(--border);
   cursor: pointer;
-  transition: background 0.2s;
-  border-radius: 4px;
+  transition: background .2s; border-radius: 4px;
 }
-.disco-item:hover { background: rgba(255,255,255,0.03); }
+.disco-item:hover { background: rgba(255,255,255,.03); }
 .disco-item:first-child { border-top: 1px solid var(--border); }
 .disco-num {
   font-family: 'Oswald', sans-serif;
-  font-size: 0.75rem;
-  font-weight: 400;
-  color: #333;
-  width: 24px;
-  text-align: center;
-  flex-shrink: 0;
+  font-size: .75rem; color: #333;
+  width: 24px; text-align: center; flex-shrink: 0;
 }
 .disco-art {
-  width: 56px; height: 56px;
-  flex-shrink: 0;
-  object-fit: cover;
-  border-radius: 2px;
+  width: 54px; height: 54px; flex-shrink: 0;
+  object-fit: cover; border-radius: 2px;
   background: #1a1a1a;
 }
 .disco-info { flex: 1; min-width: 0; }
 .disco-title {
   font-family: 'Oswald', sans-serif;
-  font-size: 1rem;
-  font-weight: 600;
-  color: var(--text);
-  line-height: 1.2;
+  font-size: 1rem; font-weight: 600;
+  color: var(--text); line-height: 1.2;
 }
-.disco-meta { font-size: 0.72rem; color: var(--muted); margin-top: 0.2rem; }
-.disco-badge {
-  font-size: 0.6rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: #0a0a0a;
-  background: var(--accent);
-  padding: 0.2rem 0.5rem;
-  border-radius: 2px;
-  flex-shrink: 0;
+.disco-meta { font-size: .72rem; color: var(--muted); margin-top: .2rem; }
+.disco-new {
+  font-size: .6rem; font-weight: 700;
+  letter-spacing: .1em; text-transform: uppercase;
+  color: #0a0a0a; background: var(--accent);
+  padding: .2rem .5rem; border-radius: 2px; flex-shrink: 0;
 }
-.disco-go { font-size: 0.75rem; color: #333; flex-shrink: 0; }
+.disco-go { font-size: .75rem; color: #333; flex-shrink: 0; }
 
-/* ───────────────────────────────────────────────
-   PAGES 4–7 — RELEASE SPREADS
-─────────────────────────────────────────────── */
+/* ═══════════════════════════════════════════
+   PAGES 3–6 — RELEASE SPREADS
+══════════════════════════════════════════ */
 .release-page {
   background: var(--bg);
-  display: flex;
-  align-items: stretch;
+  display: flex; align-items: stretch;
 }
 .release-art-side {
-  flex: 0 0 45%;
-  position: relative;
-  overflow: hidden;
+  flex: 0 0 44%; position: relative; overflow: hidden;
 }
 .release-art-side img {
   width: 100%; height: 100%;
-  object-fit: cover;
-  display: block;
+  object-fit: cover; display: block;
 }
 .release-art-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to right, transparent 60%, var(--bg) 100%);
+  position: absolute; inset: 0;
+  background: linear-gradient(to right, transparent 55%, var(--bg) 100%);
 }
 .release-info-side {
   flex: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: 3rem 3.5rem 3rem 2rem;
-  overflow-y: auto;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 5rem 3rem 3rem 2rem;
 }
 .release-eyebrow {
-  font-size: 0.6rem;
-  letter-spacing: 0.25em;
-  text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: 0.6rem;
+  font-size: .6rem; letter-spacing: .25em; text-transform: uppercase;
+  color: var(--accent); margin-bottom: .6rem;
 }
 .release-title {
   font-family: 'Oswald', sans-serif;
   font-size: clamp(1.6rem, 3.5vw, 3rem);
-  font-weight: 700;
-  line-height: 1.05;
-  margin-bottom: 0.4rem;
+  font-weight: 700; line-height: 1.05;
+  margin-bottom: .4rem;
 }
-.release-date {
-  font-size: 0.75rem;
-  color: var(--muted);
-  margin-bottom: 1.4rem;
-  letter-spacing: 0.05em;
-}
-.release-tracklist {
-  list-style: none;
-  margin-bottom: 1.6rem;
-  border-top: 1px solid var(--border);
-}
+.release-date { font-size: .75rem; color: var(--muted); margin-bottom: 1.4rem; }
+.release-tracklist { list-style: none; border-top: 1px solid var(--border); margin-bottom: 1.5rem; }
 .release-tracklist li {
-  display: flex;
-  align-items: baseline;
-  gap: 0.6rem;
-  padding: 0.5rem 0;
-  border-bottom: 1px solid var(--border);
-  font-size: 0.8rem;
+  display: flex; align-items: baseline; gap: .6rem;
+  padding: .45rem 0; border-bottom: 1px solid var(--border);
+  font-size: .78rem;
 }
-.tl-num { color: #444; width: 18px; flex-shrink: 0; font-size: 0.7rem; }
+.tl-num { color: #444; width: 18px; flex-shrink: 0; font-size: .68rem; }
 .tl-name { flex: 1; color: var(--text); }
-.tl-feat { font-size: 0.7rem; color: var(--muted); font-style: italic; }
-.tl-dur { color: var(--muted); font-size: 0.7rem; flex-shrink: 0; }
+.tl-feat { font-size: .68rem; color: var(--muted); font-style: italic; }
+.tl-dur  { color: var(--muted); font-size: .68rem; flex-shrink: 0; }
 .release-links-label {
-  font-size: 0.6rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin-bottom: 0.6rem;
+  font-size: .6rem; letter-spacing: .2em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: .6rem;
 }
-.release-links { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.release-links { display: flex; flex-wrap: wrap; gap: .4rem; }
 .rl-btn {
-  display: inline-block;
-  font-size: 0.65rem;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  padding: 0.35rem 0.7rem;
+  display: inline-block; font-size: .65rem; font-weight: 500;
+  letter-spacing: .08em; padding: .32rem .65rem;
   border: 1px solid var(--border);
-  border-radius: 2px;
-  color: var(--muted);
-  text-decoration: none;
-  transition: color 0.2s, border-color 0.2s;
+  border-radius: 2px; color: var(--muted);
+  text-decoration: none; transition: color .2s, border-color .2s;
 }
 .rl-btn:hover { color: var(--text); border-color: #444; }
-.rl-btn.bandcamp { color: #1da0c3; border-color: rgba(29,160,195,0.4); }
-.rl-btn.bandcamp:hover { color: #2bbfe6; border-color: rgba(29,160,195,0.8); }
-.rl-btn.spotify { color: #1db954; border-color: rgba(29,185,84,0.4); }
-.rl-btn.spotify:hover { color: #22d65f; border-color: rgba(29,185,84,0.8); }
-.rl-btn.apple { color: #fc3c44; border-color: rgba(252,60,68,0.4); }
-.rl-btn.apple:hover { color: #ff5058; border-color: rgba(252,60,68,0.8); }
-.rl-btn.ytmusic { color: #ff4040; border-color: rgba(255,64,64,0.4); }
-.rl-btn.ytmusic:hover { color: #ff5555; border-color: rgba(255,64,64,0.8); }
-
-.release-type-single .release-tracklist { display: none; }
+.rl-btn.bandcamp { color: #1da0c3; border-color: rgba(29,160,195,.4); }
+.rl-btn.bandcamp:hover { border-color: rgba(29,160,195,.8); color: #2bbfe6; }
+.rl-btn.spotify  { color: #1db954; border-color: rgba(29,185,84,.4); }
+.rl-btn.spotify:hover  { border-color: rgba(29,185,84,.8); color: #22d65f; }
+.rl-btn.apple    { color: #fc3c44; border-color: rgba(252,60,68,.4); }
+.rl-btn.apple:hover    { border-color: rgba(252,60,68,.8); color: #ff5058; }
+.rl-btn.ytmusic  { color: #ff4040; border-color: rgba(255,64,64,.4); }
+.rl-btn.ytmusic:hover  { border-color: rgba(255,64,64,.8); color: #ff5555; }
 .release-single-desc {
-  font-size: 0.85rem;
-  font-weight: 300;
-  color: rgba(240,236,228,0.6);
-  line-height: 1.7;
-  margin-bottom: 1.6rem;
+  font-size: .85rem; font-weight: 300;
+  color: rgba(240,236,228,.6); line-height: 1.7;
+  margin-bottom: 1.5rem;
 }
 
-/* ───────────────────────────────────────────────
-   RESPONSIVE
-─────────────────────────────────────────────── */
-@media (max-width: 700px) {
-  .p0-left { padding: 0 2rem 0 1.5rem; }
-  .p0-right { padding: 0 1.5rem; }
-  .cd-case { width: min(55vmin, 260px); height: min(55vmin, 260px); }
-  .about-wrap { flex-direction: column; gap: 2rem; padding: 2rem 1.5rem; }
-  .about-sidebar { width: 100%; }
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .about-wrap { grid-template-columns: 1fr; gap: 2rem; padding: 1.5rem; }
   .disco-wrap { padding: 1.5rem; }
   .release-page { flex-direction: column; }
   .release-art-side { flex: 0 0 40%; }
-  .release-art-overlay { background: linear-gradient(to bottom, transparent 60%, var(--bg) 100%); }
+  .release-art-overlay { background: linear-gradient(to bottom, transparent 55%, var(--bg) 100%); }
   .release-info-side { padding: 1.5rem 1.5rem 4rem; }
-}
-
-@media (max-width: 480px) {
-  #p0 { flex-direction: column-reverse; justify-content: center; gap: 2rem; }
-  .p0-left { align-items: center; padding: 0 1rem; }
-  .p0-artist { text-align: center; }
-  .p0-genres { justify-content: center; }
-  .p0-tagline { text-align: center; }
-  .p0-scroll-hint { justify-content: center; }
-  .p0-right { padding: 0; }
+  .hero-poem { display: none; }
+  .nav-links { display: none; }
 }
 </style>
 </head>
 <body>
 
-<!-- ── NAV DOTS ── -->
+<div id="cursor-dot"></div>
+
+<!-- ── Nav ── -->
+<nav>
+  <span class="nav-logo" onclick="goTo(0)">Don Ico</span>
+  <ul class="nav-links">
+    <li><a onclick="goTo(1)">About</a></li>
+    <li><a onclick="goTo(2)">Music</a></li>
+    <li><a onclick="goTo(3)">Latest</a></li>
+    <li><a onclick="goTo(0)" href="https://donvico21.github.io/don-ico/#gratitude" target="_blank">Gratitude</a></li>
+    <li><a onclick="goTo(0)" href="https://donvico21.github.io/don-ico/#stream" target="_blank">Other Links</a></li>
+  </ul>
+</nav>
+
+<!-- ── Nav dots ── -->
 <div id="dots"></div>
 
-<!-- ── ARROWS ── -->
-<button id="arrow-left" aria-label="Previous page">&#8592;</button>
+<!-- ── Arrows ── -->
+<button id="arrow-left"  aria-label="Previous page">&#8592;</button>
 <button id="arrow-right" aria-label="Next page">&#8594;</button>
 
-<!-- ── BOOK ── -->
+<!-- ══════════════════════════════════════════
+     BOOK
+══════════════════════════════════════════ -->
 <div id="book">
 
-  <!-- PAGE 0 · COVER -->
+  <!-- PAGE 0 · HERO -->
   <div class="page" id="p0">
-    <div class="p0-left">
-      <div class="p0-artist">DON<br><span>ICO</span></div>
-      <div class="p0-genres">
-        <span class="p0-genre-tag">Indie</span>
-        <span class="p0-genre-tag">Punk</span>
-        <span class="p0-genre-tag">Ska</span>
-        <span class="p0-genre-tag">Rock</span>
-        <span class="p0-genre-tag">DIY</span>
-      </div>
-      <div class="p0-tagline">Protest Music from Singapore</div>
-      <div class="p0-scroll-hint">Scroll or swipe to open</div>
+    <h1 class="hero-name">
+      <span>Don</span>
+      <span>Ico</span>
+    </h1>
+    <p class="hero-genres">Indie &nbsp;·&nbsp; Punk &nbsp;·&nbsp; Ska &nbsp;·&nbsp; Rock &nbsp;·&nbsp; DIY</p>
+    <a class="hero-cta" onclick="goTo(2)">
+      Listen Now
+      <svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true">
+        <path d="M1 12L12 1M12 1H4M12 1V9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </a>
+
+    <!-- Poem — right side -->
+    <div class="hero-poem">
+      <p>Behind the glass and raindrops</p>
+      <p>lies a story too familiar.</p>
+      <p>An ordinary Filipino child,</p>
+      <p class="accent">blurred by a storm that never ends.</p>
+      <p>Decades of promises</p>
+      <p>have drowned in corruption,</p>
+      <p>with leaders elected to serve</p>
+      <p>but choosing to steal.</p>
+      <p>Poverty is not a choice here.</p>
+      <p>It is a sentence</p>
+      <p class="accent">written by the hands of those entrusted with power.</p>
+      <p>The innocent keep waiting in silence,</p>
+      <p>but we will not.</p>
+      <p class="accent">We will rise, speak, and break the chains of injustice</p>
+      <p>that have bound generations.</p>
+      <span class="photo-credit">Photo by Juyi Fabricante</span>
     </div>
-    <div class="p0-right">
-      <div class="cd-case">
-        <div class="cd-spine"></div>
-        <div class="cd-front">
-          <img src="Drown You In Truth/Drown You In Truth Artwork - Final.png" alt="Don Ico — Drown You In Truth" loading="eager">
-          <div class="cd-sheen"></div>
-          <div class="cd-label-strip">Don Ico &nbsp;·&nbsp; Latest Release 2026</div>
-        </div>
-      </div>
+
+    <!-- Scroll hint -->
+    <div class="hero-scroll" aria-hidden="true">
+      <svg width="14" height="22" viewBox="0 0 14 22" fill="none">
+        <rect x="1" y="1" width="12" height="20" rx="6" stroke="currentColor" stroke-width="1.5"/>
+        <circle cx="7" cy="6" r="1.5" fill="currentColor"/>
+      </svg>
+      Scroll
     </div>
   </div>
 
-  <!-- PAGE 1 · GLASS & RAIN -->
+  <!-- PAGE 1 · ABOUT -->
   <div class="page" id="p1">
-    <canvas id="rain-canvas"></canvas>
-    <div class="glass-overlay"></div>
-    <div class="rain-content">
-      <div class="rain-eyebrow">Don Ico</div>
-      <div class="rain-title">Behind the glass<br>and <em>raindrops</em></div>
-      <div class="rain-quote">
-        Music from the margins. Protest from the diaspora.<br>
-        Truth from the other side of the glass.
-      </div>
-    </div>
-    <div class="page-nav-hint">Scroll to continue</div>
-  </div>
-
-  <!-- PAGE 2 · THE ARTIST -->
-  <div class="page" id="p2">
     <div class="about-wrap">
       <div class="about-main">
-        <div class="about-eyebrow">The Artist</div>
+        <p class="about-eyebrow">The Artist</p>
         <h2 class="about-heading">About</h2>
-        <div class="about-bio">
+        <div class="about-body">
           <p>Don Ico has been playing guitar since age 10, moving through bands over the years — <em>Anima Creed</em>, <em>Pennies 4 Jane</em>, <em>Downtools</em>, <em>Bazuka Joes</em>, <em>Sancho's Punani</em>, and others — each one adding to a range of influences and collaborations that would eventually shape his own voice.</p>
           <p>Now writing and recording as a solo artist, Don Ico channels the raw frustration of the Filipino diaspora into protest anthems that blend indie rock, ska, and punk. His music confronts disinformation, systemic corruption, democratic erosion, and the ongoing fight for truth in the Philippines — not from despair, but from urgent, unflinching hope.</p>
           <p>Releases are DIY at their core: name-your-price downloads, collaborative recordings with musicians across the Philippines and beyond, and a commitment to keeping music a tool for accountability.</p>
-        </div>
-        <div class="about-tags">
-          <span class="about-tag">Indie Rock</span>
-          <span class="about-tag">Punk</span>
-          <span class="about-tag">Ska</span>
-          <span class="about-tag">Acoustic</span>
-          <span class="about-tag">DIY</span>
-          <span class="about-tag">Protest Music</span>
+          <div class="about-tags">
+            <span class="tag">Protest</span>
+            <span class="tag">Indie</span>
+            <span class="tag">Punk</span>
+            <span class="tag">Ska</span>
+            <span class="tag">Rock</span>
+            <span class="tag">Acoustic</span>
+            <span class="tag">DIY</span>
+          </div>
         </div>
       </div>
-      <aside class="about-sidebar">
-        <div class="about-sidebar-heading">Info</div>
+      <aside class="about-meta">
         <div class="meta-row">
           <div class="meta-label">Based In</div>
           <div class="meta-value">Singapore</div>
@@ -722,31 +549,27 @@ html, body {
           <div class="meta-label">Music</div>
           <div class="meta-value">Name your price on Bandcamp</div>
         </div>
-        <div class="meta-row">
-          <div class="meta-label">Bandcamp</div>
-          <div class="meta-value"><a href="https://donico.bandcamp.com/" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:none;">donico.bandcamp.com</a></div>
-        </div>
       </aside>
     </div>
   </div>
 
-  <!-- PAGE 3 · DISCOGRAPHY -->
-  <div class="page" id="p3">
+  <!-- PAGE 2 · DISCOGRAPHY -->
+  <div class="page" id="p2">
     <div class="disco-wrap">
-      <div class="disco-eyebrow">All Releases</div>
-      <h2 class="disco-heading">Discography</h2>
+      <p class="section-eyebrow">All Releases</p>
+      <h2 class="section-heading">Discography</h2>
       <div class="disco-list">
-        <div class="disco-item" data-goto="4">
+        <div class="disco-item" data-goto="3">
           <div class="disco-num">1</div>
-          <img class="disco-art" src="Drown You In Truth/Drown You In Truth Artwork - Final.png" alt="">
+          <img class="disco-art" src="Drown%20You%20In%20Truth/Drown%20You%20In%20Truth%20Artwork%20-%20Final.png" alt="">
           <div class="disco-info">
             <div class="disco-title">Drown You In Truth</div>
             <div class="disco-meta">Single &nbsp;·&nbsp; Oct 10, 2026</div>
           </div>
-          <span class="disco-badge">New</span>
+          <span class="disco-new">New</span>
           <span class="disco-go">›</span>
         </div>
-        <div class="disco-item" data-goto="5">
+        <div class="disco-item" data-goto="4">
           <div class="disco-num">2</div>
           <img class="disco-art" src="https://f4.bcbits.com/img/a1392049751_10.jpg" alt="">
           <div class="disco-info">
@@ -755,7 +578,7 @@ html, body {
           </div>
           <span class="disco-go">›</span>
         </div>
-        <div class="disco-item" data-goto="6">
+        <div class="disco-item" data-goto="5">
           <div class="disco-num">3</div>
           <img class="disco-art" src="https://f4.bcbits.com/img/a2080358641_10.jpg" alt="">
           <div class="disco-info">
@@ -764,7 +587,7 @@ html, body {
           </div>
           <span class="disco-go">›</span>
         </div>
-        <div class="disco-item" data-goto="7">
+        <div class="disco-item" data-goto="6">
           <div class="disco-num">4</div>
           <img class="disco-art" src="https://f4.bcbits.com/img/a0067663531_10.jpg" alt="">
           <div class="disco-info">
@@ -777,31 +600,29 @@ html, body {
     </div>
   </div>
 
-  <!-- PAGE 4 · DROWN YOU IN TRUTH -->
-  <div class="page release-page release-type-single" id="p4">
+  <!-- PAGE 3 · DROWN YOU IN TRUTH -->
+  <div class="page release-page" id="p3">
     <div class="release-art-side">
-      <img src="Drown You In Truth/Drown You In Truth Artwork - Final.png" alt="Drown You In Truth">
+      <img src="Drown%20You%20In%20Truth/Drown%20You%20In%20Truth%20Artwork%20-%20Final.png" alt="Drown You In Truth">
       <div class="release-art-overlay"></div>
     </div>
     <div class="release-info-side">
       <div class="release-eyebrow">Single &nbsp;·&nbsp; Latest Release</div>
       <h2 class="release-title">Drown You<br>In Truth</h2>
       <div class="release-date">October 10, 2026</div>
-      <div class="release-single-desc">
-        A visceral confrontation with manipulation and willful blindness — built on driving rhythms and unflinching honesty.
-      </div>
+      <div class="release-single-desc">A visceral confrontation with manipulation and willful blindness — built on driving rhythms and unflinching honesty.</div>
       <div class="release-links-label">Stream or Download</div>
       <div class="release-links">
         <a class="rl-btn bandcamp" href="https://donico.bandcamp.com/track/drown-you-in-truth" target="_blank" rel="noopener">Bandcamp</a>
-        <a class="rl-btn spotify" href="https://open.spotify.com/album/4z8vlldoooS3CalkivZqwI" target="_blank" rel="noopener">Spotify</a>
-        <a class="rl-btn apple" href="https://music.apple.com/us/album/drown-you-in-truth/6827927810?i=6827927811" target="_blank" rel="noopener">Apple Music</a>
+        <a class="rl-btn spotify"  href="https://open.spotify.com/album/4z8vlldoooS3CalkivZqwI" target="_blank" rel="noopener">Spotify</a>
+        <a class="rl-btn apple"    href="https://music.apple.com/us/album/drown-you-in-truth/6827927810?i=6827927811" target="_blank" rel="noopener">Apple Music</a>
         <a class="rl-btn ytmusic" href="https://music.youtube.com/playlist?list=OLAK5uy_k-5kT5S_fScNUdGXFe0dP0zh8txuQHxCs" target="_blank" rel="noopener">YT Music</a>
       </div>
     </div>
   </div>
 
-  <!-- PAGE 5 · THE DEVIL IS IN THE DETAIL -->
-  <div class="page release-page release-type-single" id="p5">
+  <!-- PAGE 4 · THE DEVIL IS IN THE DETAIL -->
+  <div class="page release-page" id="p4">
     <div class="release-art-side">
       <img src="https://f4.bcbits.com/img/a1392049751_10.jpg" alt="The Devil Is In The Detail">
       <div class="release-art-overlay"></div>
@@ -810,21 +631,19 @@ html, body {
       <div class="release-eyebrow">Single</div>
       <h2 class="release-title">The Devil Is In<br>The Detail</h2>
       <div class="release-date">September 21, 2025 &nbsp;·&nbsp; feat. Christian Agapito</div>
-      <div class="release-single-desc">
-        A collaboration examining the machinery of deception — where the truth is buried in footnotes and fine print.
-      </div>
+      <div class="release-single-desc">A collaboration examining the machinery of deception — where the truth is buried in footnotes and fine print.</div>
       <div class="release-links-label">Stream or Download</div>
       <div class="release-links">
         <a class="rl-btn bandcamp" href="https://donico.bandcamp.com/track/the-devil-is-in-the-detail" target="_blank" rel="noopener">Bandcamp</a>
-        <a class="rl-btn spotify" href="https://open.spotify.com/album/2UcHdmfRKW82Ts5c7iDK9C" target="_blank" rel="noopener">Spotify</a>
-        <a class="rl-btn apple" href="https://music.apple.com/us/album/the-devil-is-in-the-detail-feat-christian-agapito/1852658051?i=1852658052" target="_blank" rel="noopener">Apple Music</a>
+        <a class="rl-btn spotify"  href="https://open.spotify.com/album/2UcHdmfRKW82Ts5c7iDK9C" target="_blank" rel="noopener">Spotify</a>
+        <a class="rl-btn apple"    href="https://music.apple.com/us/album/the-devil-is-in-the-detail-feat-christian-agapito/1852658051?i=1852658052" target="_blank" rel="noopener">Apple Music</a>
         <a class="rl-btn ytmusic" href="https://music.youtube.com/playlist?list=OLAK5uy_lDK55RymcBUYNwCRuQE5hFFGSywlj4wBI" target="_blank" rel="noopener">YT Music</a>
       </div>
     </div>
   </div>
 
-  <!-- PAGE 6 · BEFORE THE SUNRISE EP -->
-  <div class="page release-page" id="p6">
+  <!-- PAGE 5 · BEFORE THE SUNRISE EP -->
+  <div class="page release-page" id="p5">
     <div class="release-art-side">
       <img src="https://f4.bcbits.com/img/a2080358641_10.jpg" alt="Before The Sunrise EP">
       <div class="release-art-overlay"></div>
@@ -845,15 +664,15 @@ html, body {
       <div class="release-links-label">Stream or Download</div>
       <div class="release-links">
         <a class="rl-btn bandcamp" href="https://donico.bandcamp.com/album/before-the-sunrise-ep" target="_blank" rel="noopener">Bandcamp</a>
-        <a class="rl-btn spotify" href="https://open.spotify.com/album/7LuTqMlysg3TucMRQlXeFk" target="_blank" rel="noopener">Spotify</a>
-        <a class="rl-btn apple" href="https://music.apple.com/us/album/before-the-sunrise/1832946633" target="_blank" rel="noopener">Apple Music</a>
+        <a class="rl-btn spotify"  href="https://open.spotify.com/album/7LuTqMlysg3TucMRQlXeFk" target="_blank" rel="noopener">Spotify</a>
+        <a class="rl-btn apple"    href="https://music.apple.com/us/album/before-the-sunrise/1832946633" target="_blank" rel="noopener">Apple Music</a>
         <a class="rl-btn ytmusic" href="https://music.youtube.com/playlist?list=OLAK5uy_nclvzDyEV6CAA_Zi34Gg0B2iTN0-3Yqc4" target="_blank" rel="noopener">YT Music</a>
       </div>
     </div>
   </div>
 
-  <!-- PAGE 7 · BAGONG PAG-ASA EP -->
-  <div class="page release-page" id="p7">
+  <!-- PAGE 6 · BAGONG PAG-ASA EP -->
+  <div class="page release-page" id="p6">
     <div class="release-art-side">
       <img src="https://f4.bcbits.com/img/a0067663531_10.jpg" alt="Bagong Pag-Asa EP">
       <div class="release-art-overlay"></div>
@@ -871,8 +690,8 @@ html, body {
       <div class="release-links-label">Stream or Download</div>
       <div class="release-links">
         <a class="rl-btn bandcamp" href="https://donico.bandcamp.com/album/bagong-pag-asa-ep" target="_blank" rel="noopener">Bandcamp</a>
-        <a class="rl-btn spotify" href="https://open.spotify.com/album/2laYiLXltguW1R7j5iI6N4" target="_blank" rel="noopener">Spotify</a>
-        <a class="rl-btn apple" href="https://music.apple.com/us/album/bagong-pag-asa-ep/1656816230" target="_blank" rel="noopener">Apple Music</a>
+        <a class="rl-btn spotify"  href="https://open.spotify.com/album/2laYiLXltguW1R7j5iI6N4" target="_blank" rel="noopener">Spotify</a>
+        <a class="rl-btn apple"    href="https://music.apple.com/us/album/bagong-pag-asa-ep/1656816230" target="_blank" rel="noopener">Apple Music</a>
         <a class="rl-btn ytmusic" href="https://music.youtube.com/playlist?list=OLAK5uy_n6E5UAAMuYfTTlqTGHgvW7LnwhFrfv5gk" target="_blank" rel="noopener">YT Music</a>
       </div>
     </div>
@@ -881,16 +700,16 @@ html, body {
 </div><!-- /#book -->
 
 <script>
-// ── Page flip engine ──────────────────────────────────
-const TOTAL = 8;
-let current = 0;
-let flipping = false;
+// ── Page flip engine ─────────────────────────────────
+const TOTAL = 7;
+let current = 0, flipping = false;
 
-const pages = Array.from({ length: TOTAL }, (_, i) => document.getElementById('p' + i));
+const pages  = Array.from({ length: TOTAL }, (_, i) => document.getElementById('p' + i));
 const dotsEl = document.getElementById('dots');
 const arrowL = document.getElementById('arrow-left');
 const arrowR = document.getElementById('arrow-right');
 
+// Build dots
 pages.forEach((_, i) => {
   const d = document.createElement('div');
   d.className = 'dot';
@@ -898,19 +717,19 @@ pages.forEach((_, i) => {
   dotsEl.appendChild(d);
 });
 
+function setStates() {
+  pages.forEach((p, i) => {
+    p.classList.remove('active', 'past', 'future');
+    if      (i === current) p.classList.add('active');
+    else if (i  <  current) p.classList.add('past');
+    else                    p.classList.add('future');
+  });
+}
+
 function updateUI() {
   document.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === current));
   arrowL.classList.toggle('visible', current > 0);
   arrowR.classList.toggle('visible', current < TOTAL - 1);
-}
-
-function setStates() {
-  pages.forEach((p, i) => {
-    p.classList.remove('active', 'past', 'future');
-    if (i === current) p.classList.add('active');
-    else if (i < current) p.classList.add('past');
-    else p.classList.add('future');
-  });
 }
 
 function goTo(idx) {
@@ -919,12 +738,13 @@ function goTo(idx) {
   current = idx;
   setStates();
   updateUI();
-  setTimeout(() => { flipping = false; }, 700);
+  setTimeout(() => { flipping = false; }, 750);
 }
 
 function next() { goTo(current + 1); }
 function prev() { goTo(current - 1); }
 
+// Init
 setStates();
 updateUI();
 
@@ -933,15 +753,16 @@ document.querySelectorAll('.disco-item[data-goto]').forEach(el => {
   el.addEventListener('click', () => goTo(parseInt(el.dataset.goto)));
 });
 
+// Arrow buttons
 arrowL.addEventListener('click', prev);
 arrowR.addEventListener('click', next);
 
-// Wheel
+// Wheel — with cooldown to prevent rapid-fire
 let wheelCooldown = false;
 window.addEventListener('wheel', e => {
   e.preventDefault();
   if (flipping || wheelCooldown) return;
-  if (Math.abs(e.deltaY) < 20 && Math.abs(e.deltaX) < 20) return;
+  if (Math.abs(e.deltaY) < 15 && Math.abs(e.deltaX) < 15) return;
   wheelCooldown = true;
   setTimeout(() => { wheelCooldown = false; }, 800);
   (e.deltaY > 0 || e.deltaX > 0) ? next() : prev();
@@ -950,64 +771,79 @@ window.addEventListener('wheel', e => {
 // Keyboard
 window.addEventListener('keydown', e => {
   if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next();
-  if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') prev();
+  if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp'  ) prev();
 });
 
-// Touch
-let touchStartX = 0, touchStartY = 0;
-window.addEventListener('touchstart', e => {
-  touchStartX = e.touches[0].clientX;
-  touchStartY = e.touches[0].clientY;
-}, { passive: true });
+// Touch swipe
+let tx = 0, ty = 0;
+window.addEventListener('touchstart', e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
 window.addEventListener('touchend', e => {
-  const dx = e.changedTouches[0].clientX - touchStartX;
-  const dy = e.changedTouches[0].clientY - touchStartY;
-  if (Math.abs(dy) > Math.abs(dx)) {
-    if (Math.abs(dy) > 40) { dy < 0 ? next() : prev(); }
-  } else {
-    if (Math.abs(dx) > 40) { dx < 0 ? next() : prev(); }
-  }
+  const dx = e.changedTouches[0].clientX - tx;
+  const dy = e.changedTouches[0].clientY - ty;
+  if (Math.abs(dy) > Math.abs(dx)) { if (Math.abs(dy) > 40) { dy < 0 ? next() : prev(); } }
+  else                              { if (Math.abs(dx) > 40) { dx < 0 ? next() : prev(); } }
 }, { passive: true });
 
-// ── Rain canvas ───────────────────────────────────────
-(function() {
-  const canvas = document.getElementById('rain-canvas');
-  const ctx = canvas.getContext('2d');
-  let drops = [];
 
-  function resize() {
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-    drops = Array.from({ length: 160 }, () => ({
-      x: Math.random() * canvas.width,
-      y: Math.random() * canvas.height,
-      len: 10 + Math.random() * 25,
-      speed: 1.5 + Math.random() * 3.5,
-      opacity: 0.1 + Math.random() * 0.4,
-      width: 0.5 + Math.random() * 1,
-    }));
-  }
-  resize();
-  window.addEventListener('resize', resize);
+// ── Custom cursor + note chain trail ────────────────
+(function () {
+  if (!window.matchMedia('(hover: hover)').matches) return;
+  var dot = document.getElementById('cursor-dot');
+  var mx = -200, my = -200, pmx = -200, pmy = -200, velSmooth = 0;
 
-  function drawRain() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    drops.forEach(d => {
-      ctx.beginPath();
-      ctx.moveTo(d.x, d.y);
-      ctx.lineTo(d.x - 1, d.y + d.len);
-      ctx.strokeStyle = `rgba(140,180,220,${d.opacity})`;
-      ctx.lineWidth = d.width;
-      ctx.stroke();
-      d.y += d.speed;
-      if (d.y > canvas.height + d.len) {
-        d.y = -d.len;
-        d.x = Math.random() * canvas.width;
-      }
-    });
-    requestAnimationFrame(drawRain);
-  }
-  drawRain();
+  var CHAIN = [
+    { lerp: 1,    char: null },
+    { lerp: 0.22, char: '♩' },
+    { lerp: 0.14, char: '♪' },
+    { lerp: 0.09, char: '♫' },
+    { lerp: 0.05, char: '♬' },
+  ];
+
+  var pos = CHAIN.map(function () { return { x: -200, y: -200 }; });
+
+  var trailEls = CHAIN.slice(1).map(function (n) {
+    var el = document.createElement('div');
+    el.className = 'trail-note';
+    el.textContent = n.char;
+    document.body.appendChild(el);
+    return el;
+  });
+
+  document.addEventListener('mousemove', function (e) {
+    pmx = mx; pmy = my;
+    mx = e.clientX; my = e.clientY;
+    var dx = mx - pmx, dy = my - pmy;
+    velSmooth = velSmooth * 0.6 + Math.sqrt(dx * dx + dy * dy) * 0.4;
+    dot.style.left    = mx + 'px';
+    dot.style.top     = my + 'px';
+    dot.style.opacity = '1';
+  });
+
+  (function animateTrail() {
+    velSmooth *= 0.88;
+    pos[0].x = mx; pos[0].y = my;
+    for (var i = 1; i < CHAIN.length; i++) {
+      pos[i].x += (pos[i - 1].x - pos[i].x) * CHAIN[i].lerp;
+      pos[i].y += (pos[i - 1].y - pos[i].y) * CHAIN[i].lerp;
+    }
+    var moving = Math.min(1, velSmooth);
+    for (var i = 0; i < trailEls.length; i++) {
+      var p = pos[i + 1];
+      var dx = mx - p.x, dy = my - p.y;
+      var dist = Math.sqrt(dx * dx + dy * dy);
+      var fadeOpacity = Math.min(1, dist / 8) * 0.8;
+      var opacity = 0.8 * moving + fadeOpacity * (1 - moving);
+      trailEls[i].style.left    = p.x + 'px';
+      trailEls[i].style.top     = p.y + 'px';
+      trailEls[i].style.opacity = String(opacity);
+    }
+    requestAnimationFrame(animateTrail);
+  })();
+
+  document.querySelectorAll('a, button, .disco-item, .hero-cta').forEach(function (el) {
+    el.addEventListener('mouseenter', function () { dot.classList.add('grow'); });
+    el.addEventListener('mouseleave', function () { dot.classList.remove('grow'); });
+  });
 })();
 </script>
 </body>
