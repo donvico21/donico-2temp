@@ -88,7 +88,7 @@ nav {
 #book {
   position: fixed;
   inset: 0;
-  perspective: 900px;
+  perspective: 1500px;
   perspective-origin: 50% 50%;
 }
 
@@ -709,6 +709,21 @@ function triggerScramble(idx) {
   page.querySelectorAll('.about-heading, .section-heading, .release-title').forEach(el => scrambleEl(el));
 }
 
+// Spine shadow — a gradient near the center that fades as the leaf folds away
+function addFoldShadow(dir) {
+  const s = document.createElement('div');
+  const fwd = dir === 'forward';
+  s.style.cssText = [
+    'position:fixed;top:0;bottom:0;z-index:9;pointer-events:none;',
+    fwd ? 'left:48%;right:0;' : 'right:48%;left:0;',
+    'background:linear-gradient(to ' + (fwd ? 'right' : 'left') + ',rgba(0,0,0,0.32) 0%,transparent 55%);',
+    'opacity:1;transition:opacity 0.45s ease-out;',
+  ].join('');
+  document.body.appendChild(s);
+  requestAnimationFrame(() => requestAnimationFrame(() => { s.style.opacity = '0'; }));
+  setTimeout(() => s.remove(), 600);
+}
+
 function goTo(idx) {
   if (flipping || idx === current || idx < 0 || idx >= TOTAL) return;
   flipping = true;
@@ -718,7 +733,7 @@ function goTo(idx) {
   const dir  = to > from ? 'forward' : 'backward';
   current = to;
 
-  // Snap all non-adjacent pages instantly to their final state (no animation)
+  // Snap non-adjacent pages instantly — avoids spurious 180° spins
   pages.forEach((p, i) => {
     if (i === from || i === to) return;
     p.style.transition = 'none';
@@ -727,35 +742,52 @@ function goTo(idx) {
   });
   void pages[0].offsetHeight; // force reflow
 
-  // Phase 1: fold the outgoing page to edge-on (ease-in, 350ms)
   const fromPage = pages[from];
-  fromPage.style.transition = 'transform 0.35s ease-in';
-  fromPage.classList.remove('active');
-  fromPage.classList.add(dir === 'forward' ? 'past' : 'future');
+  const toPage   = pages[to];
 
-  // Phase 2: once edge-on, snap incoming to edge-on and unfold it (ease-out, 380ms)
+  // Show incoming page underneath (no transition — it was already in the right position)
+  toPage.style.transition = 'none';
+  toPage.style.transform  = 'rotateY(0deg)';
+  toPage.classList.remove('active', 'past', 'future');
+  toPage.style.zIndex     = '5';
+  void toPage.offsetHeight;
+
+  // Fold shadow
+  addFoldShadow(dir);
+
+  // ── BOOK-PAGE FLIP ──────────────────────────────────────────────────────
+  // The outgoing page leaf (half-page wide) folds around the center spine.
+  //
+  //   clip-path clips to the half that moves (right for fwd, left for bwd).
+  //   transform-origin is at 50% 50% = the center of the viewport = the spine.
+  //   rotateY(-90°) folds the right half to the left; +90° folds left to right.
+  //   At 90° the leaf is edge-on and backface-visibility:hidden makes it vanish,
+  //   revealing the new page that was sitting underneath all along.
+  // ────────────────────────────────────────────────────────────────────────
+  fromPage.style.zIndex   = '10';
+  fromPage.style.clipPath = dir === 'forward' ? 'inset(0 0 0 50%)' : 'inset(0 50% 0 0)';
+  void fromPage.offsetHeight; // commit clip before starting transition
+  fromPage.style.transition = 'transform 0.52s ease-in';
+  fromPage.style.transform  = dir === 'forward' ? 'rotateY(-90deg)' : 'rotateY(90deg)';
+
   setTimeout(() => {
-    const toPage = pages[to];
-    toPage.classList.remove('active', 'past', 'future');
-    toPage.style.transition = 'none';
-    toPage.style.transform  = dir === 'forward' ? 'rotateY(90deg)' : 'rotateY(-90deg)';
-    toPage.style.zIndex     = '15';
-    void toPage.offsetHeight; // force reflow
+    // Restore outgoing page (now hidden behind spine)
+    fromPage.style.clipPath   = '';
+    fromPage.style.transform  = '';
+    fromPage.style.transition = '';
+    fromPage.style.zIndex     = '';
+    fromPage.classList.remove('active', 'past', 'future');
+    fromPage.classList.add(dir === 'forward' ? 'past' : 'future');
 
-    toPage.style.transition = 'transform 0.38s ease-out';
-    toPage.style.transform  = 'rotateY(0deg)';
+    // Activate incoming page
+    toPage.style.transform = '';
+    toPage.style.zIndex    = '';
+    toPage.classList.add('active');
 
-    setTimeout(() => {
-      toPage.style.transition = '';
-      toPage.style.transform  = '';
-      toPage.style.zIndex     = '';
-      toPage.classList.add('active');
-      fromPage.style.transition = '';
-      updateUI();
-      triggerScramble(to);
-      flipping = false;
-    }, 400);
-  }, 340);
+    updateUI();
+    triggerScramble(to);
+    flipping = false;
+  }, 540);
 
   updateUI();
 }
@@ -763,7 +795,7 @@ function goTo(idx) {
 function next() { goTo(current + 1); }
 function prev() { goTo(current - 1); }
 
-// Init — page 0 visible immediately, all others future
+// Init — page 0 active, all others future
 pages[0].classList.add('active');
 pages.forEach((p, i) => { if (i > 0) p.classList.add('future'); });
 updateUI();
