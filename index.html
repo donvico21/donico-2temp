@@ -351,15 +351,12 @@ nav {
   height: 100%;
 }
 .release-art-side {
-  flex: 0 0 50%; position: relative; overflow: hidden;
+  flex: 0 0 50%; position: relative;
 }
 .release-art-side img {
-  width: 100%; height: 100%;
+  position: absolute;
+  top: 4.5rem; left: 6vw; right: 6vw; bottom: 2rem;
   object-fit: cover; display: block;
-}
-.release-art-overlay {
-  position: absolute; inset: 0;
-  background: linear-gradient(to right, transparent 55%, var(--bg) 100%);
 }
 .release-info-side {
   flex: 1; position: relative;
@@ -558,8 +555,8 @@ nav {
   .release-info-side { overflow-y: auto; }
   .cd-page { position: static; padding: 4rem 1.5rem 2rem; height: auto; overflow-y: visible; }
   .release-page { flex-direction: column; }
-  .release-art-side { flex: 0 0 40%; }
-  .release-art-overlay { background: linear-gradient(to bottom, transparent 55%, var(--bg) 100%); }
+  .release-art-side { flex: 0 0 auto; }
+  .release-art-side img { position: static; width: 100%; aspect-ratio: 1 / 1; height: auto; }
   .hero-poem { display: none; }
   .nav-links { display: none; }
 }
@@ -724,10 +721,6 @@ nav {
 
   <!-- PAGE 3 · DROWN YOU IN TRUTH -->
   <div class="page release-page" id="p3">
-    <div class="release-art-side">
-      <img src="Drown%20You%20In%20Truth/Drown%20You%20In%20Truth%20Artwork%20-%20Final.png" alt="Drown You In Truth">
-      <div class="release-art-overlay"></div>
-    </div>
     <div class="release-info-side">
       <button class="release-back" onclick="goTo(2)">← Discography</button>
       <div class="cd-page">
@@ -744,14 +737,13 @@ nav {
       </div>
       </div><!-- /.cd-page -->
     </div>
+    <div class="release-art-side">
+      <img src="Drown%20You%20In%20Truth/Drown%20You%20In%20Truth%20Artwork%20-%20Final.png" alt="Drown You In Truth">
+    </div>
   </div>
 
   <!-- PAGE 4 · THE DEVIL IS IN THE DETAIL -->
   <div class="page release-page" id="p4">
-    <div class="release-art-side">
-      <img src="https://f4.bcbits.com/img/a1392049751_10.jpg" alt="The Devil Is In The Detail">
-      <div class="release-art-overlay"></div>
-    </div>
     <div class="release-info-side">
       <button class="release-back" onclick="goTo(2)">← Discography</button>
       <div class="cd-page">
@@ -768,14 +760,13 @@ nav {
       </div>
       </div><!-- /.cd-page -->
     </div>
+    <div class="release-art-side">
+      <img src="https://f4.bcbits.com/img/a1392049751_10.jpg" alt="The Devil Is In The Detail">
+    </div>
   </div>
 
   <!-- PAGE 5 · BEFORE THE SUNRISE EP -->
   <div class="page release-page" id="p5">
-    <div class="release-art-side">
-      <img src="https://f4.bcbits.com/img/a2080358641_10.jpg" alt="Before The Sunrise EP">
-      <div class="release-art-overlay"></div>
-    </div>
     <div class="release-info-side">
       <button class="release-back" onclick="goTo(2)">← Discography</button>
       <div class="cd-page">
@@ -800,14 +791,13 @@ nav {
       </div>
       </div><!-- /.cd-page -->
     </div>
+    <div class="release-art-side">
+      <img src="https://f4.bcbits.com/img/a2080358641_10.jpg" alt="Before The Sunrise EP">
+    </div>
   </div>
 
   <!-- PAGE 6 · BAGONG PAG-ASA EP -->
   <div class="page release-page" id="p6">
-    <div class="release-art-side">
-      <img src="https://f4.bcbits.com/img/a0067663531_10.jpg" alt="Bagong Pag-Asa EP">
-      <div class="release-art-overlay"></div>
-    </div>
     <div class="release-info-side">
       <button class="release-back" onclick="goTo(2)">← Discography</button>
       <div class="cd-page">
@@ -828,6 +818,9 @@ nav {
         <a class="rl-btn ytmusic" href="https://music.youtube.com/playlist?list=OLAK5uy_n6E5UAAMuYfTTlqTGHgvW7LnwhFrfv5gk" target="_blank" rel="noopener">YT Music</a>
       </div>
       </div><!-- /.cd-page -->
+    </div>
+    <div class="release-art-side">
+      <img src="https://f4.bcbits.com/img/a0067663531_10.jpg" alt="Bagong Pag-Asa EP">
     </div>
   </div>
 
