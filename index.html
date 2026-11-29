@@ -351,13 +351,18 @@ nav {
   height: 100%;
 }
 .release-art-side {
-  flex: 0 0 50%; position: relative;
+  flex: 0 0 50%;
+  display: flex;
+  align-items: flex-start;
+  padding: 4.5rem 6vw 0;
 }
-.release-art-side img {
-  position: absolute;
-  top: 4.5rem; left: 6vw;
-  width: 38vw; height: 38vw;
-  object-fit: cover; display: block;
+/* shared class — identical boundaries to .cd-page on a 50vw panel */
+.artwork-square {
+  width: 100%;
+  aspect-ratio: 1/1;
+  object-fit: cover;
+  display: block;
+  flex-shrink: 0;
 }
 .release-info-side {
   flex: 1; position: relative;
@@ -556,8 +561,8 @@ nav {
   .release-info-side { overflow-y: auto; }
   .cd-page { position: static; padding: 4rem 1.5rem 2rem; height: auto; overflow-y: visible; }
   .release-page { flex-direction: column; }
-  .release-art-side { flex: 0 0 auto; }
-  .release-art-side img { position: static; width: 100%; aspect-ratio: 1 / 1; height: auto; }
+  .release-art-side { flex: 0 0 auto; padding: 1.5rem; }
+  .artwork-square { width: 100%; aspect-ratio: 1/1; height: auto; }
   .hero-poem { display: none; }
   .nav-links { display: none; }
 }
@@ -739,7 +744,7 @@ nav {
       </div><!-- /.cd-page -->
     </div>
     <div class="release-art-side">
-      <img src="Drown%20You%20In%20Truth/Drown%20You%20In%20Truth%20Artwork%20-%20Final.png" alt="Drown You In Truth">
+      <img class="artwork-square" src="Drown%20You%20In%20Truth/Drown%20You%20In%20Truth%20Artwork%20-%20Final.png" alt="Drown You In Truth">
     </div>
   </div>
 
@@ -762,7 +767,7 @@ nav {
       </div><!-- /.cd-page -->
     </div>
     <div class="release-art-side">
-      <img src="https://f4.bcbits.com/img/a1392049751_10.jpg" alt="The Devil Is In The Detail">
+      <img class="artwork-square" src="https://f4.bcbits.com/img/a1392049751_10.jpg" alt="The Devil Is In The Detail">
     </div>
   </div>
 
@@ -793,7 +798,7 @@ nav {
       </div><!-- /.cd-page -->
     </div>
     <div class="release-art-side">
-      <img src="https://f4.bcbits.com/img/a2080358641_10.jpg" alt="Before The Sunrise EP">
+      <img class="artwork-square" src="https://f4.bcbits.com/img/a2080358641_10.jpg" alt="Before The Sunrise EP">
     </div>
   </div>
 
@@ -821,7 +826,7 @@ nav {
       </div><!-- /.cd-page -->
     </div>
     <div class="release-art-side">
-      <img src="https://f4.bcbits.com/img/a0067663531_10.jpg" alt="Bagong Pag-Asa EP">
+      <img class="artwork-square" src="https://f4.bcbits.com/img/a0067663531_10.jpg" alt="Bagong Pag-Asa EP">
     </div>
   </div>
 
