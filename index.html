@@ -143,10 +143,15 @@ nav {
 #arrow-right.visible { opacity: 1; pointer-events: all; }
 #arrow-left:hover, #arrow-right:hover { color: var(--accent); }
 
-/* ── Universal safe-area wrapper ── */
-.cd-safe {
-  width: 100%;
-  padding: 4.5rem 6vw 3rem;
+/* ── CD booklet page squares — one reusable box for every panel ── */
+/* position:absolute within position:relative panels; identical 6vw inset on all sides */
+.cd-page {
+  position: absolute;
+  top: 4.5rem;
+  left: 6vw;
+  right: 6vw;
+  bottom: 2rem;
+  overflow-y: auto;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -231,18 +236,10 @@ nav {
   display: grid;
   grid-template-columns: 1fr 1fr;
   align-items: stretch;
+  height: 100%;
 }
-/* Each panel centers its own content independently.
-   The inner padding (spine-side) forms the dead-zone gutter. */
-.about-left-panel {
-  display: flex; flex-direction: column; align-items: stretch;
-  overflow-y: auto;
-}
-.about-right-panel {
-  display: flex; flex-direction: column; align-items: stretch;
-}
-.about-main { width: 100%; }
-.about-meta  { width: 100%; max-width: 300px; }
+.about-left-panel, .about-right-panel { position: relative; }
+.about-meta { max-width: 300px; }
 .about-eyebrow {
   font-size: .68rem; font-weight: 500;
   letter-spacing: .32em; text-transform: uppercase;
@@ -292,14 +289,9 @@ nav {
   display: grid;
   grid-template-columns: 1fr 1fr;
   align-items: stretch;
+  height: 100%;
 }
-.disco-left-panel {
-  display: flex; flex-direction: column; align-items: stretch;
-}
-.disco-right-panel {
-  display: flex; flex-direction: column; align-items: stretch;
-  overflow-y: auto;
-}
+.disco-left-panel, .disco-right-panel { position: relative; }
 .section-eyebrow {
   font-size: .68rem; font-weight: 500;
   letter-spacing: .32em; text-transform: uppercase;
@@ -353,9 +345,10 @@ nav {
 .release-page {
   background: var(--bg);
   display: flex; align-items: stretch;
+  height: 100%;
 }
 .release-art-side {
-  flex: 0 0 44%; position: relative; overflow: hidden;
+  flex: 0 0 50%; position: relative; overflow: hidden;
 }
 .release-art-side img {
   width: 100%; height: 100%;
@@ -366,8 +359,7 @@ nav {
   background: linear-gradient(to right, transparent 55%, var(--bg) 100%);
 }
 .release-info-side {
-  flex: 1;
-  display: flex; flex-direction: column; align-items: stretch;
+  flex: 1; position: relative;
 }
 .release-eyebrow {
   font-size: .6rem; letter-spacing: .25em; text-transform: uppercase;
@@ -420,8 +412,11 @@ nav {
 /* ── Responsive ── */
 @media (max-width: 768px) {
   #p1 { grid-template-columns: 1fr; }
-  .cd-safe { padding: 1.5rem; }
   #p2 { grid-template-columns: 1fr; }
+  .about-left-panel, .about-right-panel,
+  .disco-left-panel, .disco-right-panel,
+  .release-info-side { overflow-y: auto; }
+  .cd-page { position: static; padding: 4rem 1.5rem 2rem; height: auto; overflow-y: visible; }
   .release-page { flex-direction: column; }
   .release-art-side { flex: 0 0 40%; }
   .release-art-overlay { background: linear-gradient(to bottom, transparent 55%, var(--bg) 100%); }
@@ -484,9 +479,9 @@ nav {
 
   <!-- PAGE 1 · ABOUT -->
   <div class="page" id="p1">
-    <!-- Left panel: bio content, centered within the left CD square -->
+    <!-- Left panel -->
     <div class="about-left-panel">
-      <div class="cd-safe">
+      <div class="cd-page">
       <div class="about-main">
         <p class="about-eyebrow">The Artist</p>
         <h2 class="about-heading">About</h2>
@@ -505,11 +500,11 @@ nav {
           </div>
         </div>
       </div>
-      </div><!-- /.cd-safe -->
+      </div><!-- /.cd-page -->
     </div>
-    <!-- Right panel: metadata, centered within the right CD square -->
+    <!-- Right panel: metadata -->
     <div class="about-right-panel">
-      <div class="cd-safe">
+      <div class="cd-page">
       <aside class="about-meta">
         <div class="meta-row">
           <div class="meta-label">Based In</div>
@@ -528,7 +523,7 @@ nav {
           <div class="meta-value">Name your price on Bandcamp</div>
         </div>
       </aside>
-      </div><!-- /.cd-safe -->
+      </div><!-- /.cd-page -->
     </div>
   </div>
 
@@ -536,14 +531,14 @@ nav {
   <div class="page" id="p2">
     <!-- Left panel: section label + heading, anchored upper-left -->
     <div class="disco-left-panel">
-      <div class="cd-safe">
+      <div class="cd-page">
       <p class="section-eyebrow">All Releases</p>
       <h2 class="section-heading">Discography</h2>
-      </div><!-- /.cd-safe -->
+      </div><!-- /.cd-page -->
     </div>
     <!-- Right panel: release list -->
     <div class="disco-right-panel">
-      <div class="cd-safe">
+      <div class="cd-page">
       <div class="disco-list">
         <div class="disco-item" data-goto="3">
           <div class="disco-num">1</div>
@@ -583,7 +578,7 @@ nav {
           <span class="disco-go">›</span>
         </div>
       </div>
-      </div><!-- /.cd-safe -->
+      </div><!-- /.cd-page -->
     </div>
   </div>
 
@@ -594,7 +589,7 @@ nav {
       <div class="release-art-overlay"></div>
     </div>
     <div class="release-info-side">
-      <div class="cd-safe">
+      <div class="cd-page">
       <div class="release-eyebrow">Single &nbsp;·&nbsp; Latest Release</div>
       <h2 class="release-title">Drown You<br>In Truth</h2>
       <div class="release-date">October 10, 2026</div>
@@ -606,7 +601,7 @@ nav {
         <a class="rl-btn apple"    href="https://music.apple.com/us/album/drown-you-in-truth/6827927810?i=6827927811" target="_blank" rel="noopener">Apple Music</a>
         <a class="rl-btn ytmusic" href="https://music.youtube.com/playlist?list=OLAK5uy_k-5kT5S_fScNUdGXFe0dP0zh8txuQHxCs" target="_blank" rel="noopener">YT Music</a>
       </div>
-      </div><!-- /.cd-safe -->
+      </div><!-- /.cd-page -->
     </div>
   </div>
 
@@ -617,7 +612,7 @@ nav {
       <div class="release-art-overlay"></div>
     </div>
     <div class="release-info-side">
-      <div class="cd-safe">
+      <div class="cd-page">
       <div class="release-eyebrow">Single</div>
       <h2 class="release-title">The Devil Is In<br>The Detail</h2>
       <div class="release-date">September 21, 2025 &nbsp;·&nbsp; feat. Christian Agapito</div>
@@ -629,7 +624,7 @@ nav {
         <a class="rl-btn apple"    href="https://music.apple.com/us/album/the-devil-is-in-the-detail-feat-christian-agapito/1852658051?i=1852658052" target="_blank" rel="noopener">Apple Music</a>
         <a class="rl-btn ytmusic" href="https://music.youtube.com/playlist?list=OLAK5uy_lDK55RymcBUYNwCRuQE5hFFGSywlj4wBI" target="_blank" rel="noopener">YT Music</a>
       </div>
-      </div><!-- /.cd-safe -->
+      </div><!-- /.cd-page -->
     </div>
   </div>
 
@@ -640,7 +635,7 @@ nav {
       <div class="release-art-overlay"></div>
     </div>
     <div class="release-info-side">
-      <div class="cd-safe">
+      <div class="cd-page">
       <div class="release-eyebrow">EP &nbsp;·&nbsp; 7 Tracks</div>
       <h2 class="release-title">Before The<br>Sunrise EP</h2>
       <div class="release-date">January 23, 2025</div>
@@ -660,7 +655,7 @@ nav {
         <a class="rl-btn apple"    href="https://music.apple.com/us/album/before-the-sunrise/1832946633" target="_blank" rel="noopener">Apple Music</a>
         <a class="rl-btn ytmusic" href="https://music.youtube.com/playlist?list=OLAK5uy_nclvzDyEV6CAA_Zi34Gg0B2iTN0-3Yqc4" target="_blank" rel="noopener">YT Music</a>
       </div>
-      </div><!-- /.cd-safe -->
+      </div><!-- /.cd-page -->
     </div>
   </div>
 
@@ -671,7 +666,7 @@ nav {
       <div class="release-art-overlay"></div>
     </div>
     <div class="release-info-side">
-      <div class="cd-safe">
+      <div class="cd-page">
       <div class="release-eyebrow">EP &nbsp;·&nbsp; 4 Tracks</div>
       <h2 class="release-title">Bagong<br>Pag-Asa EP</h2>
       <div class="release-date">December 14, 2022</div>
@@ -688,7 +683,7 @@ nav {
         <a class="rl-btn apple"    href="https://music.apple.com/us/album/bagong-pag-asa-ep/1656816230" target="_blank" rel="noopener">Apple Music</a>
         <a class="rl-btn ytmusic" href="https://music.youtube.com/playlist?list=OLAK5uy_n6E5UAAMuYfTTlqTGHgvW7LnwhFrfv5gk" target="_blank" rel="noopener">YT Music</a>
       </div>
-      </div><!-- /.cd-safe -->
+      </div><!-- /.cd-page -->
     </div>
   </div>
 
