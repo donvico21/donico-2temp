@@ -461,6 +461,7 @@ nav {
 
 /* ── Music Video thumbnail grid ── */
 #p7 .videos-right-panel .cd-page { padding-top: 10vh; }
+#p8 .grat-right-panel .cd-page { padding-top: 8vh; }
 .video-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -516,6 +517,67 @@ nav {
 }
 .grat-thumb:hover figcaption { opacity: 1; }
 .grat-name { font-size: .55rem; color: var(--text); line-height: 1.2; }
+/* ── Gratitude mosaic (animated CD-panel grid) ── */
+.grat-mosaic {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: .3rem;
+  width: 100%;
+}
+.grat-cell {
+  position: relative; overflow: hidden;
+  aspect-ratio: 1; cursor: pointer; background: #1a1a1a;
+}
+.grat-cell img {
+  width: 100%; height: 100%;
+  object-fit: cover; display: block;
+  transition: opacity .55s, transform .35s;
+}
+.grat-cell:hover img { transform: scale(1.07); }
+.grat-cell figcaption {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  padding: .3rem .25rem .2rem;
+  background: linear-gradient(to top, rgba(0,0,0,.8) 0%, transparent 100%);
+  opacity: 0; transition: opacity .2s;
+}
+.grat-cell:hover figcaption { opacity: 1; }
+/* ── Gratitude album lightbox ── */
+#grat-lb {
+  display: none; position: fixed; inset: 0; z-index: 10300;
+  background: rgba(0,0,0,.96);
+  overflow-y: auto;
+}
+#grat-lb.open { display: block; }
+#grat-lb-close {
+  position: fixed; top: 1rem; right: 1.5rem;
+  background: none; border: none; color: #fff;
+  font-size: 2rem; cursor: pointer; opacity: .7;
+  z-index: 10301; line-height: 1;
+}
+#grat-lb-close:hover { opacity: 1; }
+#grat-lb-inner {
+  max-width: 860px; margin: 0 auto;
+  padding: 3.5rem 1.5rem 2.5rem;
+}
+.grat-album-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: .65rem;
+}
+.grat-album-item {
+  position: relative; border-radius: 3px;
+  overflow: hidden; background: #111;
+}
+.grat-album-item img {
+  width: 100%; aspect-ratio: 1;
+  object-fit: cover; display: block;
+}
+.grat-album-item figcaption {
+  padding: .3rem .4rem .35rem;
+  font-size: .58rem; color: rgba(240,236,228,.7);
+  text-align: center; line-height: 1.3;
+}
+.grat-album-item.highlight { outline: 2px solid var(--accent); outline-offset: -2px; }
 
 /* ── Other Links list ── */
 .links-list { display: flex; flex-direction: column; width: 100%; }
@@ -974,7 +1036,8 @@ nav {
     </div>
     <div class="grat-right-panel">
       <div class="cd-page">
-        <div class="grat-grid" id="gratGrid">
+        <div id="grat-mosaic" class="grat-mosaic"><!-- populated by JS --></div>
+        <div class="grat-grid" id="gratGrid" style="display:none">
           <figure class="grat-thumb" data-name="Eboy, M50 &amp; Muloy">
             <img src="https://donvico21.github.io/don-ico/Gratitude%20Gallery/1.%20Eboy-M50-Muloy.jpg" alt="Eboy, M50 &amp; Muloy" loading="lazy">
             <figcaption><span class="grat-name">Eboy, M50 &amp; Muloy</span></figcaption>
@@ -1260,6 +1323,14 @@ nav {
   <div id="vlb-wrap">
     <button id="vlb-close" aria-label="Close video">&times;</button>
     <iframe id="vlb-iframe" src="" title="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+  </div>
+</div>
+
+<!-- Gratitude album -->
+<div id="grat-lb" role="dialog" aria-modal="true" aria-label="Gratitude Gallery album">
+  <button id="grat-lb-close" aria-label="Close">&times;</button>
+  <div id="grat-lb-inner">
+    <div class="grat-album-grid" id="gratAlbumGrid"></div>
   </div>
 </div>
 
@@ -1683,6 +1754,113 @@ window.addEventListener('touchend', e => {
     e.stopPropagation();
     if (e.key === 'Escape') vlbClose();
   });
+})();
+
+// ── Gratitude mosaic + album ───────────────────────────
+(function () {
+  var thumbs = Array.from(document.querySelectorAll('#gratGrid .grat-thumb')).map(function (fig, i) {
+    var img = fig.querySelector('img');
+    return { src: img.src, name: fig.dataset.name || '', idx: i };
+  });
+
+  // Build scrollable album grid
+  var albumGrid = document.getElementById('gratAlbumGrid');
+  var albumItems = thumbs.map(function (t) {
+    var item = document.createElement('figure');
+    item.className = 'grat-album-item';
+    item.innerHTML =
+      '<img src="' + t.src + '" alt="' + t.name.replace(/"/g, '&quot;') + '" loading="lazy">' +
+      '<figcaption>' + t.name + '</figcaption>';
+    albumGrid.appendChild(item);
+    return item;
+  });
+
+  // Album lightbox open/close
+  var gLb = document.getElementById('grat-lb');
+  function gratOpen(tIdx) {
+    gLb.scrollTop = 0;
+    gLb.classList.add('open');
+    albumItems.forEach(function (el) { el.classList.remove('highlight'); });
+    if (albumItems[tIdx]) {
+      albumItems[tIdx].classList.add('highlight');
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          var rect = albumItems[tIdx].getBoundingClientRect();
+          var top = gLb.scrollTop + rect.top - (gLb.clientHeight / 2 - albumItems[tIdx].offsetHeight / 2);
+          gLb.scrollTop = Math.max(0, top);
+        });
+      });
+    }
+  }
+  function gratClose() {
+    gLb.classList.remove('open');
+    albumItems.forEach(function (el) { el.classList.remove('highlight'); });
+  }
+  document.getElementById('grat-lb-close').addEventListener('click', gratClose);
+  document.addEventListener('keydown', function (e) {
+    if (!gLb.classList.contains('open')) return;
+    e.stopPropagation();
+    if (e.key === 'Escape') gratClose();
+  });
+
+  // Build animated mosaic (4×4)
+  var TOTAL = 16;
+  var mosaic = document.getElementById('grat-mosaic');
+  var cells = [];
+  var shown = [];
+
+  function shuffle(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  var order = shuffle(thumbs.map(function (_, i) { return i; }));
+  order.slice(0, TOTAL).forEach(function (tIdx) {
+    var cell = document.createElement('figure');
+    cell.className = 'grat-cell';
+    var img = document.createElement('img');
+    img.src = thumbs[tIdx].src;
+    img.alt = thumbs[tIdx].name;
+    img.loading = 'lazy';
+    var cap = document.createElement('figcaption');
+    cap.innerHTML = '<span class="grat-name">' + thumbs[tIdx].name + '</span>';
+    cell.appendChild(img);
+    cell.appendChild(cap);
+    mosaic.appendChild(cell);
+    var cellObj = { el: cell, img: img, cap: cap, tIdx: tIdx };
+    cell.addEventListener('click', function () { gratOpen(cellObj.tIdx); });
+    cells.push(cellObj);
+    shown.push(tIdx);
+  });
+
+  // Rotate: every 2.5s, fade one random cell to an unseen image
+  var rotating = false;
+  setInterval(function () {
+    if (rotating) return;
+    var notShown = thumbs.map(function (_, i) { return i; }).filter(function (i) {
+      return shown.indexOf(i) === -1;
+    });
+    if (!notShown.length) return;
+    rotating = true;
+    var ci = Math.floor(Math.random() * TOTAL);
+    var nextTIdx = notShown[Math.floor(Math.random() * notShown.length)];
+    var cell = cells[ci];
+    cell.img.style.opacity = '0';
+    setTimeout(function () {
+      shown.splice(shown.indexOf(cell.tIdx), 1);
+      shown.push(nextTIdx);
+      cell.tIdx = nextTIdx;
+      cell.img.src = thumbs[nextTIdx].src;
+      cell.img.alt = thumbs[nextTIdx].name;
+      cell.cap.querySelector('.grat-name').textContent = thumbs[nextTIdx].name;
+      cell.img.style.opacity = '1';
+      rotating = false;
+    }, 580);
+  }, 2500);
 })();
 
 // ── CD Booklet (in-page flip, same engine as goTo) ───
