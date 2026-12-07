@@ -461,7 +461,7 @@ nav {
 
 /* ── Music Video thumbnail grid ── */
 #p7 .videos-right-panel .cd-page { padding-top: 10vh; }
-#p8 .grat-right-panel .cd-page { padding-top: 8vh; }
+#p8 .grat-right-panel .cd-page { padding-top: 10vh; padding-left: .6rem; padding-right: .6rem; }
 .video-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -521,8 +521,9 @@ nav {
 .grat-mosaic {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: .3rem;
+  gap: .5rem;
   width: 100%;
+  padding: .6rem 0;
 }
 .grat-cell {
   position: relative; overflow: hidden;
@@ -1854,7 +1855,7 @@ window.addEventListener('touchend', e => {
 
   // Each cell runs its own independent loop — continuous, no global pause
   cells.forEach(function (cellObj) {
-    var FADE = 2500; // ms for each fade (out or in)
+    var FADE = 4000; // ms for each fade (out or in)
 
     setTimeout(function loop() {
       var notShown = thumbs.map(function (_, i) { return i; }).filter(function (i) {
