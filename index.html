@@ -1847,14 +1847,14 @@ window.addEventListener('touchend', e => {
     cell.appendChild(cap);
     mosaic.appendChild(cell);
     var cellObj = { el: cell, img: img, cap: cap, tIdx: tIdx };
-    cell.addEventListener('click', function () { window.openGratBooklet(1); });
+    cell.addEventListener('click', function () { window.openGratBooklet(Math.floor(cellObj.tIdx / 2) + 1); });
     cells.push(cellObj);
     shown.push(tIdx);
   });
 
   // Each cell runs its own independent loop — continuous, no global pause
   cells.forEach(function (cellObj) {
-    var FADE = 1100; // ms for each fade (out or in)
+    var FADE = 2500; // ms for each fade (out or in)
 
     setTimeout(function loop() {
       var notShown = thumbs.map(function (_, i) { return i; }).filter(function (i) {
