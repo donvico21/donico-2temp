@@ -459,24 +459,36 @@ nav {
   line-height: 1.75; margin-top: 1.4rem;
 }
 
-/* ── Music Video list ── */
-.video-list { display: flex; flex-direction: column; width: 100%; }
-.video-list-item {
-  display: flex; align-items: center; gap: 1rem;
-  padding: .75rem .5rem;
-  border-bottom: 1px solid var(--border);
-  transition: background .2s; border-radius: 4px;
-  text-decoration: none; color: inherit;
+/* ── Music Video thumbnail grid ── */
+#p7 .videos-right-panel .cd-page { padding-top: 10vh; }
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: .45rem;
+  width: 100%;
 }
-.video-list-item:first-child { border-top: 1px solid var(--border); }
-.video-list-item:hover { background: rgba(255,255,255,.03); }
-.video-num {
-  font-family: 'Oswald', sans-serif;
-  font-size: .75rem; color: #333;
-  width: 24px; text-align: center; flex-shrink: 0;
+.video-thumb {
+  position: relative;
+  display: block;
+  text-decoration: none;
+  border-radius: 4px;
+  overflow: hidden;
+  aspect-ratio: 16/9;
+  background: #111;
 }
-.video-name { flex: 1; font-size: .88rem; color: var(--text); }
-.video-ext { font-size: .68rem; color: #444; flex-shrink: 0; }
+.video-thumb img {
+  width: 100%; height: 100%;
+  object-fit: cover; display: block;
+  transition: transform .25s, opacity .25s;
+}
+.video-thumb:hover img { opacity: .72; transform: scale(1.04); }
+.video-thumb-label {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  padding: .3rem .45rem .3rem;
+  background: linear-gradient(transparent, rgba(0,0,0,.88));
+  font-size: .58rem; color: #fff; line-height: 1.3;
+}
 
 /* ── Gratitude photo grid ── */
 .grat-grid {
@@ -881,56 +893,47 @@ nav {
     <div class="videos-left-panel">
       <div class="cd-page">
         <p class="section-eyebrow">Watch</p>
-        <h2 class="section-heading">Music<br>Videos</h2>
+        <h2 class="section-heading">Music <br>Videos</h2>
       </div>
     </div>
     <div class="videos-right-panel">
       <div class="cd-page">
-        <div class="video-list">
-          <a class="video-list-item" href="https://www.youtube.com/watch?v=xDFtZNEXAAw" target="_blank" rel="noopener">
-            <span class="video-num">1</span>
-            <span class="video-name">Binondo Loco</span>
-            <span class="video-ext">↗</span>
+        <div class="video-grid">
+          <a class="video-thumb" href="https://www.youtube.com/watch?v=xDFtZNEXAAw" target="_blank" rel="noopener">
+            <img src="https://img.youtube.com/vi/xDFtZNEXAAw/mqdefault.jpg" alt="Binondo Loco" loading="lazy">
+            <span class="video-thumb-label">Binondo Loco</span>
           </a>
-          <a class="video-list-item" href="https://www.youtube.com/watch?v=7ksb4n5xrH0" target="_blank" rel="noopener">
-            <span class="video-num">2</span>
-            <span class="video-name">Drown You In Truth</span>
-            <span class="video-ext">↗</span>
+          <a class="video-thumb" href="https://www.youtube.com/watch?v=7ksb4n5xrH0" target="_blank" rel="noopener">
+            <img src="https://img.youtube.com/vi/7ksb4n5xrH0/mqdefault.jpg" alt="Drown You In Truth" loading="lazy">
+            <span class="video-thumb-label">Drown You In Truth</span>
           </a>
-          <a class="video-list-item" href="https://www.youtube.com/watch?v=Iv10Jdwlr8o" target="_blank" rel="noopener">
-            <span class="video-num">3</span>
-            <span class="video-name">The Devil Is In The Detail</span>
-            <span class="video-ext">↗</span>
+          <a class="video-thumb" href="https://www.youtube.com/watch?v=Iv10Jdwlr8o" target="_blank" rel="noopener">
+            <img src="https://img.youtube.com/vi/Iv10Jdwlr8o/mqdefault.jpg" alt="The Devil Is In The Detail" loading="lazy">
+            <span class="video-thumb-label">The Devil Is In The Detail</span>
           </a>
-          <a class="video-list-item" href="https://www.youtube.com/watch?v=tg9R26GsElE" target="_blank" rel="noopener">
-            <span class="video-num">4</span>
-            <span class="video-name">Disinformation This Information V.2</span>
-            <span class="video-ext">↗</span>
+          <a class="video-thumb" href="https://www.youtube.com/watch?v=tg9R26GsElE" target="_blank" rel="noopener">
+            <img src="https://img.youtube.com/vi/tg9R26GsElE/mqdefault.jpg" alt="Disinformation This Information V.2" loading="lazy">
+            <span class="video-thumb-label">Disinformation This Information V.2</span>
           </a>
-          <a class="video-list-item" href="https://www.youtube.com/watch?v=ElKITFQxjLM" target="_blank" rel="noopener">
-            <span class="video-num">5</span>
-            <span class="video-name">Oras Na</span>
-            <span class="video-ext">↗</span>
+          <a class="video-thumb" href="https://www.youtube.com/watch?v=ElKITFQxjLM" target="_blank" rel="noopener">
+            <img src="https://img.youtube.com/vi/ElKITFQxjLM/mqdefault.jpg" alt="Oras Na" loading="lazy">
+            <span class="video-thumb-label">Oras Na</span>
           </a>
-          <a class="video-list-item" href="https://www.youtube.com/watch?v=RmfPHPKdvK4" target="_blank" rel="noopener">
-            <span class="video-num">6</span>
-            <span class="video-name">Raise Your Flag</span>
-            <span class="video-ext">↗</span>
+          <a class="video-thumb" href="https://www.youtube.com/watch?v=RmfPHPKdvK4" target="_blank" rel="noopener">
+            <img src="https://img.youtube.com/vi/RmfPHPKdvK4/mqdefault.jpg" alt="Raise Your Flag" loading="lazy">
+            <span class="video-thumb-label">Raise Your Flag</span>
           </a>
-          <a class="video-list-item" href="https://www.youtube.com/watch?v=LVl7LM_GF_Q" target="_blank" rel="noopener">
-            <span class="video-num">7</span>
-            <span class="video-name">Shadows of Deception</span>
-            <span class="video-ext">↗</span>
+          <a class="video-thumb" href="https://www.youtube.com/watch?v=LVl7LM_GF_Q" target="_blank" rel="noopener">
+            <img src="https://img.youtube.com/vi/LVl7LM_GF_Q/mqdefault.jpg" alt="Shadows of Deception" loading="lazy">
+            <span class="video-thumb-label">Shadows of Deception</span>
           </a>
-          <a class="video-list-item" href="https://www.youtube.com/watch?v=gz40eAkkub0" target="_blank" rel="noopener">
-            <span class="video-num">8</span>
-            <span class="video-name">Kalayaan</span>
-            <span class="video-ext">↗</span>
+          <a class="video-thumb" href="https://www.youtube.com/watch?v=gz40eAkkub0" target="_blank" rel="noopener">
+            <img src="https://img.youtube.com/vi/gz40eAkkub0/mqdefault.jpg" alt="Kalayaan" loading="lazy">
+            <span class="video-thumb-label">Kalayaan</span>
           </a>
-          <a class="video-list-item" href="https://www.youtube.com/watch?v=HCq2LtCmNwk" target="_blank" rel="noopener">
-            <span class="video-num">9</span>
-            <span class="video-name">Bagong Pag-Asa</span>
-            <span class="video-ext">↗</span>
+          <a class="video-thumb" href="https://www.youtube.com/watch?v=HCq2LtCmNwk" target="_blank" rel="noopener">
+            <img src="https://img.youtube.com/vi/HCq2LtCmNwk/mqdefault.jpg" alt="Bagong Pag-Asa" loading="lazy">
+            <span class="video-thumb-label">Bagong Pag-Asa</span>
           </a>
         </div>
       </div>
