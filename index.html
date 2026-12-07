@@ -820,6 +820,7 @@ nav {
       <div class="release-eyebrow">EP &nbsp;·&nbsp; 7 Tracks</div>
       <h2 class="release-title">Before The <br>Sunrise EP</h2>
       <div class="release-date">January 23, 2025</div>
+      <div class="release-single-desc">A searing journey through the dark complexities of modern-day society — fake news, corruption, the West Philippine Sea dispute, and moral ambiguity.</div>
       <ol class="release-tracklist">
         <li><span class="tl-num">1</span><span class="tl-name">Disinformation This Information</span><span class="tl-feat">feat. December Ysabelle</span><span class="tl-dur">2:54</span></li>
         <li><span class="tl-num">2</span><span class="tl-name">Raise Your Flag</span><span class="tl-dur">3:21</span></li>
@@ -829,7 +830,6 @@ nav {
         <li><span class="tl-num">6</span><span class="tl-name">Walking Contradiction</span><span class="tl-feat">feat. Borgy Arevalo, Marvin Barrameda, Path Basmayor</span><span class="tl-dur">2:56</span></li>
         <li><span class="tl-num">7</span><span class="tl-name">Disinformation This Information V.2</span><span class="tl-feat">feat. Dmitry Santos, Zoltan Pabon, December Ysabelle</span><span class="tl-dur">2:57</span></li>
       </ol>
-      <div class="release-single-desc">A searing journey through the dark complexities of modern-day society — fake news, corruption, the West Philippine Sea dispute, and moral ambiguity.</div>
       <div class="release-links-label">Stream or Download</div>
       <div class="release-links">
         <a class="rl-btn bandcamp" href="https://donico.bandcamp.com/album/before-the-sunrise-ep" target="_blank" rel="noopener">Bandcamp</a>
@@ -853,13 +853,13 @@ nav {
       <div class="release-eyebrow">EP &nbsp;·&nbsp; 4 Tracks</div>
       <h2 class="release-title">Bagong <br>Pag-Asa EP</h2>
       <div class="release-date">December 14, 2022</div>
+      <div class="release-single-desc">Born out of urgency — a call to action and an unwavering belief in the power of truth and resistance. Confronting Filipino political struggles while centering hope and collective resistance. Dedicated For Leni.</div>
       <ol class="release-tracklist">
         <li><span class="tl-num">1</span><span class="tl-name">Bagong Pag-Asa</span><span class="tl-dur">3:36</span></li>
         <li><span class="tl-num">2</span><span class="tl-name">Kalayaan</span><span class="tl-dur">2:43</span></li>
         <li><span class="tl-num">3</span><span class="tl-name">Bagong Pag-Asa Acoustic</span><span class="tl-feat">feat. December Ysabelle</span><span class="tl-dur">3:41</span></li>
         <li><span class="tl-num">4</span><span class="tl-name">Kalayaan Acoustic</span><span class="tl-feat">feat. December Ysabelle</span><span class="tl-dur">3:00</span></li>
       </ol>
-      <div class="release-single-desc">Born out of urgency — a call to action and an unwavering belief in the power of truth and resistance. Confronting Filipino political struggles while centering hope and collective resistance. Dedicated For Leni.</div>
       <div class="release-links-label">Stream or Download</div>
       <div class="release-links">
         <a class="rl-btn bandcamp" href="https://donico.bandcamp.com/album/bagong-pag-asa-ep" target="_blank" rel="noopener">Bandcamp</a>
@@ -1484,10 +1484,15 @@ window.addEventListener('wheel', e => {
 // Keyboard
 window.addEventListener('keydown', e => {
   if (window.inBooklet) {
-    if (e.key === 'Escape') window.bkCloseAndThen(function() { goTo(2); });
+    if (e.key === 'Escape') window.bkCloseAndThen(function() {});
     if (e.key === 'ArrowRight' || e.key === 'ArrowDown') window.bkNext();
     if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp'  ) window.bkPrev();
   } else {
+    if (e.key === 'Escape') {
+      const pos = MAIN_SEQ.indexOf(current);
+      if (pos === -1) goTo(2);
+      else if (pos > 0) goTo(MAIN_SEQ[pos - 1]);
+    }
     if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next();
     if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp'  ) prev();
   }
@@ -1638,7 +1643,11 @@ window.addEventListener('touchend', e => {
 
   window.bkNext = function () {
     if (!window.inBooklet || bkFlipping) return;
-    if (bkIdx < bkEpPages.length - 1) bkDoFlip(bkIdx, bkIdx + 1);
+    if (bkIdx < bkEpPages.length - 1) {
+      bkDoFlip(bkIdx, bkIdx + 1);
+    } else {
+      window.bkCloseAndThen(function () { goTo(2); });
+    }
   };
 
   window.bkPrev = function () {
