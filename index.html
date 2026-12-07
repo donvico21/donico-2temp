@@ -1824,7 +1824,6 @@ window.addEventListener('touchend', e => {
   var mosaic = document.getElementById('grat-mosaic');
   var cells = [];
   var shown = [];
-  var busy = {};
 
   function shuffle(arr) {
     var a = arr.slice();
@@ -1848,44 +1847,43 @@ window.addEventListener('touchend', e => {
     cell.appendChild(cap);
     mosaic.appendChild(cell);
     var cellObj = { el: cell, img: img, cap: cap, tIdx: tIdx };
-    cell.addEventListener('click', function () {
-      window.openGratBooklet(Math.floor(cellObj.tIdx / 2) + 1);
-    });
+    cell.addEventListener('click', function () { window.openGratBooklet(1); });
     cells.push(cellObj);
     shown.push(tIdx);
   });
 
-  function swapCell(ci) {
-    if (busy[ci]) return;
-    var notShown = thumbs.map(function (_, i) { return i; }).filter(function (i) {
-      return shown.indexOf(i) === -1;
-    });
-    if (!notShown.length) return;
-    busy[ci] = true;
-    var nextTIdx = notShown[Math.floor(Math.random() * notShown.length)];
-    var cell = cells[ci];
-    shown.splice(shown.indexOf(cell.tIdx), 1);
-    shown.push(nextTIdx);
-    cell.img.style.opacity = '0';
-    setTimeout(function () {
-      cell.tIdx = nextTIdx;
-      cell.img.src = thumbs[nextTIdx].src;
-      cell.img.alt = thumbs[nextTIdx].name;
-      cell.cap.querySelector('.grat-name').textContent = thumbs[nextTIdx].name;
-      cell.img.style.opacity = '1';
-      setTimeout(function () { busy[ci] = false; }, 600);
-    }, 560);
-  }
+  // Each cell runs its own independent loop — continuous, no global pause
+  cells.forEach(function (cellObj) {
+    var FADE = 1100; // ms for each fade (out or in)
 
-  function runWave() {
-    var count = 4 + Math.floor(Math.random() * 3); // 4, 5, or 6 per wave
-    var available = shuffle(cells.map(function (_, i) { return i; }).filter(function (i) { return !busy[i]; }));
-    available.slice(0, count).forEach(function (ci, pos) {
-      setTimeout(function () { swapCell(ci); }, pos * 160 + Math.floor(Math.random() * 90));
-    });
-  }
+    setTimeout(function loop() {
+      var notShown = thumbs.map(function (_, i) { return i; }).filter(function (i) {
+        return shown.indexOf(i) === -1;
+      });
+      var nextTIdx = notShown.length
+        ? notShown[Math.floor(Math.random() * notShown.length)]
+        : thumbs.map(function (_, i) { return i; })[Math.floor(Math.random() * thumbs.length)];
 
-  setInterval(runWave, 3500);
+      shown.splice(shown.indexOf(cellObj.tIdx), 1);
+      shown.push(nextTIdx);
+
+      cellObj.img.style.transition = 'opacity ' + (FADE / 1000) + 's ease, transform .35s';
+      cellObj.img.style.opacity = '0';
+
+      setTimeout(function () {
+        cellObj.tIdx = nextTIdx;
+        cellObj.img.src = thumbs[nextTIdx].src;
+        cellObj.img.alt = thumbs[nextTIdx].name;
+        cellObj.cap.querySelector('.grat-name').textContent = thumbs[nextTIdx].name;
+        cellObj.img.style.opacity = '1';
+
+        setTimeout(function () {
+          cellObj.img.style.transition = '';
+          setTimeout(loop, 800 + Math.random() * 1200);
+        }, FADE);
+      }, FADE);
+    }, Math.floor(Math.random() * 2800));
+  });
 })();
 
 // ── CD Booklet (in-page flip, same engine as goTo) ───
