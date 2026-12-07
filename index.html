@@ -552,6 +552,29 @@ nav {
   font-size: 2rem; padding: 1rem; cursor: pointer; opacity: .45;
 }
 #lb-prev:hover, #lb-next:hover { opacity: 1; }
+/* ── Video lightbox ── */
+#vlb {
+  display: none; position: fixed; inset: 0; z-index: 10200;
+  background: rgba(0,0,0,.94);
+  align-items: center; justify-content: center;
+}
+#vlb.open { display: flex; }
+#vlb-wrap {
+  position: relative;
+  width: min(90vw, 160vh);
+  aspect-ratio: 16/9;
+}
+#vlb-wrap iframe {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  border: none; border-radius: 4px;
+}
+#vlb-close {
+  position: absolute; top: -2.4rem; right: 0;
+  background: none; border: none; color: #fff;
+  font-size: 1.75rem; cursor: pointer; line-height: 1; opacity: .7;
+}
+#vlb-close:hover { opacity: 1; }
 #lb-prev { left: .25rem; }
 #lb-next { right: .25rem; }
 #lb-caption {
@@ -899,39 +922,39 @@ nav {
     <div class="videos-right-panel">
       <div class="cd-page">
         <div class="video-grid">
-          <a class="video-thumb" href="https://www.youtube.com/watch?v=xDFtZNEXAAw" target="_blank" rel="noopener">
+          <a class="video-thumb" data-vid="xDFtZNEXAAw" href="https://www.youtube.com/watch?v=xDFtZNEXAAw" target="_blank" rel="noopener">
             <img src="https://img.youtube.com/vi/xDFtZNEXAAw/mqdefault.jpg" alt="Binondo Loco" loading="lazy">
             <span class="video-thumb-label">Binondo Loco</span>
           </a>
-          <a class="video-thumb" href="https://www.youtube.com/watch?v=7ksb4n5xrH0" target="_blank" rel="noopener">
+          <a class="video-thumb" data-vid="7ksb4n5xrH0" href="https://www.youtube.com/watch?v=7ksb4n5xrH0" target="_blank" rel="noopener">
             <img src="https://img.youtube.com/vi/7ksb4n5xrH0/mqdefault.jpg" alt="Drown You In Truth" loading="lazy">
             <span class="video-thumb-label">Drown You In Truth</span>
           </a>
-          <a class="video-thumb" href="https://www.youtube.com/watch?v=Iv10Jdwlr8o" target="_blank" rel="noopener">
+          <a class="video-thumb" data-vid="Iv10Jdwlr8o" href="https://www.youtube.com/watch?v=Iv10Jdwlr8o" target="_blank" rel="noopener">
             <img src="https://img.youtube.com/vi/Iv10Jdwlr8o/mqdefault.jpg" alt="The Devil Is In The Detail" loading="lazy">
             <span class="video-thumb-label">The Devil Is In The Detail</span>
           </a>
-          <a class="video-thumb" href="https://www.youtube.com/watch?v=tg9R26GsElE" target="_blank" rel="noopener">
+          <a class="video-thumb" data-vid="tg9R26GsElE" href="https://www.youtube.com/watch?v=tg9R26GsElE" target="_blank" rel="noopener">
             <img src="https://img.youtube.com/vi/tg9R26GsElE/mqdefault.jpg" alt="Disinformation This Information V.2" loading="lazy">
             <span class="video-thumb-label">Disinformation This Information V.2</span>
           </a>
-          <a class="video-thumb" href="https://www.youtube.com/watch?v=ElKITFQxjLM" target="_blank" rel="noopener">
+          <a class="video-thumb" data-vid="ElKITFQxjLM" href="https://www.youtube.com/watch?v=ElKITFQxjLM" target="_blank" rel="noopener">
             <img src="https://img.youtube.com/vi/ElKITFQxjLM/mqdefault.jpg" alt="Oras Na" loading="lazy">
             <span class="video-thumb-label">Oras Na</span>
           </a>
-          <a class="video-thumb" href="https://www.youtube.com/watch?v=RmfPHPKdvK4" target="_blank" rel="noopener">
+          <a class="video-thumb" data-vid="RmfPHPKdvK4" href="https://www.youtube.com/watch?v=RmfPHPKdvK4" target="_blank" rel="noopener">
             <img src="https://img.youtube.com/vi/RmfPHPKdvK4/mqdefault.jpg" alt="Raise Your Flag" loading="lazy">
             <span class="video-thumb-label">Raise Your Flag</span>
           </a>
-          <a class="video-thumb" href="https://www.youtube.com/watch?v=LVl7LM_GF_Q" target="_blank" rel="noopener">
+          <a class="video-thumb" data-vid="LVl7LM_GF_Q" href="https://www.youtube.com/watch?v=LVl7LM_GF_Q" target="_blank" rel="noopener">
             <img src="https://img.youtube.com/vi/LVl7LM_GF_Q/mqdefault.jpg" alt="Shadows of Deception" loading="lazy">
             <span class="video-thumb-label">Shadows of Deception</span>
           </a>
-          <a class="video-thumb" href="https://www.youtube.com/watch?v=gz40eAkkub0" target="_blank" rel="noopener">
+          <a class="video-thumb" data-vid="gz40eAkkub0" href="https://www.youtube.com/watch?v=gz40eAkkub0" target="_blank" rel="noopener">
             <img src="https://img.youtube.com/vi/gz40eAkkub0/mqdefault.jpg" alt="Kalayaan" loading="lazy">
             <span class="video-thumb-label">Kalayaan</span>
           </a>
-          <a class="video-thumb" href="https://www.youtube.com/watch?v=HCq2LtCmNwk" target="_blank" rel="noopener">
+          <a class="video-thumb" data-vid="HCq2LtCmNwk" href="https://www.youtube.com/watch?v=HCq2LtCmNwk" target="_blank" rel="noopener">
             <img src="https://img.youtube.com/vi/HCq2LtCmNwk/mqdefault.jpg" alt="Bagong Pag-Asa" loading="lazy">
             <span class="video-thumb-label">Bagong Pag-Asa</span>
           </a>
@@ -1230,6 +1253,14 @@ nav {
   <button id="lb-next" aria-label="Next">&#8594;</button>
   <img id="lb-img" src="" alt="">
   <p id="lb-caption"></p>
+</div>
+
+<!-- Video lightbox -->
+<div id="vlb" role="dialog" aria-modal="true" aria-label="Video player">
+  <div id="vlb-wrap">
+    <button id="vlb-close" aria-label="Close video">&times;</button>
+    <iframe id="vlb-iframe" src="" title="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+  </div>
 </div>
 
 <script>
@@ -1619,6 +1650,38 @@ window.addEventListener('touchend', e => {
     if (e.key === 'Escape')     lbClose();
     if (e.key === 'ArrowLeft')  show(cur - 1);
     if (e.key === 'ArrowRight') show(cur + 1);
+  });
+})();
+
+// ── Video lightbox ─────────────────────────────────────
+(function () {
+  var vlb   = document.getElementById('vlb');
+  var frame = document.getElementById('vlb-iframe');
+
+  function vlbOpen(vid, title) {
+    frame.src   = 'https://www.youtube.com/embed/' + vid + '?autoplay=1&rel=0';
+    frame.title = title || '';
+    vlb.classList.add('open');
+  }
+  function vlbClose() {
+    vlb.classList.remove('open');
+    frame.src = '';
+  }
+
+  document.querySelectorAll('.video-thumb[data-vid]').forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      e.preventDefault();
+      vlbOpen(el.dataset.vid, el.querySelector('img').alt);
+    });
+  });
+
+  document.getElementById('vlb-close').addEventListener('click', vlbClose);
+  vlb.addEventListener('click', function (e) { if (e.target === vlb) vlbClose(); });
+
+  document.addEventListener('keydown', function (e) {
+    if (!vlb.classList.contains('open')) return;
+    e.stopPropagation();
+    if (e.key === 'Escape') vlbClose();
   });
 })();
 
