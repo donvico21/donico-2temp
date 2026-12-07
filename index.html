@@ -1853,9 +1853,9 @@ window.addEventListener('touchend', e => {
     shown.push(tIdx);
   });
 
-  // Each cell runs its own independent loop — continuous, no global pause
+  // Each cell runs its own independent loop — continuous, staggered so only ~3-4 cells fade at once
   cells.forEach(function (cellObj) {
-    var FADE = 4000; // ms for each fade (out or in)
+    var FADE = 1500; // ms per fade direction (out or in)
 
     setTimeout(function loop() {
       var notShown = thumbs.map(function (_, i) { return i; }).filter(function (i) {
@@ -1880,10 +1880,11 @@ window.addEventListener('touchend', e => {
 
         setTimeout(function () {
           cellObj.img.style.transition = '';
-          setTimeout(loop, 800 + Math.random() * 1200);
+          // long hold: 5–13s so each cell is static most of the time
+          setTimeout(loop, 5000 + Math.random() * 8000);
         }, FADE);
       }, FADE);
-    }, Math.floor(Math.random() * 2800));
+    }, Math.floor(Math.random() * 10000)); // wide initial stagger so cells don't sync up
   });
 })();
 
