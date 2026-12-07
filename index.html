@@ -1313,7 +1313,7 @@ function addFoldShadow(dir) {
 
 function goTo(idx) {
   if (document.getElementById('lb') && document.getElementById('lb').classList.contains('open')) return;
-  if (window.inBooklet) return;
+  if (window.inBooklet) { window.bkCloseAndThen(function() { goTo(idx); }); return; }
   if (flipping || idx === current || idx < 0 || idx >= TOTAL) return;
   flipping = true;
 
@@ -1491,6 +1491,7 @@ window.addEventListener('wheel', e => {
 // Keyboard
 window.addEventListener('keydown', e => {
   if (window.inBooklet) {
+    if (e.key === 'Escape') window.bkCloseAndThen(function() { goTo(2); });
     if (e.key === 'ArrowRight' || e.key === 'ArrowDown') window.bkNext();
     if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp'  ) window.bkPrev();
   } else {
@@ -1764,6 +1765,11 @@ window.addEventListener('touchend', e => {
         toEl.style.cssText = '';
         toEl.classList.add('active');
         window.inBooklet = false;
+        if (window._bkDoneCallback) {
+          var cb = window._bkDoneCallback;
+          window._bkDoneCallback = null;
+          cb();
+        }
       } else {
         toEl.style.cssText = 'z-index:50;opacity:1;pointer-events:all;';
       }
@@ -1771,6 +1777,12 @@ window.addEventListener('touchend', e => {
       bkFlipping = false;
     }, 540);
   }
+
+  window.bkCloseAndThen = function(callback) {
+    if (!window.inBooklet) { callback(); return; }
+    window._bkDoneCallback = callback;
+    bkDoFlip(bkIdx, 0);
+  };
 })();
 </script>
 </body>
