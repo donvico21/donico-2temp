@@ -541,43 +541,17 @@ nav {
   opacity: 0; transition: opacity .2s;
 }
 .grat-cell:hover figcaption { opacity: 1; }
-/* ── Gratitude album lightbox ── */
-#grat-lb {
-  display: none; position: fixed; inset: 0; z-index: 10300;
-  background: rgba(0,0,0,.96);
-  overflow-y: auto;
+/* ── Gratitude booklet spread overrides ── */
+.bk-grat .bk-left img,
+.bk-grat .bk-right img { object-fit: cover; object-position: center; }
+.bk-grat-name {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  padding: .55rem 1rem .45rem;
+  background: linear-gradient(transparent, rgba(0,0,0,.72));
+  font-size: .68rem; color: rgba(255,255,255,.9);
+  text-align: center; letter-spacing: .03em;
+  pointer-events: none;
 }
-#grat-lb.open { display: block; }
-#grat-lb-close {
-  position: fixed; top: 1rem; right: 1.5rem;
-  background: none; border: none; color: #fff;
-  font-size: 2rem; cursor: pointer; opacity: .7;
-  z-index: 10301; line-height: 1;
-}
-#grat-lb-close:hover { opacity: 1; }
-#grat-lb-inner {
-  max-width: 860px; margin: 0 auto;
-  padding: 3.5rem 1.5rem 2.5rem;
-}
-.grat-album-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: .65rem;
-}
-.grat-album-item {
-  position: relative; border-radius: 3px;
-  overflow: hidden; background: #111;
-}
-.grat-album-item img {
-  width: 100%; aspect-ratio: 1;
-  object-fit: cover; display: block;
-}
-.grat-album-item figcaption {
-  padding: .3rem .4rem .35rem;
-  font-size: .58rem; color: rgba(240,236,228,.7);
-  text-align: center; line-height: 1.3;
-}
-.grat-album-item.highlight { outline: 2px solid var(--accent); outline-offset: -2px; }
 
 /* ── Other Links list ── */
 .links-list { display: flex; flex-direction: column; width: 100%; }
@@ -1307,6 +1281,96 @@ nav {
     <div class="bk-right"></div>
   </div>
 
+  <!-- Gratitude Gallery (p8) booklet spreads — 22 spreads, 2 photos each -->
+  <div class="bk-page bk-grat" id="bk8-1">
+    <div class="bk-left"><img src="https://donvico21.github.io/don-ico/Gratitude%20Gallery/1.%20Eboy-M50-Muloy.jpg" alt="Eboy, M50 &amp; Muloy" loading="lazy"><p class="bk-grat-name">Eboy, M50 &amp; Muloy</p></div>
+    <div class="bk-right"><img src="https://donvico21.github.io/don-ico/Gratitude%20Gallery/2.%20Juyi.jpg" alt="Juyi" loading="lazy"><p class="bk-grat-name">Juyi</p></div>
+  </div>
+  <div class="bk-page bk-grat" id="bk8-2">
+    <div class="bk-left"><img src="https://donvico21.github.io/don-ico/Gratitude%20Gallery/3.%20Path.jpg" alt="Path" loading="lazy"><p class="bk-grat-name">Path</p></div>
+    <div class="bk-right"><img src="https://donvico21.github.io/don-ico/Gratitude%20Gallery/4.%20Christian.jpg" alt="Christian" loading="lazy"><p class="bk-grat-name">Christian</p></div>
+  </div>
+  <div class="bk-page bk-grat" id="bk8-3">
+    <div class="bk-left"><img src="https://donvico21.github.io/don-ico/Gratitude%20Gallery/5.%20Mush.jpg" alt="Mush" loading="lazy"><p class="bk-grat-name">Mush</p></div>
+    <div class="bk-right"><img src="https://donvico21.github.io/don-ico/Gratitude%20Gallery/6.%20Elise.jpg" alt="Elise" loading="lazy"><p class="bk-grat-name">Elise</p></div>
+  </div>
+  <div class="bk-page bk-grat" id="bk8-4">
+    <div class="bk-left"><img src="https://donvico21.github.io/don-ico/Gratitude%20Gallery/7.%20Papoy.jpg" alt="Papoy" loading="lazy"><p class="bk-grat-name">Papoy</p></div>
+    <div class="bk-right"><img src="https://donvico21.github.io/don-ico/Gratitude%20Gallery/8.%20Ron.jpg" alt="Ron" loading="lazy"><p class="bk-grat-name">Ron</p></div>
+  </div>
+  <div class="bk-page bk-grat" id="bk8-5">
+    <div class="bk-left"><img src="https://donvico21.github.io/don-ico/Gratitude%20Gallery/9.%20Borgy.jpg" alt="Borgy" loading="lazy"><p class="bk-grat-name">Borgy</p></div>
+    <div class="bk-right"><img src="https://donvico21.github.io/don-ico/Gratitude%20Gallery/10.%20Marvin.jpg" alt="Marvin" loading="lazy"><p class="bk-grat-name">Marvin</p></div>
+  </div>
+  <div class="bk-page bk-grat" id="bk8-6">
+    <div class="bk-left"><img src="https://donvico21.github.io/don-ico/Gratitude%20Gallery/11.%20Allie.jpg" alt="Allie" loading="lazy"><p class="bk-grat-name">Allie</p></div>
+    <div class="bk-right"><img src="https://donvico21.github.io/don-ico/Gratitude%20Gallery/12.%20JM%20and%20Mac.jpg" alt="JM &amp; Mac" loading="lazy"><p class="bk-grat-name">JM &amp; Mac</p></div>
+  </div>
+  <div class="bk-page bk-grat" id="bk8-7">
+    <div class="bk-left"><img src="https://donvico21.github.io/don-ico/Gratitude%20Gallery/13.%20Meek.jpg" alt="Meek" loading="lazy"><p class="bk-grat-name">Meek</p></div>
+    <div class="bk-right"><img src="https://donvico21.github.io/don-ico/Gratitude%20Gallery/14.%20Dutch.jpg" alt="Dutch" loading="lazy"><p class="bk-grat-name">Dutch</p></div>
+  </div>
+  <div class="bk-page bk-grat" id="bk8-8">
+    <div class="bk-left"><img src="https://donvico21.github.io/don-ico/Gratitude%20Gallery/15.%20Bons.jpg" alt="Bons" loading="lazy"><p class="bk-grat-name">Bons</p></div>
+    <div class="bk-right"><img src="https://donvico21.github.io/don-ico/Gratitude%20Gallery/16.%20NJ.jpg" alt="NJ" loading="lazy"><p class="bk-grat-name">NJ</p></div>
+  </div>
+  <div class="bk-page bk-grat" id="bk8-9">
+    <div class="bk-left"><img src="https://donvico21.github.io/don-ico/Gratitude%20Gallery/17.%20Doods.jpg" alt="Doods" loading="lazy"><p class="bk-grat-name">Doods</p></div>
+    <div class="bk-right"><img src="https://donvico21.github.io/don-ico/Gratitude%20Gallery/18.%20Pau-Van-Steve.jpg" alt="Pau, Van &amp; Steve" loading="lazy"><p class="bk-grat-name">Pau, Van &amp; Steve</p></div>
+  </div>
+  <div class="bk-page bk-grat" id="bk8-10">
+    <div class="bk-left"><img src="https://donvico21.github.io/don-ico/Gratitude%20Gallery/19.%20Pipo.jpg" alt="Pipo" loading="lazy"><p class="bk-grat-name">Pipo</p></div>
+    <div class="bk-right"><img src="https://donvico21.github.io/don-ico/Gratitude%20Gallery/20.%20Louie.jpg" alt="Louie" loading="lazy"><p class="bk-grat-name">Louie</p></div>
+  </div>
+  <div class="bk-page bk-grat" id="bk8-11">
+    <div class="bk-left"><img src="https://donvico21.github.io/don-ico/Gratitude%20Gallery/21.%20Jazz.jpg" alt="Jazz" loading="lazy"><p class="bk-grat-name">Jazz</p></div>
+    <div class="bk-right"><img src="https://donvico21.github.io/don-ico/Gratitude%20Gallery/22.%20Mickey.jpg" alt="Mickey" loading="lazy"><p class="bk-grat-name">Mickey</p></div>
+  </div>
+  <div class="bk-page bk-grat" id="bk8-12">
+    <div class="bk-left"><img src="https://donvico21.github.io/don-ico/Gratitude%20Gallery/23.%20Dong.jpg" alt="Dong" loading="lazy"><p class="bk-grat-name">Dong</p></div>
+    <div class="bk-right"><img src="https://donvico21.github.io/don-ico/Gratitude%20Gallery/24.%20Lloyd%20and%20Ian.jpg" alt="Lloyd &amp; Ian" loading="lazy"><p class="bk-grat-name">Lloyd &amp; Ian</p></div>
+  </div>
+  <div class="bk-page bk-grat" id="bk8-13">
+    <div class="bk-left"><img src="https://donvico21.github.io/don-ico/Gratitude%20Gallery/25.%20Japoy.jpg" alt="Japoy" loading="lazy"><p class="bk-grat-name">Japoy</p></div>
+    <div class="bk-right"><img src="https://donvico21.github.io/don-ico/Gratitude%20Gallery/26.%20Xin.jpg" alt="Xin" loading="lazy"><p class="bk-grat-name">Xin</p></div>
+  </div>
+  <div class="bk-page bk-grat" id="bk8-14">
+    <div class="bk-left"><img src="https://donvico21.github.io/don-ico/Gratitude%20Gallery/27.%20Bola.jpg" alt="Bola" loading="lazy"><p class="bk-grat-name">Bola</p></div>
+    <div class="bk-right"><img src="https://donvico21.github.io/don-ico/Gratitude%20Gallery/28.%20James.jpg" alt="James" loading="lazy"><p class="bk-grat-name">James</p></div>
+  </div>
+  <div class="bk-page bk-grat" id="bk8-15">
+    <div class="bk-left"><img src="https://donvico21.github.io/don-ico/Gratitude%20Gallery/29.%20Jawaid%20Erwin.jpg" alt="Jawaid Erwin" loading="lazy"><p class="bk-grat-name">Jawaid Erwin</p></div>
+    <div class="bk-right"><img src="https://donvico21.github.io/don-ico/Gratitude%20Gallery/30.%20Mike.jpg" alt="Mike" loading="lazy"><p class="bk-grat-name">Mike</p></div>
+  </div>
+  <div class="bk-page bk-grat" id="bk8-16">
+    <div class="bk-left"><img src="https://donvico21.github.io/don-ico/Gratitude%20Gallery/31.%20Muloy.jpg" alt="Muloy" loading="lazy"><p class="bk-grat-name">Muloy</p></div>
+    <div class="bk-right"><img src="https://donvico21.github.io/don-ico/Gratitude%20Gallery/32.%20Rhany.jpg" alt="Rhany" loading="lazy"><p class="bk-grat-name">Rhany</p></div>
+  </div>
+  <div class="bk-page bk-grat" id="bk8-17">
+    <div class="bk-left"><img src="https://donvico21.github.io/don-ico/Gratitude%20Gallery/33.%20Nono.jpg" alt="Nono" loading="lazy"><p class="bk-grat-name">Nono</p></div>
+    <div class="bk-right"><img src="https://donvico21.github.io/don-ico/Gratitude%20Gallery/34.%20Utoy.jpg" alt="Utoy" loading="lazy"><p class="bk-grat-name">Utoy</p></div>
+  </div>
+  <div class="bk-page bk-grat" id="bk8-18">
+    <div class="bk-left"><img src="https://donvico21.github.io/don-ico/Gratitude%20Gallery/35.%20Ambo.jpg" alt="Ambo" loading="lazy"><p class="bk-grat-name">Ambo</p></div>
+    <div class="bk-right"><img src="https://donvico21.github.io/don-ico/Gratitude%20Gallery/36.%20Jimbo.jpg" alt="Jimbo" loading="lazy"><p class="bk-grat-name">Jimbo</p></div>
+  </div>
+  <div class="bk-page bk-grat" id="bk8-19">
+    <div class="bk-left"><img src="https://donvico21.github.io/don-ico/Gratitude%20Gallery/37.%20Ian.jpg" alt="Ian" loading="lazy"><p class="bk-grat-name">Ian</p></div>
+    <div class="bk-right"><img src="https://donvico21.github.io/don-ico/Gratitude%20Gallery/38.%20Butch.jpg" alt="Butch" loading="lazy"><p class="bk-grat-name">Butch</p></div>
+  </div>
+  <div class="bk-page bk-grat" id="bk8-20">
+    <div class="bk-left"><img src="https://donvico21.github.io/don-ico/Gratitude%20Gallery/39.%20Fred.jpg" alt="Fred" loading="lazy"><p class="bk-grat-name">Fred</p></div>
+    <div class="bk-right"><img src="https://donvico21.github.io/don-ico/Gratitude%20Gallery/40.%20Mhond.jpg" alt="Mhond" loading="lazy"><p class="bk-grat-name">Mhond</p></div>
+  </div>
+  <div class="bk-page bk-grat" id="bk8-21">
+    <div class="bk-left"><img src="https://donvico21.github.io/don-ico/Gratitude%20Gallery/41.%20Joelle.jpg" alt="Joelle" loading="lazy"><p class="bk-grat-name">Joelle</p></div>
+    <div class="bk-right"><img src="https://donvico21.github.io/don-ico/Gratitude%20Gallery/42.%20Bonks.jpg" alt="Bonks" loading="lazy"><p class="bk-grat-name">Bonks</p></div>
+  </div>
+  <div class="bk-page bk-grat" id="bk8-22">
+    <div class="bk-left"><img src="https://donvico21.github.io/don-ico/Gratitude%20Gallery/43.%20Elmer.jpg" alt="Elmer" loading="lazy"><p class="bk-grat-name">Elmer</p></div>
+    <div class="bk-right"><img src="https://donvico21.github.io/don-ico/Gratitude%20Gallery/44.%20Butz.jpeg" alt="Butz" loading="lazy"><p class="bk-grat-name">Butz</p></div>
+  </div>
+
 </div><!-- /#book -->
 
 <!-- Lightbox -->
@@ -1326,13 +1390,6 @@ nav {
   </div>
 </div>
 
-<!-- Gratitude album -->
-<div id="grat-lb" role="dialog" aria-modal="true" aria-label="Gratitude Gallery album">
-  <button id="grat-lb-close" aria-label="Close">&times;</button>
-  <div id="grat-lb-inner">
-    <div class="grat-album-grid" id="gratAlbumGrid"></div>
-  </div>
-</div>
 
 <script>
 // ── Scramble text effect ─────────────────────────────
@@ -1756,58 +1813,18 @@ window.addEventListener('touchend', e => {
   });
 })();
 
-// ── Gratitude mosaic + album ───────────────────────────
+// ── Gratitude mosaic ──────────────────────────────────
 (function () {
-  var thumbs = Array.from(document.querySelectorAll('#gratGrid .grat-thumb')).map(function (fig, i) {
+  var thumbs = Array.from(document.querySelectorAll('#gratGrid .grat-thumb')).map(function (fig) {
     var img = fig.querySelector('img');
-    return { src: img.src, name: fig.dataset.name || '', idx: i };
+    return { src: img.src, name: fig.dataset.name || '' };
   });
 
-  // Build scrollable album grid
-  var albumGrid = document.getElementById('gratAlbumGrid');
-  var albumItems = thumbs.map(function (t) {
-    var item = document.createElement('figure');
-    item.className = 'grat-album-item';
-    item.innerHTML =
-      '<img src="' + t.src + '" alt="' + t.name.replace(/"/g, '&quot;') + '" loading="lazy">' +
-      '<figcaption>' + t.name + '</figcaption>';
-    albumGrid.appendChild(item);
-    return item;
-  });
-
-  // Album lightbox open/close
-  var gLb = document.getElementById('grat-lb');
-  function gratOpen(tIdx) {
-    gLb.scrollTop = 0;
-    gLb.classList.add('open');
-    albumItems.forEach(function (el) { el.classList.remove('highlight'); });
-    if (albumItems[tIdx]) {
-      albumItems[tIdx].classList.add('highlight');
-      requestAnimationFrame(function () {
-        requestAnimationFrame(function () {
-          var rect = albumItems[tIdx].getBoundingClientRect();
-          var top = gLb.scrollTop + rect.top - (gLb.clientHeight / 2 - albumItems[tIdx].offsetHeight / 2);
-          gLb.scrollTop = Math.max(0, top);
-        });
-      });
-    }
-  }
-  function gratClose() {
-    gLb.classList.remove('open');
-    albumItems.forEach(function (el) { el.classList.remove('highlight'); });
-  }
-  document.getElementById('grat-lb-close').addEventListener('click', gratClose);
-  document.addEventListener('keydown', function (e) {
-    if (!gLb.classList.contains('open')) return;
-    e.stopPropagation();
-    if (e.key === 'Escape') gratClose();
-  });
-
-  // Build animated mosaic (4×4)
   var TOTAL = 16;
   var mosaic = document.getElementById('grat-mosaic');
   var cells = [];
   var shown = [];
+  var busy = {};
 
   function shuffle(arr) {
     var a = arr.slice();
@@ -1818,8 +1835,7 @@ window.addEventListener('touchend', e => {
     return a;
   }
 
-  var order = shuffle(thumbs.map(function (_, i) { return i; }));
-  order.slice(0, TOTAL).forEach(function (tIdx) {
+  shuffle(thumbs.map(function (_, i) { return i; })).slice(0, TOTAL).forEach(function (tIdx) {
     var cell = document.createElement('figure');
     cell.className = 'grat-cell';
     var img = document.createElement('img');
@@ -1832,35 +1848,44 @@ window.addEventListener('touchend', e => {
     cell.appendChild(cap);
     mosaic.appendChild(cell);
     var cellObj = { el: cell, img: img, cap: cap, tIdx: tIdx };
-    cell.addEventListener('click', function () { gratOpen(cellObj.tIdx); });
+    cell.addEventListener('click', function () {
+      window.openGratBooklet(Math.floor(cellObj.tIdx / 2) + 1);
+    });
     cells.push(cellObj);
     shown.push(tIdx);
   });
 
-  // Rotate: every 2.5s, fade one random cell to an unseen image
-  var rotating = false;
-  setInterval(function () {
-    if (rotating) return;
+  function swapCell(ci) {
+    if (busy[ci]) return;
     var notShown = thumbs.map(function (_, i) { return i; }).filter(function (i) {
       return shown.indexOf(i) === -1;
     });
     if (!notShown.length) return;
-    rotating = true;
-    var ci = Math.floor(Math.random() * TOTAL);
+    busy[ci] = true;
     var nextTIdx = notShown[Math.floor(Math.random() * notShown.length)];
     var cell = cells[ci];
+    shown.splice(shown.indexOf(cell.tIdx), 1);
+    shown.push(nextTIdx);
     cell.img.style.opacity = '0';
     setTimeout(function () {
-      shown.splice(shown.indexOf(cell.tIdx), 1);
-      shown.push(nextTIdx);
       cell.tIdx = nextTIdx;
       cell.img.src = thumbs[nextTIdx].src;
       cell.img.alt = thumbs[nextTIdx].name;
       cell.cap.querySelector('.grat-name').textContent = thumbs[nextTIdx].name;
       cell.img.style.opacity = '1';
-      rotating = false;
-    }, 580);
-  }, 2500);
+      setTimeout(function () { busy[ci] = false; }, 600);
+    }, 560);
+  }
+
+  function runWave() {
+    var count = 4 + Math.floor(Math.random() * 3); // 4, 5, or 6 per wave
+    var available = shuffle(cells.map(function (_, i) { return i; }).filter(function (i) { return !busy[i]; }));
+    available.slice(0, count).forEach(function (ci, pos) {
+      setTimeout(function () { swapCell(ci); }, pos * 160 + Math.floor(Math.random() * 90));
+    });
+  }
+
+  setInterval(runWave, 3500);
 })();
 
 // ── CD Booklet (in-page flip, same engine as goTo) ───
@@ -1872,7 +1897,10 @@ window.addEventListener('touchend', e => {
 
   var BOOKLET_IDS = {
     5: ['p5', 'bk5-1', 'bk5-2', 'bk5-3', 'bk5-4'],
-    6: ['p6', 'bk6-1', 'bk6-2', 'bk6-3', 'bk6-4']
+    6: ['p6', 'bk6-1', 'bk6-2', 'bk6-3', 'bk6-4'],
+    8: ['p8','bk8-1','bk8-2','bk8-3','bk8-4','bk8-5','bk8-6','bk8-7','bk8-8','bk8-9','bk8-10',
+        'bk8-11','bk8-12','bk8-13','bk8-14','bk8-15','bk8-16','bk8-17','bk8-18','bk8-19','bk8-20',
+        'bk8-21','bk8-22']
   };
 
   window.openBooklet = function (epIdx) {
@@ -1885,12 +1913,23 @@ window.addEventListener('touchend', e => {
     bkDoFlip(0, 1);
   };
 
+  window.openGratBooklet = function (spreadIdx) {
+    if (flipping || bkFlipping || window.inBooklet) return;
+    bkEpPages = BOOKLET_IDS[8].map(function (id) {
+      return document.getElementById(id);
+    });
+    bkIdx = 0;
+    window.inBooklet = true;
+    bkDoFlip(0, spreadIdx);
+  };
+
   window.bkNext = function () {
     if (!window.inBooklet || bkFlipping) return;
     if (bkIdx < bkEpPages.length - 1) {
       bkDoFlip(bkIdx, bkIdx + 1);
     } else {
-      window.bkCloseAndThen(function () { goTo(2); });
+      var isGrat = bkEpPages[0] && bkEpPages[0].id === 'p8';
+      window.bkCloseAndThen(isGrat ? function () {} : function () { goTo(2); });
     }
   };
 
