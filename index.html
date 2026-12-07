@@ -460,13 +460,14 @@ nav {
 }
 
 /* ── Music Video thumbnail grid ── */
-#p7 .videos-right-panel .cd-page { padding-top: 10vh; }
+#p7 .videos-right-panel .cd-page { padding-top: 10vh; padding-left: .6rem; padding-right: .6rem; overflow-y: auto; }
 #p8 .grat-right-panel .cd-page { padding-top: 10vh; padding-left: .6rem; padding-right: .6rem; }
 .video-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: .45rem;
+  grid-template-columns: repeat(2, 1fr);
+  gap: .5rem;
   width: 100%;
+  padding: .6rem 0;
 }
 .video-thumb {
   position: relative;
